@@ -1,10 +1,89 @@
-.app-resume { display: flex; flex-direction: column; height: 100%; }
-.app-resume .rs-scroll { flex: 1; overflow: auto; padding: 18px; background: #7f8794; }
-.app-resume .rs-paper { max-width: 720px; margin: 0 auto; padding: 26px 32px; background: #fff; color: #111; border: 1px solid #4b5563; box-shadow: 4px 5px 12px rgba(0,0,0,0.35); font-size: 12px; line-height: 1.5; }
-.app-resume h1 { margin: 0; color: #003399; font-size: 24px; }
-.app-resume .rs-sub { color: #2b6cb0; font-weight: 700; margin: 2px 0 6px; }
-.app-resume .rs-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; border-bottom: 2px solid #0054e3; padding-bottom: 8px; }
-.app-resume h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #003399; border-bottom: 1px solid #9dbbe8; padding-bottom: 2px; margin: 14px 0 6px; }
-.app-resume .rs-meta { font-size: 11px; color: #4b5563; }
-.app-resume .rs-item { margin-bottom: 9px; }
-.app-resume ul { margin: 3px 0 0; padding-left: 18px; }
+/* My Resume (apps-owned). Scoped under .app-resume. Also used by the print iframe. */
+
+/* ---------------------------------------------------------------- viewer */
+.app-resume .rs-canvas {
+  flex: 1; min-height: 0; overflow: auto; position: relative; outline: none;
+  background: #808080; box-shadow: inset 1px 1px 0 #5f5f5f, inset -1px -1px 0 #a0a0a0;
+  touch-action: pan-x pan-y;
+}
+.app-resume .rs-canvas:focus-visible { box-shadow: inset 0 0 0 1px #000; }
+.app-resume .rs-stage { position: relative; }
+.app-resume .rs-pages { position: absolute; transform-origin: 0 0; display: flex; flex-direction: column; gap: 22px; width: 794px; }
+.app-resume .rs-pages .rs-page { cursor: zoom-in; box-shadow: 1px 1px 0 #3a3a3a, 3px 4px 10px rgba(0,0,0,.45); }
+.app-resume.rs-zoomed .rs-pages .rs-page { cursor: zoom-out; }
+.app-resume.rs-zoomed .rs-canvas { cursor: grab; }
+.app-resume.rs-dragging .rs-canvas, .app-resume.rs-dragging .rs-page { cursor: grabbing !important; }
+.app-resume .rs-printframe { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+/* pages built off-screen for printing */
+.app-resume .rs-pages.rs-measure { visibility: hidden; left: -10000px; top: 0; transform: none; pointer-events: none; }
+
+/* ---------------------------------------------------------------- the page (A4 @ 96dpi)
+   One reading column. Every size is in em, so the same page serves two jobs:
+   on screen it is set large (15px body: easy to read on a monitor or on the CRT), and the print
+   copy (.rs-compact) is the same layout at 10.3px, which brings it back to two A4 pages. */
+.app-resume .rs-page {
+  --ink: #141a26; --soft: #2b3445; --muted: #515a6b; --accent: #1b4fbf; --rule: #cfd6e4; --tint: #f2f5fb;
+  position: relative; width: 794px; height: 1123px; overflow: hidden; flex: none;
+  background: #fff; color: var(--ink); display: flex; flex-direction: column;
+  font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-user-select: text; user-select: text; text-align: left;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.app-resume .rs-page.rs-compact { font-size: 10.3px; line-height: 1.42; }
+.app-resume .rs-page * { box-sizing: border-box; }
+
+.app-resume .rs-header { flex: none; padding: 2.9em 3.4em 1.25em; }
+.app-resume .rs-name { margin: 0; font: 700 2.7em/1.02 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.02em; color: #0f1a33; }
+.app-resume .rs-tagline { margin: .55em 0 0; font-weight: 600; font-size: 1em; line-height: 1.3; color: var(--accent); white-space: pre-wrap; }
+.app-resume .rs-contacts { margin: .75em 0 0; display: flex; flex-wrap: wrap; gap: .2em 1.5em; font-size: .9em; color: var(--soft); }
+.app-resume .rs-contact { display: inline-flex; align-items: center; gap: .45em; white-space: nowrap; }
+.app-resume .rs-contact svg { display: block; width: .95em; height: .95em; flex: none; }
+.app-resume .rs-contact a { color: var(--soft); text-decoration: none; }
+.app-resume .rs-contact a:hover { color: var(--accent); text-decoration: underline; }
+.app-resume .rs-header-cont { display: flex; justify-content: space-between; align-items: baseline; padding: 1.9em 3.4em .9em; }
+.app-resume .rs-name-sm { font-weight: 700; font-size: 1.05em; color: #0f1a33; }
+.app-resume .rs-pageno { font-size: .82em; color: var(--muted); }
+.app-resume .rs-accent { flex: none; height: 4px; background: linear-gradient(90deg, #0b3ea8 0%, #2a74ec 48%, #49a93a 82%, #7cc55a 100%); }
+
+.app-resume .rs-flow { flex: 1; min-height: 0; overflow: hidden; padding: .55em 3.4em 1.6em; }
+.app-resume .rs-block { break-inside: avoid; }
+
+/* section heading: small caps label on a rule */
+.app-resume .rs-h {
+  margin: 1.5em 0 .7em; padding-bottom: .38em; font-weight: 700; font-size: .8em; line-height: 1.2;
+  letter-spacing: .15em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--rule);
+}
+.app-resume .rs-block:first-child .rs-h { margin-top: .9em; }
+
+.app-resume .rs-summary { margin: 0; color: var(--soft); max-width: 43em; }
+.app-resume .rs-compact .rs-summary { max-width: none; }
+/* the numbers to remember */
+.app-resume .rs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7em; margin: 1em 0 .2em; }
+.app-resume .rs-stat { background: var(--tint); border-left: 3px solid var(--accent); padding: .6em .75em .65em; }
+.app-resume .rs-stat strong { display: block; font-size: 1.62em; line-height: 1.05; letter-spacing: -.02em; color: #0f1a33; font-variant-numeric: tabular-nums; }
+.app-resume .rs-stat span { display: block; margin-top: .3em; font-size: .8em; line-height: 1.28; color: var(--muted); }
+
+/* one role: dates in a left rail (easy to scan down), the rest in the reading column */
+.app-resume .rs-entry { display: grid; grid-template-columns: 8.6em 1fr; column-gap: 1.3em; margin-bottom: 1.05em; }
+.app-resume .rs-rail { padding-top: .16em; font-size: .84em; line-height: 1.38; color: var(--muted); }
+.app-resume .rs-dates { display: block; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums; }
+.app-resume .rs-loc { display: block; margin-top: .15em; }
+.app-resume .rs-body { min-width: 0; }
+.app-resume .rs-title { font-weight: 700; font-size: 1.09em; line-height: 1.28; color: #0f1a33; }
+.app-resume .rs-org { font-weight: 600; color: var(--accent); line-height: 1.35; }
+.app-resume .rs-note { margin: .2em 0 0; font-size: .9em; line-height: 1.4; color: var(--muted); }
+.app-resume .rs-bullets { margin: .4em 0 0; padding: 0; list-style: none; }
+.app-resume .rs-bullets li { position: relative; padding-left: 1.05em; margin-bottom: .3em; color: var(--soft); }
+.app-resume .rs-bullets li::before { content: ""; position: absolute; left: .12em; top: .58em; width: .36em; height: .36em; background: var(--accent); border-radius: 1px; }
+.app-resume .rs-earlier { margin: 0 0 .4em; padding-left: 9.9em; font-size: .9em; line-height: 1.45; color: var(--muted); }
+.app-resume .rs-earlier b { color: var(--soft); }
+
+/* skills: label left, plain list right */
+.app-resume .rs-skills { margin: 0; display: grid; grid-template-columns: 8.6em 1fr; column-gap: 1.3em; row-gap: .5em; }
+.app-resume .rs-skills dt { margin: 0; padding-top: .1em; font-weight: 700; font-size: .86em; line-height: 1.4; color: #0f1a33; }
+.app-resume .rs-skills dd { margin: 0; color: var(--soft); }
+
+/* ---------------------------------------------------------------- print iframe (the @page rule lives in the iframe's own <style>) */
+.app-resume.rs-print { display: block; }
+.app-resume.rs-print .rs-page { width: 210mm; height: 297mm; box-shadow: none; break-after: page; page-break-after: always; }
+.app-resume.rs-print .rs-page:last-child { break-after: auto; page-break-after: auto; }

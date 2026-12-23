@@ -2,112 +2,150 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>if (/^\/hi\//i.test(location.pathname)) document.write('<base href="/">');</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Utkarsh Tiwari — Utkarsh XP · codebyutkarsh.in</title>
-<meta name="description" content="A portfolio you walk into: a cozy dusk 3D bedroom whose CRT monitor runs a Windows XP-style 3D desktop (Three.js + Blender Cycles).">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utkarsh Tiwari · CSE, Android &amp; Web Dev · Utkarsh XP</title>
+<meta name="description" content="Utkarsh Tiwari is a B.Tech CSE undergraduate at JUIT Solan: offline-first Android apps in Kotlin, on-device AI/ML, web development, and photography (@pixel_boon). Browse the résumé, projects and contact details on a playful 3D desktop.">
+<meta name="author" content="Utkarsh Tiwari">
+<meta name="theme-color" content="#245edc">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Utkarsh Tiwari — Utkarsh XP">
-<meta property="og:description" content="Click the CRT monitor to enter Utkarsh XP. Fast-lane résumé & top work always one click away.">
-<meta property="og:image" content="./room/poster.jpg">
-<link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Tahoma&display=swap" rel="stylesheet">
-<link rel="preload" href="./room/poster.jpg" as="image" fetchpriority="high">
-<link rel="preload" href="./room/room.json" as="fetch" crossorigin>
-<link rel="preload" href="./room/room.glb" as="fetch" crossorigin>
-<link rel="preload" href="./room/projA.jpg" as="image" crossorigin>
-<style>
-  html, body { margin: 0; height: 100%; background: #141118; overflow: hidden; font-family: 'Tahoma', system-ui, sans-serif; color: #f6f2ea; }
-  canvas { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; }
-  #poster { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 2; transition: opacity .9s ease; }
-  #poster.gone { opacity: 0; pointer-events: none; }
-  #loadbar { position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; width: 196px; height: 8px; border: 1px solid rgba(255,214,154,.6); border-radius: 99px; background: rgba(18,14,12,.7); overflow: hidden; transition: opacity .5s; }
-  #loadbar i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #f59e0b, #fbbf24, #60a5fa); transition: width .25s; }
-  #loadbar.gone { opacity: 0; }
-  #hint { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); z-index: 4; color: #fff8ea; font-size: 13px; padding: 7px 14px; border-radius: 99px; background: rgba(24,18,16,.66); border: 1px solid rgba(255,214,154,.4); opacity: 0; transition: opacity .6s; pointer-events: none; white-space: nowrap; }
-  #hint.on { opacity: .96; animation: hp 2.4s ease-in-out infinite; }
-  @keyframes hp { 50% { opacity: .62; } }
-  .btn { position: fixed; z-index: 6; color: #fff8ea; font-size: 12px; cursor: pointer; border: 1px solid rgba(255,244,224,.32); padding: 7px 12px; border-radius: 8px; background: rgba(24,18,16,.68); backdrop-filter: blur(10px); text-decoration: none; font-family: inherit; }
-  .btn:hover { border-color: #fbbf24; background: rgba(38,28,22,.88); }
-  #skip { right: 18px; bottom: 16px; }
-  #fast { left: 18px; bottom: 16px; background: #fff8ea; color: #1f1914; border-color: #fff8ea; font-weight: 700; }
-  #fast:hover { background: #fde68a; border-color: #fde68a; }
-  #back { left: 18px; top: 16px; display: none; }
-  body.zoomed #back { display: block; }
-  body.zoomed #skip, body.zoomed #hint { display: none; }
-  body.zoomed #fast { left: auto; right: 18px; bottom: auto; top: 16px; }
-  #eggs { position: fixed; left: 18px; bottom: 58px; z-index: 6; font-size: 11px; color: #fde68a; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .4s; pointer-events: none; }
-  #eggs.on { opacity: .92; }
-  body.zoomed #eggs { display: none; }
-  #tip { position: fixed; z-index: 6; pointer-events: none; color: #fff8ea; font-size: 11.5px; padding: 5px 10px; border-radius: 6px; background: rgba(24,18,16,.9); border: 1px solid rgba(251,191,36,.5); opacity: 0; transition: opacity .12s; white-space: nowrap; }
-  #tip.on { opacity: 1; }
-  #toast { position: fixed; left: 50%; top: 15vh; transform: translateX(-50%); z-index: 8; color: #fff8ea; font-size: 12.5px; padding: 9px 16px; border-radius: 8px; background: rgba(24,18,16,.92); border: 1px solid rgba(251,191,36,.55); opacity: 0; transition: opacity .22s; pointer-events: none; }
-  #toast.on { opacity: 1; }
-  #crt { position: fixed; z-index: 5; overflow: hidden; border-radius: 5px; opacity: 0; pointer-events: none; transition: opacity .14s ease; background: #1d5ccf; }
-  #crt.on { opacity: 1; pointer-events: auto; transition: opacity .45s ease; }
-  #crt iframe { border: 0; width: 100%; height: 100%; display: block; }
-  .veil { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(12,10,14,.78); backdrop-filter: blur(8px); padding: 16px; box-sizing: border-box; }
-  .veil.on { display: flex; }
-  .vx { all: unset; cursor: pointer; position: absolute; top: 10px; right: 12px; font-size: 18px; padding: 6px 10px; color: inherit; }
-  #lane-card { position: relative; width: min(680px, 100%); max-height: 92vh; overflow: auto; padding: 24px 26px; border-radius: 12px; background: #ece9d8; border: 3px solid #245edb; color: #111827; box-shadow: 0 24px 70px rgba(0,0,0,.72); }
-  #lane-card .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
-  #lane-card .pic { width: 68px; height: 68px; border-radius: 8px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
-  #lane-card h1 { margin: 0; font-size: 22px; color: #003399; }
-  #lane-card .role { margin: 2px 0 0; font-size: 12px; color: #b45309; font-weight: 700; }
-  #lane-card .about { font-size: 12.5px; line-height: 1.5; color: #1f2937; margin: 0 0 14px; }
-  #lane-card h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #003399; margin: 14px 0 6px; border-bottom: 1px solid #9dbbe8; padding-bottom: 2px; }
-  #lane-card .row { display: flex; flex-wrap: wrap; gap: 7px; }
-  #lane-card .go { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 4px; border: 1px solid #003c74; background: #fff; color: #111; font-size: 12px; text-decoration: none; cursor: pointer; font-family: inherit; }
-  #lane-card .go.primary { background: linear-gradient(180deg, #6cc65c, #2b7b24); border-color: #1f5c1a; color: #fff; font-weight: 700; }
-  #lane-card .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
-  @media (max-width: 580px) { #lane-card .cards { grid-template-columns: 1fr; } }
-  #lane-card .card { all: unset; cursor: pointer; padding: 10px; border-radius: 4px; background: #fff; border: 1px solid #c2d5f0; display: flex; flex-direction: column; gap: 4px; }
-  #lane-card .card:hover { border-color: #316ac5; }
-  #lane-card .card strong { color: #003399; font-size: 13px; }
-  #lb { flex-direction: column; gap: 10px; }
-  #lb-img { max-width: min(90vw, 620px); max-height: 70vh; border: 6px solid #fff; box-shadow: 0 20px 60px rgba(0,0,0,.8); }
-  #lb-t { font-size: 18px; font-weight: 700; text-align: center; }
-  #lb-d { font-size: 12.5px; color: #e5dccb; text-align: center; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-</style>
+<meta property="og:site_name" content="Utkarsh XP">
+<meta property="og:title" content="Utkarsh Tiwari · CSE, Android &amp; Web Dev">
+<meta property="og:description" content="A portfolio you can click around: résumé, projects, music and a way to say hello, on a voxel desktop floating over a grassy hill.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Utkarsh Tiwari · Utkarsh XP">
+<meta name="twitter:description" content="Android (Kotlin) · On-device AI/ML · Web Dev · Photography.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23f7f3e6'/%3E%3Crect x='1' y='1' width='6' height='6' fill='%233f86e6'/%3E%3Crect x='9' y='1' width='6' height='6' fill='%2386b8ef'/%3E%3Crect x='12' y='3' width='2' height='2' fill='%23ffd23a'/%3E%3Crect x='1' y='9' width='6' height='6' fill='%234a9f22'/%3E%3Crect x='9' y='9' width='6' height='6' fill='%232f7d22'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="xp.css">
+<script>
+  // which screen to paint first: boot (first visit) / login (returning) / direct (deep link) / shot (hero render)
+  (function () {
+    var q = location.search, mode = 'boot';
+    try { if (localStorage.getItem('kz.seen')) mode = 'login'; } catch (_) {}
+    if (/[?&](open|desktop)\b/.test(q)) mode = 'direct';
+    if (/[?&]shot\b/.test(q)) mode = 'shot';
+    window.__kzMode = mode;
+    document.documentElement.className = 'kz-mode-' + mode + (mode === 'boot' || mode === 'direct' ? ' kz-wait' : '');
+    if (mode === 'boot') {
+      var skip = function () { window.__kzSkip = true; };
+      addEventListener('pointerdown', skip, { once: true }); addEventListener('keydown', skip, { once: true });
+    }
+  })();
+  // ?shot: surface every failure visibly so a screenshot can't hide it
+  (function () {
+    if (!/[?&]shot\b/.test(location.search)) return;
+    function box() {
+      var b = document.getElementById('errbox');
+      if (!b) { b = document.createElement('pre'); b.id = 'errbox'; (document.body || document.documentElement).appendChild(b); }
+      return b;
+    }
+    window.__kzErr = function (t) { box().textContent += t + '\n'; };
+    window.onerror = function (m, s, l, c, e) { window.__kzErr('ERROR: ' + m + ' @ ' + s + ':' + l + ':' + c + (e && e.stack ? '\n' + e.stack : '')); };
+    window.addEventListener('unhandledrejection', function (e) { var r = e.reason; window.__kzErr('REJECTION: ' + (r && (r.stack || r.message) || r)); });
+    var ce = console.error.bind(console);
+    console.error = function () { try { window.__kzErr('console.error: ' + Array.prototype.map.call(arguments, String).join(' ').slice(0, 1200)); } catch (_) {} ce.apply(null, arguments); };
+    setTimeout(function () { if (!window.__kzReady) window.__kzErr('NOT READY after 10s (module never finished)'); }, 10000);
+  })();
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
 } }
 </script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" crossorigin>
 </head>
 <body>
-  <img id="poster" src="./room/poster.jpg" alt="Cozy dusk bedroom with vintage CRT monitor running Utkarsh XP">
-  <div id="loadbar"><i></i></div>
-  <div id="hint">Click the CRT monitor to enter Utkarsh XP</div>
-  <button id="fast" class="btn" type="button">In a hurry? Résumé + top work</button>
-  <button id="skip" class="btn" type="button">Skip to desktop ›</button>
-  <button id="back" class="btn" type="button">‹ Back to bedroom</button>
-  <div id="eggs"></div>
-  <div id="tip"></div>
-  <div id="toast" role="status"></div>
-  <div id="crt"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="css3d-labels"></div>
+  <div id="css3d"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="taskbar" role="toolbar" aria-label="Taskbar"></div>
+  <div id="grain" aria-hidden="true"></div>
+  <div id="crt" aria-hidden="true"></div>
 
-  <div id="lane" class="veil" role="dialog" aria-modal="true" aria-label="Résumé and top work">
-    <div id="lane-card"><button id="lane-x" class="vx" type="button" aria-label="Close">✕</button><div id="lane-body">Loading…</div></div>
+  <!-- boot (first visit): doubles as the loader while the world is built -->
+  <div id="kz-boot" class="kz-screen" aria-label="Utkarsh XP is starting">
+    <div class="boot-center">
+      <div class="kz-flag" aria-hidden="true"></div>
+      <div class="boot-mark">
+        <div class="boot-owner">Utkarsh Tiwari<sup>®</sup></div>
+        <div class="wordmark"><span class="wm-name">Utkarsh</span><span class="wm-xp">xp</span></div>
+      </div>
+      <div class="boot-bar" role="progressbar" aria-label="Loading"><div class="boot-blocks"><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="boot-copy">Copyright © 2026 Utkarsh Tiwari</div>
+    <div class="boot-foot">Portfolio Edition</div>
+    <div class="boot-skip">Click or press any key to skip</div>
   </div>
 
-  <div id="lb" class="veil" role="dialog" aria-modal="true" aria-label="Artwork">
-    <button id="lb-x" class="vx" type="button" aria-label="Close">✕</button>
-    <img id="lb-img" alt="">
-    <div><div id="lb-t"></div><div id="lb-d"></div></div>
-    <div style="display:flex;gap:8px"><button id="lb-prev" class="btn" style="position:static" type="button">‹ Prev</button><button id="lb-next" class="btn" style="position:static" type="button">Next ›</button></div>
+  <!-- login (returning visitors land here) -->
+  <div id="kz-login" class="kz-screen" aria-label="Welcome">
+    <div class="login-top"></div>
+    <div class="login-mid">
+      <div class="login-left">
+        <div class="kz-logo small" aria-hidden="true"></div>
+        <div class="wordmark"><span class="wm-name">Utkarsh</span><span class="wm-xp">xp</span></div>
+        <div class="wm-tag">Code · Android · Photography</div>
+        <p class="login-hint">To begin, click Utkarsh Tiwari to log in</p>
+      </div>
+      <div class="login-divider" aria-hidden="true"></div>
+      <div class="login-right">
+        <button class="user-tile" id="kz-user" type="button">
+          <span class="user-pic"><span class="kz-avatar"></span></span>
+          <span class="user-text"><span class="user-name">Utkarsh Tiwari</span><span class="user-role">Code · Android · Photography</span></span>
+        </button>
+        <div class="tod-chooser" role="radiogroup" aria-label="Time of day on the hill">
+          <button type="button" class="tod-pick" role="radio" data-tod="day" aria-checked="false"><span class="tp-ico" data-ico="sun"></span>Day</button>
+          <button type="button" class="tod-pick" role="radio" data-tod="sunset" aria-checked="false"><span class="tp-ico" data-ico="sunset"></span>Sunset</button>
+          <button type="button" class="tod-pick" role="radio" data-tod="night" aria-checked="false"><span class="tp-ico" data-ico="moon"></span>Night</button>
+        </div>
+      </div>
+    </div>
+    <div class="login-bot">
+      <button class="login-off" id="kz-login-off" type="button"><span class="off-ico"></span>Turn off Utkarsh XP</button>
+      <span class="login-note">After you log on, my résumé is one double-click away.</span>
+    </div>
   </div>
 
-  <main class="sr-only">
-    <h1>Utkarsh Tiwari — Utkarsh XP Portfolio (codebyutkarsh.in)</h1>
-    <p>B.Tech CSE undergraduate at JUIT Solan. Developer &amp; Photographer (@pixel_boon). Projects: FitForge, ArogyaLens AI (SIH 2026), TaskNexus-JUIT.</p>
-    <a href="./desktop.html">Open Utkarsh XP Desktop</a>
+  <!-- after the user tile: XP-style "Welcome" while the desktop gets ready -->
+  <div id="kz-welcome" class="kz-screen" aria-live="polite">
+    <div class="login-top"></div>
+    <div class="welcome-mid"><div class="welcome-word">welcome</div><div class="welcome-sub">Loading your personal settings…</div></div>
+    <div class="login-bot"></div>
+  </div>
+
+  <!-- deep links: a quiet cover while the world loads -->
+  <div id="kz-direct" class="kz-screen" aria-hidden="true"><div class="direct-msg">Loading Utkarsh XP…</div></div>
+
+  <!-- summary for search engines, screen readers and no-JS visitors -->
+  <main id="kz-seo" class="sr-only">
+    <h1>Utkarsh Tiwari ("codebyutkarsh.in")</h1>
+    <p>CSE Undergraduate · Android &amp; Web Developer · Photographer (@pixel_boon). Based at JUIT Solan, Himachal Pradesh, India.</p>
+    <p>B.Tech Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. Projects: FitForge (offline-first Kotlin strength &amp; telemetry app), ArogyaLens AI (1st place internal mid-evaluation at Smart India Hackathon 2026), TaskNexus-JUIT.</p>
+    <nav aria-label="Portfolio">
+      <ul>
+        <li><a href="/?open=resume">My résumé</a></li>
+        <li><a href="/?open=projects">My projects</a></li>
+        <li><a href="/?open=about">About me</a></li>
+        <li><a href="/?open=contact">Contact me</a></li>
+        <li><a href="/?open=music">My music</a></li>
+        <li><a href="/room">3D Bedroom</a></li>
+        <li><a href="https://github.com/treptrition" rel="me">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/utkarsht2026" rel="me">LinkedIn</a></li>
+      </ul>
+    </nav>
   </main>
+  <noscript>
+    <div class="noscript">
+      <h1>Utkarsh Tiwari — codebyutkarsh.in</h1>
+      <p>CSE Undergraduate · Android &amp; Web Developer · Photographer (@pixel_boon) · JUIT Solan, India</p>
+      <p>This portfolio is a 3D desktop and needs JavaScript. Meanwhile: <a href="https://github.com/treptrition">GitHub</a> · <a href="https://linkedin.com/in/utkarsht2026">LinkedIn</a></p>
+    </div>
+  </noscript>
 
-  <script type="module" src="./room.js"></script>
+  <script type="module" src="lib/boot.js"></script>
+  <script type="module" src="main.js" onerror="window.__kzErr && window.__kzErr('module script failed to load')"></script>
 </body>
 </html>

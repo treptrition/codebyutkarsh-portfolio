@@ -1,67 +1,111 @@
-// Structured Resume Data — Utkarsh Tiwari (strictly tech, engineering & creative; no sports/high school)
-export const RESUME = {
+// Structured résumé data for Utkarsh XP (strictly tech, engineering & creative; no sports/high school).
+export const resume = {
   name: 'Utkarsh Tiwari',
-  handle: 'codebyutkarsh.in',
-  role: 'B.Tech CSE Undergraduate · Developer · Photographer',
+  nickname: 'Utkarsh',
+  tagline: 'CSE Undergrad | Android & Web Developer | Photographer',
   location: 'Waknaghat, Solan, Himachal Pradesh, India',
-  links: [
-    { label: 'codebyutkarsh.in', url: 'https://codebyutkarsh.in' },
-    { label: 'github.com/treptrition', url: 'https://github.com/treptrition' },
-    { label: 'linkedin.com/in/utkarsht2026', url: 'https://linkedin.com/in/utkarsht2026' },
-    { label: 'instagram.com/pixel_boon', url: 'https://instagram.com/pixel_boon' },
-  ],
+
   summary:
-    'Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. Focused on building offline-first Android applications in Kotlin, on-device computer vision systems, and crisp interactive web experiences. Combines engineering discipline with visual storytelling as an event photographer and editor.',
-  education: [
+    'Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. ' +
+    'Focused on building offline-first Android applications in Kotlin, on-device computer vision systems, and crisp interactive web experiences. ' +
+    'Combines engineering discipline with visual storytelling as a certified event photographer and editor (@pixel_boon).',
+
+  stats: [
+    { n: '1st', l: 'SIH 2026 internal mid-eval' },
+    { n: 'IIT-D', l: "Tech Fest '25 qualifier" },
+    { n: '100%', l: 'offline-first Android apps' },
+    { n: '@pixel_boon', l: 'photography & editing' },
+  ],
+
+  experience: [
     {
-      school: 'Jaypee University of Information Technology (JUIT)',
-      degree: 'B.Tech in Computer Science Engineering',
-      period: 'Currently Pursuing',
-      location: 'Waknaghat, Solan, HP',
-      notes: 'Core focus: Programming Fundamentals, Data Structures & Algorithms, DBMS, Android Development, Applied Machine Learning.',
+      title: 'Android & On-Device ML Developer',
+      org: 'Personal & Academic Engineering Projects',
+      location: 'JUIT Solan, HP',
+      dates: '2025 - Present',
+      note: 'Kotlin · Jetpack Compose · Material 3 · MobileNet · REST APIs',
+      bullets: [
+        'Built FitForge, an offline-first strength & coaching tracker using Epley 1RM estimation, least-squares regression, and Gemini Vision meal macro estimation.',
+        'Engineered ArogyaLens AI for Smart India Hackathon 2026: offline MobileNet inference for visible skin and eye screening in low-connectivity rural settings.',
+        'Maintained TaskNexus-JUIT, a collaborative milestone and task tracking hub for student engineering teams.',
+      ],
+    },
+    {
+      title: 'Certified Event Photographer, Cinematographer & Editor',
+      org: '@pixel_boon',
+      location: 'Solan, Himachal Pradesh',
+      dates: 'Ongoing',
+      bullets: [
+        'Full event photography coverage, cinematography, curation, colour grading, and post-production editing delivered on tight deadlines.',
+        'Recognised in art and sketching competitions for composition, patience, and visual craft.',
+      ],
     },
   ],
+
+  ventures: [],
+
   projects: [
     {
-      name: 'FitForge',
-      stack: 'Kotlin · Jetpack Compose · Material 3 · Coroutines & Flow · OkHttp · Gemini API',
-      link: 'https://github.com/treptrition/Fit-Forge-2026',
+      title: 'FitForge',
+      org: 'Kotlin · Jetpack Compose · Material 3 · Coroutines & Flow · Gemini API',
+      location: 'github.com/treptrition/Fit-Forge-2026',
+      dates: '2026',
       bullets: [
-        'Built an offline-first athletic coaching & strength tracker with JSON-serialised local persistence for zero-network startup.',
-        'Implemented Epley estimated 1RM telemetry with least-squares linear regression to detect strength velocity and trigger adaptive load management.',
-        'Designed weighted recovery diagnostics (sleep, soreness, fatigue, hydration) driving training volume multipliers.',
-        'Integrated Gemini multi-modal vision for meal-photo macro estimation and target-aware diet plan generation.',
+        'Offline-first JSON-serialised local persistence for instant zero-network launch.',
+        'Weighted recovery diagnostics (sleep, soreness, fatigue, hydration) driving adaptive training volume multipliers.',
       ],
     },
     {
-      name: 'ArogyaLens AI (Smart India Hackathon 2026)',
-      stack: 'On-device ML · MobileNet · Computer Vision · Android',
-      link: 'https://github.com/treptrition',
+      title: 'ArogyaLens AI',
+      org: 'On-device ML · MobileNet · Computer Vision · Android',
+      location: 'Smart India Hackathon 2026',
+      dates: '2026',
       bullets: [
-        'Engineered offline screening for visible skin and eye conditions tailored to low-connectivity rural healthcare settings.',
-        'Deployed lightweight MobileNet inference directly on-device with zero internet dependency.',
-        'Secured 1st Place in the JUIT internal round mid-evaluation and qualified for the SIH 2026 national round.',
+        'Placed 1st in the JUIT internal round mid-evaluation and qualified for the SIH 2026 national round.',
+        'Zero-cloud on-device classification designed for low-infrastructure rural health workflows.',
       ],
     },
     {
-      name: 'TaskNexus-JUIT',
-      stack: 'Collaboration · Task Tracking · Clean Architecture · GitHub',
-      link: 'https://github.com/treptrition/TaskNexus-JUIT',
+      title: 'TaskNexus-JUIT',
+      org: 'Task Management · Clean Architecture · Collaboration',
+      location: 'github.com/treptrition/TaskNexus-JUIT',
+      dates: '2026',
       bullets: [
-        'Built a task and milestone collaboration hub designed for student engineering teams and academic project workflows.',
+        'Structured task assignment, milestones, and team progress tracking for university project groups.',
       ],
     },
   ],
-  achievements: [
-    '1st Place (Internal Mid-Evaluation) & National Round Qualifier — Smart India Hackathon 2026 (ArogyaLens AI).',
-    'Future Tech Showcase Qualifier — IIT Delhi Tech Fest 2025.',
-    'Certified Event Photographer, Cinematographer & Editor (@pixel_boon) — deadline-driven full event coverage.',
-    'Recognised in Art & Sketching competitions for creative excellence.',
+
+  earlier: [],
+
+  education: [
+    {
+      title: 'B.Tech in Computer Science Engineering',
+      org: 'Jaypee University of Information Technology (JUIT)',
+      location: 'Waknaghat, Solan, HP',
+      dates: 'Currently Pursuing',
+      note: 'Core focus: Programming Fundamentals, Data Structures & Algorithms, DBMS, Android Development, Applied Machine Learning.',
+    },
   ],
-  skills: {
-    Languages: ['C', 'Python', 'Kotlin', 'SQL', 'HTML', 'CSS', 'JavaScript'],
-    'Frameworks & Tools': ['Android', 'Jetpack Compose', 'Material 3', 'Coroutines & Flow', 'OkHttp', 'REST APIs', 'Git & GitHub'],
-    'Core CS & ML': ['Data Structures & Algorithms', 'DBMS', 'On-device ML', 'MobileNet', 'Computer Vision', 'Gemini API'],
-    Creative: ['Event Photography', 'Cinematography', 'Editing', 'Color Grading', 'Art & Sketching'],
-  },
+
+  skills: [
+    { label: 'Languages', items: ['C', 'Python', 'Kotlin', 'SQL', 'HTML', 'CSS', 'JavaScript'] },
+    { label: 'Frameworks & Tools', items: ['Android', 'Jetpack Compose', 'Material 3', 'Coroutines & Flow', 'OkHttp', 'REST APIs', 'Git & GitHub'] },
+    { label: 'Core CS & ML', items: ['Data Structures & Algorithms', 'DBMS', 'On-device ML', 'MobileNet', 'Computer Vision', 'Gemini API'] },
+    { label: 'Creative', items: ['Event Photography', 'Cinematography', 'Photo & Video Editing', 'Colour Grading', 'Art & Sketching'] },
+  ],
+  tools: ['Android Studio', 'Jetpack Compose', 'Git & GitHub', 'Three.js', 'Blender Cycles', 'Gemini API'],
+  languages: ['English', 'Hindi'],
+  interests: [],
+
+  highlights: [
+    { key: 'su', title: 'Smart India Hackathon 2026', text: '1st Place (Internal Mid-Evaluation) & National Round Qualifier with ArogyaLens AI, an offline MobileNet health screener.' },
+    { key: 'research', title: "IIT Delhi Tech Fest '25", text: 'Future Tech Showcase Qualifier — presented a technical project at IIT Delhi Tech Fest 2025.' },
+    { key: 'canopy', title: 'FitForge (Kotlin / Compose)', text: 'Offline-first strength & recovery telemetry engine with least-squares regression and Gemini Vision macros.' },
+    { key: 'sharpz', title: 'Photography & Art (@pixel_boon)', text: 'Certified event photographer, cinematographer & editor recognised for art and sketching craft.' },
+  ],
+
+  chips: ['C', 'Python', 'Kotlin', 'SQL', 'JavaScript', 'HTML/CSS', 'Jetpack Compose', 'Material 3', 'Coroutines', 'REST APIs', 'MobileNet', 'Computer Vision', 'DSA', 'DBMS', 'Git & GitHub', 'Photography', 'Colour Grading'],
 };
+
+export default resume;
