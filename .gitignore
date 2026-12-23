@@ -1,0 +1,15 @@
+# Regenerable Blender render frames & intermediate PNGs (~80 MB)
+room/build/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+node_modules/
+
+# Keep .htaccess files tracked for Hostinger routing
+!.htaccess
+!site/.htaccess

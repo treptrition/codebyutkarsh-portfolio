@@ -1,0 +1,41 @@
+# Hostinger / Apache / LiteSpeed root routing for codebyutkarsh.in
+# Matches the repo-root structure inside public_html/ (site/, room/, *.md)
+# and serves site/ cleanly at https://codebyutkarsh.in/
+RewriteEngine On
+
+# Force HTTPS (proxy-safe for Hostinger / Cloudflare)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block direct public access to repo docs and local dev server
+RewriteRule ^(CONTRACT\.md|README\.md)$ - [F,L]
+RewriteRule ^(site/)?dev(/|$) - [F,L]
+
+# Stop rewriting once mapped into site/ (prevents loops)
+RewriteRule ^site/ - [L]
+
+# Personalized recruiter links: /hi/company -> site/index.html
+RewriteRule ^hi/([a-zA-Z0-9-]+)/?$ site/index.html [L,QSA]
+
+# Clean URL for /desktop -> site/desktop.html
+RewriteRule ^desktop/?$ site/desktop.html [L,QSA]
+
+# Homepage -> site/index.html
+RewriteRule ^$ site/index.html [L,QSA]
+
+# Route all other requests (including /room/*, /assets/*, /apps/*, /lib/*, /data/*) into site/
+# Intentionally omits !-d so /room/* resolves to site/room/* instead of Blender source room/
+RewriteRule ^(.*)$ site/$1 [L]
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Proper MIME types for 3D GLB, video, and WASM
+AddType model/gltf-binary .glb
+AddType video/mp4 .mp4
+AddType application/wasm .wasm

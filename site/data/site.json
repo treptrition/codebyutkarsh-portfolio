@@ -1,0 +1,158 @@
+{
+  "settings": {
+    "displayName": "Utkarsh Tiwari",
+    "handle": "codebyutkarsh.in",
+    "githubUser": "treptrition",
+    "linkedin": "https://linkedin.com/in/utkarsht2026",
+    "instagram": "https://instagram.com/pixel_boon",
+    "role": "CSE Undergrad · Developer · Photographer",
+    "location": "JUIT Solan, Himachal Pradesh, India",
+    "quote": "I build with logic and frame with light — chasing the same patience in both.",
+    "about": "B.Tech Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. I build offline-first Android applications in Kotlin, on-device computer vision tools, and clean web interfaces — and outside the editor I shoot, compose, and edit photography under @pixel_boon.",
+    "resumePdfUrl": "./assets/resume/Utkarsh_Tiwari_Resume.pdf",
+    "resumeReady": false,
+    "spotifyEmbedUrl": "https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0",
+    "featured": "fitforge"
+  },
+  "education": [
+    {
+      "when": "Currently pursuing",
+      "title": "Jaypee University of Information Technology",
+      "subtitle": "B.Tech, Computer Science Engineering · Waknaghat, Solan, HP",
+      "detail": "Focus on programming fundamentals, data structures & algorithms, DBMS, Android engineering, and applied machine learning."
+    }
+  ],
+  "skills": {
+    "technical": [
+      "C Programming",
+      "Python",
+      "Kotlin",
+      "SQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Android & Jetpack Compose",
+      "Material 3",
+      "Coroutines & Flow",
+      "REST APIs",
+      "On-device ML / MobileNet",
+      "Git & GitHub",
+      "Data Structures & Algorithms",
+      "DBMS"
+    ],
+    "creative": [
+      "Event Photography",
+      "Cinematography",
+      "Photo & Video Editing",
+      "Color Grading",
+      "Art & Sketching"
+    ],
+    "professional": [
+      "Problem Solving",
+      "Analytical Thinking",
+      "Team Collaboration",
+      "Communication",
+      "Ownership & Accountability",
+      "Time Management",
+      "Adaptability",
+      "Attention to Detail"
+    ]
+  },
+  "achievements": [
+    {
+      "id": "sih-2026",
+      "icon": "trophy",
+      "title": "Smart India Hackathon 2026",
+      "meta": "1st Place · Internal Mid-Evaluation · National Qualifier",
+      "description": "First national-scale hackathon experience. Placed 1st in the college internal round mid-evaluation with ArogyaLens AI, an offline on-device computer vision health screener."
+    },
+    {
+      "id": "iit-delhi",
+      "icon": "sparkles",
+      "title": "IIT Delhi Tech Fest '25",
+      "meta": "Future Tech Showcase Qualifier",
+      "description": "Qualified for and showcased a technical project at the Future Tech Showcase during IIT Delhi Tech Fest 2025."
+    },
+    {
+      "id": "photo-head",
+      "icon": "camera",
+      "title": "Photography & Cinematography",
+      "meta": "Certified Event Photographer & Editor · @pixel_boon",
+      "description": "Led event photography coverage, cinematography, selection, and post-production editing delivered on tight deadlines."
+    },
+    {
+      "id": "sketching",
+      "icon": "palette",
+      "title": "Art & Sketching Recognition",
+      "meta": "Creative Excellence Awards",
+      "description": "Recognised in art and sketching competitions for composition, patience, and visual craft."
+    }
+  ],
+  "projects": [
+    {
+      "id": "fitforge",
+      "title": "FitForge",
+      "badge": "Android",
+      "year": "2026",
+      "category": "Mobile Engineering",
+      "description": "Offline-first athletic coaching & strength tracker in Kotlin that predicts strength progression and analyzes recovery & nutrition.",
+      "points": [
+        "Predictive telemetry: daily estimated 1-rep max via the Epley formula, followed by least-squares linear regression to derive weekly strength acceleration and adaptive load management.",
+        "Recovery diagnostics: weights sleep, soreness, nervous fatigue, and hydration into a recovery score driving volume multipliers from deload to peak.",
+        "Vision-based nutrition: Gemini multi-modal vision reads meal photos to estimate portions, macros, and calories against daily targets.",
+        "Offline by design: JSON-serialised local state for instant zero-network launch."
+      ],
+      "tags": ["Kotlin", "Jetpack Compose", "Material 3", "Coroutines & Flow", "OkHttp", "Gemini API"],
+      "url": "https://github.com/treptrition/Fit-Forge-2026",
+      "repo": "Fit-Forge-2026"
+    },
+    {
+      "id": "arogyalens",
+      "title": "ArogyaLens AI",
+      "badge": "SIH 2026",
+      "year": "2026",
+      "category": "Computer Vision · HealthTech",
+      "description": "Offline, on-device AI screening for visible skin and eye conditions built for rural India with minimal connectivity.",
+      "points": [
+        "Lightweight MobileNet classifier executing inference completely on-device without any cloud round trip.",
+        "Designed for low-infrastructure rural health workflows where internet reliability cannot be assumed.",
+        "1st place in the college internal round mid-evaluation at Smart India Hackathon 2026."
+      ],
+      "tags": ["On-device ML", "MobileNet", "Computer Vision", "Android", "SIH 2026", "HealthTech"],
+      "url": "https://github.com/treptrition",
+      "repo": ""
+    },
+    {
+      "id": "tasknexus",
+      "title": "TaskNexus-JUIT",
+      "badge": "Collaboration",
+      "year": "2026",
+      "category": "Productivity & Web",
+      "description": "Task and project collaboration hub tailored for academic and student engineering teams at JUIT.",
+      "points": [
+        "Structured task creation, assignment, milestone tracking, and group progress visibility.",
+        "Clean architecture for responsive performance and straightforward team onboarding.",
+        "Publicly maintained on GitHub with active iteration."
+      ],
+      "tags": ["Task Management", "Collaboration", "JUIT", "GitHub"],
+      "url": "https://github.com/treptrition/TaskNexus-JUIT",
+      "repo": "TaskNexus-JUIT"
+    },
+    {
+      "id": "codebyutkarsh-os",
+      "title": "codebyutkarsh.in 3D Desk OS",
+      "badge": "3D Web",
+      "year": "2026",
+      "category": "Interactive Web",
+      "description": "This interactive dual-screen Cycles-rendered desk room hosting a zero-bundler Dark Topographic Dev OS.",
+      "points": [
+        "Blender Cycles dual-viewpoint camera projection over a Draco-compressed mesh with synchronized 48-frame push-in video transitions.",
+        "Zero-bundler plain ES modules + Three.js WebGL room with dynamic lighting toggle, clickable props, and fast-lane recruiter view.",
+        "Full interactive desktop with 10 apps, 5 playable games, live GitHub repo sync, and WebAudio lo-fi radio."
+      ],
+      "tags": ["Three.js", "Blender Cycles", "GLSL", "Vanilla JS", "FFmpeg"],
+      "url": "https://codebyutkarsh.in",
+      "repo": ""
+    }
+  ]
+}

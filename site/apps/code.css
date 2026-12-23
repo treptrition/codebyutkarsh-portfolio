@@ -1,0 +1,12 @@
+.app-code { display: grid; grid-template-columns: 200px 1fr; height: 100%; background: #0a0a12; }
+@media (max-width: 640px) { .app-code { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } }
+.app-code .cd-side { border-right: 1px solid rgba(255,255,255,.08); padding: 10px; display: flex; flex-direction: column; gap: 4px; background: rgba(14,13,22,.85); }
+.app-code .cd-file { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 7px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.app-code .cd-file:hover { background: rgba(255,255,255,.06); color: #fff; }
+.app-code .cd-file.on { background: rgba(168,85,247,.2); color: #e9d5ff; border: 1px solid rgba(168,85,247,.4); }
+.app-code .cd-main { overflow: auto; padding: 18px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65; color: #e2e0f0; }
+.app-code pre { margin: 0; white-space: pre-wrap; }
+.app-code .cd-kw { color: #c084fc; }
+.app-code .cd-fn { color: #22d3ee; }
+.app-code .cd-cm { color: #6e6b85; }
+.app-code .cd-num { color: #f59e0b; }
