@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <script>if (/^\/desktop\//i.test(location.pathname)) document.write('<base href="/">');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>codebyutkarsh OS — Utkarsh Tiwari</title>
-<meta name="description" content="Dark Topographic Dev OS — interactive portfolio desktop of Utkarsh Tiwari (JUIT Solan, Developer & Photographer).">
+<title>Utkarsh XP — codebyutkarsh.in</title>
+<meta name="description" content="Utkarsh XP — classic Luna Blue desktop portfolio of Utkarsh Tiwari (JUIT Solan, Developer & Photographer).">
 <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./os.css">
 </head>
 <body>
-  <!-- Animated topographic wallpaper layer -->
+  <!-- Original sunny rolling hills wallpaper -->
   <div id="os-bg" aria-hidden="true">
     <img src="./room/desktop.jpg" alt="" class="os-wall">
     <div class="os-wall-glow"></div>
@@ -26,23 +26,32 @@
   <!-- Window stage (non-reparented DOM windows) -->
   <div id="win-stage" aria-live="polite"></div>
 
-  <!-- Launcher / Start overlay -->
-  <div id="launcher" class="os-panel hidden" role="dialog" aria-label="App Launcher">
-    <div class="ln-search-wrap">
-      <input id="ln-search" type="search" placeholder="Search apps, games, commands…" autocomplete="off" spellcheck="false">
+  <!-- Classic Two-Column Windows XP Start Menu -->
+  <div id="launcher" class="os-panel hidden" role="dialog" aria-label="Start Menu">
+    <div class="ln-head">
+      <img class="ln-avatar" src="./assets/images/profile.jpg" alt="Utkarsh Tiwari" onerror="this.style.display='none'">
+      <div>
+        <strong>Utkarsh Tiwari</strong>
+        <small>codebyutkarsh.in · JUIT Solan</small>
+      </div>
     </div>
-    <div id="ln-grid" class="ln-grid"></div>
+    <div class="ln-body">
+      <div class="ln-left" id="ln-apps"></div>
+      <div class="ln-right" id="ln-games"></div>
+    </div>
+    <div class="ln-search-wrap">
+      <input id="ln-search" type="search" placeholder="Search programs & games…" autocomplete="off" spellcheck="false">
+    </div>
     <div class="ln-foot">
-      <span class="ln-user"><span class="ln-dot"></span> utkarsh@juit-solan</span>
-      <button id="ln-room" class="ln-btn" type="button">Back to Desk</button>
+      <button id="ln-room" class="ln-btn" type="button">⏻ Back to Desk</button>
     </div>
   </div>
 
-  <!-- Taskbar / Dock -->
-  <footer id="taskbar" role="toolbar" aria-label="System Dock">
-    <button id="btn-start" class="tb-start" type="button" title="Applications (Ctrl+K)">
-      <span class="tb-logo">&lt;/&gt;</span>
-      <span>Apps</span>
+  <!-- Classic Luna Blue Taskbar -->
+  <footer id="taskbar" role="toolbar" aria-label="Taskbar">
+    <button id="btn-start" class="tb-start" type="button" title="Click here to begin (Ctrl+K)">
+      <span class="xp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>start</span>
     </button>
     <div id="tb-wins" class="tb-wins"></div>
     <div class="tb-tray">
@@ -53,16 +62,17 @@
     </div>
   </footer>
 
-  <!-- Toast notifications -->
+  <!-- XP Notification Balloon Toast -->
   <div id="os-toast" role="status" aria-live="polite"></div>
 
-  <!-- Boot splash (skipped with ?room=1 or ?desktop=1 or ?open=...) -->
+  <!-- Classic XP Boot Screen (skipped with ?room=1 or ?desktop=1 or ?open=...) -->
   <div id="os-boot" class="os-boot">
     <div class="boot-box">
-      <div class="boot-badge">CODEBYUTKARSH OS</div>
-      <div class="boot-sub">Dark Topographic Dev Environment · v2.6</div>
+      <div class="boot-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="boot-badge">Utkarsh<sup>XP</sup></div>
+      <div class="boot-sub">Portfolio Professional Edition · codebyutkarsh.in</div>
       <div class="boot-bar"><i></i></div>
-      <div class="boot-log" id="boot-log">Initializing kernel…</div>
+      <div class="boot-log" id="boot-log">Starting up…</div>
     </div>
   </div>
 

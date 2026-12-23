@@ -23,7 +23,7 @@ export default {
         </div>
         <div class="ab-sec">
           <h3>Profile</h3>
-          <p style="margin:0;line-height:1.58;color:#dad7ea">${st.about || ''}</p>
+          <p style="margin:0;line-height:1.58;color:#1f2937">${st.about || ''}</p>
           <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
             <button class="os-btn primary" id="ab-res" type="button">Open Resume</button>
             <button class="os-btn" id="ab-proj" type="button">View Projects</button>
@@ -34,7 +34,7 @@ export default {
           <h3>Education</h3>
           ${edu.map((e) => `
             <div>
-              <strong style="color:#fff">${e.title}</strong>
+              <strong style="color:#003399">${e.title}</strong>
               <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-cyan);margin:2px 0 4px">${e.when} · ${e.subtitle}</div>
               <p style="margin:0;font-size:12.5px;color:var(--text-muted)">${e.detail}</p>
             </div>
@@ -58,7 +58,7 @@ export default {
         </div>
         <div class="ab-sec">
           <h3>Creative Craft</h3>
-          <div class="ab-tags">${creative.map((t) => `<span class="os-chip" style="border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.12);color:#fde68a">${t}</span>`).join('')}</div>
+          <div class="ab-tags">${creative.map((t) => `<span class="os-chip" style="border-color:#d99a3e;background:#fff4df;color:#92400e">${t}</span>`).join('')}</div>
         </div>
       `;
       root.querySelector('#ab-res').addEventListener('click', () => ctx.openApp('resume'));

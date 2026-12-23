@@ -6,14 +6,14 @@ export default {
   minSize: [340, 320],
   single: true,
   mount(root, ctx) {
-    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:12px;gap:10px;background:#08080f;align-items:center';
+    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:12px;gap:8px;background:#ece9d8;color:#111827;align-items:center';
     root.innerHTML = `
       <div style="display:flex;width:100%;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px">
-        <span>Score: <b id="bk-s" style="color:#22d3ee">0</b> · Lives: <b id="bk-l" style="color:#f59e0b">3</b></span>
-        <button class="os-btn primary" id="bk-go" type="button" style="padding:4px 12px">Start / Reset</button>
+        <span>Score: <b id="bk-s" style="color:#003399">0</b> · Lives: <b id="bk-l" style="color:#b45309">3</b></span>
+        <button class="os-btn primary" id="bk-go" type="button" style="padding:3px 10px">Start / Reset</button>
       </div>
-      <canvas id="bk-cv" width="480" height="360" style="border:1px solid rgba(168,85,247,.4);border-radius:10px;background:#0a0a12;max-width:100%;height:auto;cursor:none"></canvas>
-      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">Move mouse or touch over the arena to control the paddle</div>
+      <canvas id="bk-cv" width="480" height="360" style="border:2px inset #aca899;background:#0a0a12;max-width:100%;height:auto;cursor:none"></canvas>
+      <div style="font-size:11px;color:#374151">Move mouse or touch over the arena to control the paddle</div>
     `;
     const cv = root.querySelector('#bk-cv'), g = cv.getContext('2d');
     const sEl = root.querySelector('#bk-s'), lEl = root.querySelector('#bk-l');

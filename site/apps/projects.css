@@ -1,16 +1,36 @@
-.app-projects { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; background: rgba(10,10,16,.55); }
-.app-projects .pj-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap; flex-shrink: 0; }
-.app-projects .pj-tab { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 7px; font-size: 12px; color: var(--text-muted); border: 1px solid transparent; }
-.app-projects .pj-tab.on { background: rgba(168,85,247,.2); border-color: rgba(168,85,247,.5); color: #fff; }
-.app-projects .pj-scroll { flex: 1; min-height: 0; overflow: auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; align-content: start; }
-.app-projects .pj-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 12px; background: rgba(20,19,30,.78); border: 1px solid rgba(255,255,255,.09); transition: border-color .16s, transform .14s; }
-.app-projects .pj-card:hover { border-color: rgba(34,211,238,.5); transform: translateY(-2px); }
+/* Windows XP — My Projects Explorer style */
+.app-projects { display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; background: #ffffff; color: #111827; }
+.app-projects .pj-bar {
+  display: flex; align-items: center; gap: 6px; padding: 7px 10px;
+  background: var(--xp-face); border-bottom: 1px solid var(--xp-border);
+  box-shadow: inset 0 1px 0 #ffffff; flex-wrap: wrap; flex-shrink: 0;
+}
+.app-projects .pj-tab {
+  all: unset; cursor: pointer; padding: 4px 11px; border-radius: 3px;
+  font-size: 11.5px; color: #111827; border: 1px solid transparent;
+}
+.app-projects .pj-tab:hover { border-color: #9dbbe8; background: #eef4fc; }
+.app-projects .pj-tab.on { background: #316ac5; border-color: #1c4d9c; color: #ffffff; font-weight: 700; }
+.app-projects .pj-scroll {
+  flex: 1; min-height: 0; overflow: auto; padding: 14px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px; align-content: start; background: #ffffff;
+}
+.app-projects .pj-card {
+  display: flex; flex-direction: column; gap: 8px; padding: 13px;
+  border-radius: 4px; background: #f8fbff; border: 1px solid #c2d5f0;
+  transition: border-color .12s, background .12s;
+}
+.app-projects .pj-card:hover { border-color: #316ac5; background: #edf4fc; }
 .app-projects .pj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.app-projects .pj-head h3 { margin: 0; font-family: var(--font-display); font-size: 16px; }
-.app-projects .pj-badge { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 8px; border-radius: 99px; background: rgba(34,211,238,.14); border: 1px solid rgba(34,211,238,.35); color: #67e8f9; white-space: nowrap; }
-.app-projects .pj-desc { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
-.app-projects .pj-pts { margin: 0; padding-left: 16px; font-size: 12px; color: #d8d5e8; line-height: 1.48; display: flex; flex-direction: column; gap: 5px; }
-.app-projects .pj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-.app-projects .pj-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-.app-projects .pj-note { grid-column: 1 / -1; padding: 12px 14px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.15); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-.app-projects .pj-meta { font-family: var(--font-mono); font-size: 11px; color: var(--accent-amber); }
+.app-projects .pj-head h3 { margin: 0; font-family: var(--font-display); font-size: 15px; color: #003399; }
+.app-projects .pj-badge {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 2px;
+  background: #e6f2e4; border: 1px solid #6ab05e; color: #1f5c1a; white-space: nowrap;
+}
+.app-projects .pj-desc { margin: 0; font-size: 12px; color: #374151; line-height: 1.45; }
+.app-projects .pj-pts { margin: 0; padding-left: 16px; font-size: 11.5px; color: #1f2937; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+.app-projects .pj-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.app-projects .pj-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.app-projects .pj-note { grid-column: 1 / -1; padding: 10px 12px; border-radius: 3px; border: 1px solid #e6d899; background: #ffffe1; font-size: 11.5px; color: #374151; }
+.app-projects .pj-meta { font-size: 10.5px; font-weight: 700; color: #b45309; }

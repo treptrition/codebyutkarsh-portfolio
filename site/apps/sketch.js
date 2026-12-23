@@ -1,12 +1,12 @@
 export default {
   id: 'sketch',
-  title: 'Sketchpad',
+  title: 'Paint',
   icon: 'sketch',
   size: [720, 480],
   minSize: [340, 260],
   single: true,
   mount(root, ctx) {
-    const colors = ['#f4f3f8', '#22d3ee', '#a855f7', '#f59e0b', '#ef4444', '#4ade80'];
+    const colors = ['#000000', '#0054e3', '#dc2626', '#16a34a', '#f59e0b', '#7c3aed', '#ffffff'];
     root.innerHTML = `
       <div class="sk-bar">
         ${colors.map((c, i) => `<button type="button" class="sk-sw${i === 1 ? ' on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}
@@ -20,14 +20,14 @@ export default {
     `;
     const cv = root.querySelector('#sk-cv');
     const g = cv.getContext('2d');
-    let color = colors[1], size = 4, drawing = false;
+    let color = colors[0], size = 4, drawing = false;
 
     function fit() {
       const w = root.querySelector('.sk-wrap').clientWidth || 700;
       const h = root.querySelector('.sk-wrap').clientHeight || 400;
       const snap = cv.width && cv.height ? cv.toDataURL() : null;
       cv.width = w; cv.height = h;
-      g.fillStyle = '#090910'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
       if (snap) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0); im.src = snap; }
     }
     setTimeout(fit, 30);
@@ -50,7 +50,7 @@ export default {
       s.classList.add('on'); color = s.dataset.c;
     }));
     root.querySelector('#sk-sz').addEventListener('input', (e) => { size = Number(e.target.value); });
-    root.querySelector('#sk-clr').addEventListener('click', () => { g.fillStyle = '#090910'; g.fillRect(0, 0, cv.width, cv.height); });
+    root.querySelector('#sk-clr').addEventListener('click', () => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, cv.width, cv.height); });
     root.querySelector('#sk-save').addEventListener('click', () => {
       const a = document.createElement('a'); a.download = 'utkarsh-sketch.png'; a.href = cv.toDataURL(); a.click();
       ctx.toast('Sketch saved as PNG!');

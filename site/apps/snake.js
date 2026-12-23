@@ -1,19 +1,19 @@
 export default {
   id: 'snake',
-  title: 'Neon Topographic Snake',
+  title: 'Snake XP',
   icon: 'snake',
   size: [520, 520],
   minSize: [320, 340],
   single: true,
   mount(root, ctx) {
-    root.style.cssText = 'display:flex;flex-direction:column;height:100%;background:#08080f;align-items:center;padding:12px;gap:10px';
+    root.style.cssText = 'display:flex;flex-direction:column;height:100%;background:#ece9d8;color:#111827;align-items:center;padding:12px;gap:8px';
     root.innerHTML = `
       <div style="display:flex;width:100%;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px">
-        <span>Score: <b id="sn-s" style="color:#22d3ee">0</b> · Best: <b id="sn-b" style="color:#f59e0b">0</b></span>
-        <button class="os-btn primary" id="sn-go" type="button" style="padding:4px 12px">Start / Restart</button>
+        <span>Score: <b id="sn-s" style="color:#003399">0</b> · Best: <b id="sn-b" style="color:#b45309">0</b></span>
+        <button class="os-btn primary" id="sn-go" type="button" style="padding:3px 10px">Start / Restart</button>
       </div>
-      <canvas id="sn-cv" width="440" height="400" style="border:1px solid rgba(168,85,247,.4);border-radius:10px;background:#0a0a12;max-width:100%;height:auto"></canvas>
-      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">Arrow keys or WASD · click Restart after game over</div>
+      <canvas id="sn-cv" width="440" height="400" style="border:2px inset #aca899;background:#0a0a12;max-width:100%;height:auto"></canvas>
+      <div style="font-size:11px;color:#374151">Arrow keys or WASD · click Restart after game over</div>
     `;
     const cv = root.querySelector('#sn-cv'), g = cv.getContext('2d');
     const scoreEl = root.querySelector('#sn-s'), bestEl = root.querySelector('#sn-b');

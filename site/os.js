@@ -9,21 +9,21 @@ const IN_ROOM = params.has('room');
 const SKIP_BOOT = IN_ROOM || params.has('desktop') || params.has('open') || params.has('shot');
 
 const APPS = [
-  { id: 'projects', label: 'Projects', icon: 'projects', color: '#22d3ee', group: 'app' },
-  { id: 'terminal', label: 'Terminal', icon: 'terminal', color: '#a855f7', group: 'app' },
-  { id: 'about', label: 'About & Wins', icon: 'about', color: '#f59e0b', group: 'app' },
-  { id: 'resume', label: 'Resume', icon: 'resume', color: '#38bdf8', group: 'app' },
-  { id: 'contact', label: 'Contact', icon: 'contact', color: '#34d399', group: 'app' },
-  { id: 'gallery', label: 'Photography', icon: 'gallery', color: '#fb7185', group: 'app' },
-  { id: 'music', label: 'Lo-Fi Radio', icon: 'music', color: '#c084fc', group: 'app' },
-  { id: 'code', label: 'Code Viewer', icon: 'code', color: '#60a5fa', group: 'app' },
-  { id: 'guestbook', label: 'Guestbook', icon: 'guestbook', color: '#fbbf24', group: 'app' },
-  { id: 'sketch', label: 'Sketchpad', icon: 'sketch', color: '#f472b6', group: 'app' },
-  { id: 'snake', label: 'Topo Snake', icon: 'snake', color: '#4ade80', group: 'game' },
-  { id: 'typer', label: 'Code Rush', icon: 'typer', color: '#22d3ee', group: 'game' },
-  { id: 'mines', label: 'Mines', icon: 'mines', color: '#fb923c', group: 'game' },
-  { id: 'game2048', label: '2048', icon: 'game2048', color: '#facc15', group: 'game' },
-  { id: 'breakout', label: 'Breakout', icon: 'breakout', color: '#e879f9', group: 'game' },
+  { id: 'projects', label: 'My Projects', icon: 'projects', color: '#e5a910', group: 'app' },
+  { id: 'about', label: 'About Me', icon: 'about', color: '#245edb', group: 'app' },
+  { id: 'resume', label: 'Resume.doc', icon: 'resume', color: '#2a6bd6', group: 'app' },
+  { id: 'contact', label: 'Outlook / Mail', icon: 'contact', color: '#0f7bd8', group: 'app' },
+  { id: 'terminal', label: 'Command Prompt', icon: 'terminal', color: '#1f2937', group: 'app' },
+  { id: 'gallery', label: 'My Pictures', icon: 'gallery', color: '#d9534f', group: 'app' },
+  { id: 'music', label: 'Media Player', icon: 'music', color: '#6b47c2', group: 'app' },
+  { id: 'code', label: 'Code Pad', icon: 'code', color: '#2b6cb0', group: 'app' },
+  { id: 'guestbook', label: 'Guestbook', icon: 'guestbook', color: '#d97706', group: 'app' },
+  { id: 'sketch', label: 'Paint', icon: 'sketch', color: '#c026d3', group: 'app' },
+  { id: 'snake', label: 'Snake XP', icon: 'snake', color: '#2f9e2b', group: 'game' },
+  { id: 'typer', label: 'Code Rush', icon: 'typer', color: '#0284c7', group: 'game' },
+  { id: 'mines', label: 'Mines', icon: 'mines', color: '#d97706', group: 'game' },
+  { id: 'game2048', label: '2048', icon: 'game2048', color: '#ca8a04', group: 'game' },
+  { id: 'breakout', label: 'Breakout', icon: 'breakout', color: '#7c3aed', group: 'game' },
 ];
 
 const siteP = fetch('./data/site.json').then((r) => r.json()).catch(() => ({ settings: {}, projects: [], achievements: [], skills: {}, education: [] }));
@@ -166,24 +166,39 @@ for (const app of APPS) {
 }
 desk.addEventListener('click', () => { if (selIcon) { selIcon.classList.remove('sel'); selIcon = null; } });
 
-// Launcher / Start menu
+// Launcher / Two-Column XP Start menu
 const launcher = document.getElementById('launcher');
 const lnSearch = document.getElementById('ln-search');
-const lnGrid = document.getElementById('ln-grid');
+const lnApps = document.getElementById('ln-apps');
+const lnGames = document.getElementById('ln-games');
 function renderLauncher(q = '') {
-  lnGrid.textContent = '';
+  lnApps.textContent = '';
+  lnGames.textContent = '';
   const needle = q.trim().toLowerCase();
+  const mkSec = (txt) => { const d = document.createElement('div'); d.className = 'ln-sec-lbl'; d.textContent = txt; return d; };
+  lnApps.append(mkSec('Programs'));
+  lnGames.append(mkSec('Games'));
   for (const app of APPS) {
     if (needle && !app.label.toLowerCase().includes(needle) && !app.id.includes(needle)) continue;
     const item = document.createElement('button');
     item.type = 'button';
     item.className = 'ln-item';
-    item.append(iconEl(app.icon, 22));
+    item.append(iconEl(app.icon, 18));
     const sp = document.createElement('span');
     sp.textContent = app.label;
     item.append(sp);
     item.addEventListener('click', () => { toggleLauncher(false); openTarget(app.id); });
-    lnGrid.append(item);
+    (app.group === 'game' ? lnGames : lnApps).append(item);
+  }
+  if (!needle) {
+    lnGames.append(mkSec('Quick Links'));
+    for (const [label, url] of [['GitHub ↗', 'https://github.com/treptrition'], ['LinkedIn ↗', 'https://linkedin.com/in/utkarsht2026'], ['Instagram ↗', 'https://instagram.com/pixel_boon']]) {
+      const a = document.createElement('a');
+      a.className = 'ln-item';
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = label;
+      lnGames.append(a);
+    }
   }
 }
 function toggleLauncher(force) {
@@ -232,7 +247,7 @@ if (SKIP_BOOT) {
 } else {
   const bar = boot.querySelector('.boot-bar i');
   const log = document.getElementById('boot-log');
-  const steps = ['Mounting topographic shaders…', 'Syncing GitHub @treptrition…', 'Starting window manager…', 'Ready.'];
+  const steps = ['Loading Luna shell…', 'Syncing GitHub @treptrition…', 'Initializing desktop icons…', 'Welcome!'];
   steps.forEach((s, i) => {
     setTimeout(() => {
       bar.style.width = `${(i + 1) * 25}%`;

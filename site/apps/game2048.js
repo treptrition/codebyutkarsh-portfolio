@@ -6,18 +6,18 @@ export default {
   minSize: [320, 380],
   single: true,
   mount(root, ctx) {
-    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:14px;gap:12px;background:#090912;align-items:center';
+    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:14px;gap:10px;background:#ece9d8;color:#111827;align-items:center';
     root.innerHTML = `
       <div style="display:flex;width:100%;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px">
-        <span>Score: <b id="g2-s" style="color:#22d3ee">0</b></span>
-        <button class="os-btn primary" id="g2-rst" type="button" style="padding:4px 12px">New Game</button>
+        <span>Score: <b id="g2-s" style="color:#003399">0</b></span>
+        <button class="os-btn primary" id="g2-rst" type="button" style="padding:3px 10px">New Game</button>
       </div>
-      <div id="g2-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:328px;padding:8px;border-radius:12px;background:#13111f;border:1px solid rgba(168,85,247,.3)"></div>
-      <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">Arrow keys or WASD to merge tiles</div>
+      <div id="g2-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:328px;padding:8px;border-radius:4px;background:#c0c0c0;border:2px inset #fff"></div>
+      <div style="font-size:11px;color:#374151">Arrow keys or WASD to merge tiles</div>
     `;
     const gridEl = root.querySelector('#g2-grid'), sEl = root.querySelector('#g2-s');
     let g, score;
-    const PAL = { 0: '#1b182a', 2: '#2e2747', 4: '#3b3061', 8: '#7e22ce', 16: '#a855f7', 32: '#0e7490', 64: '#0891b2', 128: '#d97706', 256: '#f59e0b', 512: '#dc2626', 1024: '#10b981', 2048: '#22d3ee' };
+    const PAL = { 0: '#d8d4c8', 2: '#eef4fc', 4: '#dbeafe', 8: '#60a5fa', 16: '#3b82f6', 32: '#2563eb', 64: '#1d4ed8', 128: '#f59e0b', 256: '#d97706', 512: '#dc2626', 1024: '#16a34a', 2048: '#15803d' };
 
     function addTile() {
       const empties = [];
@@ -49,7 +49,7 @@ export default {
       for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
         const v = g[r][c];
         const d = document.createElement('div');
-        d.style.cssText = `height:72px;border-radius:8px;display:grid;place-items:center;font:bold ${v >= 100 ? 18 : 22}px var(--font-display);background:${PAL[v] || '#22d3ee'};color:${v ? '#fff' : 'transparent'};border:1px solid rgba(255,255,255,.06)`;
+        d.style.cssText = `height:72px;border-radius:3px;display:grid;place-items:center;font:bold ${v >= 100 ? 18 : 22}px Tahoma,sans-serif;background:${PAL[v] || '#15803d'};color:${v ? (v <= 4 ? '#003399' : '#fff') : 'transparent'};border:${v ? '2px outset #ffffff' : '1px solid #b5b0a2'}`;
         d.textContent = v || '';
         gridEl.append(d);
       }
@@ -65,7 +65,7 @@ export default {
     addEventListener('keydown', onKey);
     root.querySelector('#g2-rst').addEventListener('click', reset);
     reset();
-    ctx.setStatus('2048 · Neon Edition');
+    ctx.setStatus('2048 · Classic XP');
     return { unmount: () => removeEventListener('keydown', onKey) };
   },
 };

@@ -33,7 +33,7 @@ export default {
 
     const banner = () => {
       print(`<pre style="margin:0 0 8px;line-height:1.15;font-size:11px;white-space:pre;overflow-x:auto"><span class="tm-p">   ____ ___  ____  _____ ______   ___   _ _____ _  __</span>\n<span class="tm-prompt">  / ___/ _ \\|  _ \\| ____|  _ \\ \\ / / | | |_   _| |/ /</span>\n<span class="tm-a"> | |  | | | | | | |  _| | |_) \\ V /| | | | | | | ' / </span>\n<span class="tm-p">  \\____\\___/|____/|_____|____/ |_|  \\___/  |_| |_|\\_\\</span></pre>`);
-      print(`<span class="tm-m">Dark Topographic Dev OS · v2.6 · type <b style="color:#22d3ee">help</b> to list commands.</span>\n`);
+      print(`<span class="tm-m">Utkarsh XP Command Prompt · v2.6 · type <b style="color:#55ffff">help</b> to list commands.</span>\n`);
     };
 
     function runMatrix() {

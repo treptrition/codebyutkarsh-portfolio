@@ -121,15 +121,36 @@ const g = scr.getContext('2d');
 const scrTex = new THREE.CanvasTexture(scr); scrTex.colorSpace = THREE.SRGBColorSpace;
 const topoImg = new Image(); topoImg.src = './room/desktop.jpg';
 function drawScreen(t) {
-  g.fillStyle = '#06070a'; g.fillRect(0, 0, scr.width, scr.height);
+  g.fillStyle = '#2364dc'; g.fillRect(0, 0, scr.width, scr.height);
   if (topoImg.complete && topoImg.naturalWidth) g.drawImage(topoImg, 0, 0, scr.width, scr.height);
-  const pulse = 0.72 + 0.28 * Math.sin(t * 2.1);
-  g.fillStyle = `rgba(10, 8, 18, ${0.42})`; g.fillRect(0, 0, scr.width, scr.height);
-  g.fillStyle = `rgba(34, 211, 238, ${pulse})`;
-  g.font = 'bold 42px "Space Grotesk", sans-serif'; g.textAlign = 'center';
-  g.fillText('CODEBYUTKARSH OS', 512, 275);
-  g.fillStyle = '#f4f3f8'; g.font = '20px "JetBrains Mono", monospace';
-  g.fillText('[ click monitor to boot ]', 512, 322);
+  const pulse = 0.80 + 0.20 * Math.sin(t * 2.2);
+  // Subtle XP Luna welcome card on the monitor before clicking to boot
+  g.fillStyle = 'rgba(0, 0, 0, 0.25)';
+  g.fillRect(268, 178, 496, 206);
+  g.fillStyle = '#ece9d8';
+  g.fillRect(260, 170, 496, 206);
+  g.strokeStyle = '#0054e3'; g.lineWidth = 4;
+  g.strokeRect(260, 170, 496, 206);
+  const grad = g.createLinearGradient(0, 170, 0, 204);
+  grad.addColorStop(0, '#3d95ff'); grad.addColorStop(1, '#0054e3');
+  g.fillStyle = grad; g.fillRect(260, 170, 496, 34);
+  g.fillStyle = '#ffffff'; g.font = 'bold 17px Tahoma, sans-serif'; g.textAlign = 'left';
+  g.fillText('Utkarsh XP — codebyutkarsh.in', 274, 193);
+  g.fillStyle = '#e04731'; g.fillRect(724, 176, 24, 22);
+  g.fillStyle = '#ffffff'; g.font = 'bold 14px Tahoma, sans-serif'; g.textAlign = 'center';
+  g.fillText('✕', 736, 192);
+  g.fillStyle = '#003399'; g.font = 'bold 34px "Trebuchet MS", sans-serif';
+  g.fillText('Utkarsh XP', 508, 256);
+  g.fillStyle = `rgba(38, 128, 34, ${pulse})`;
+  g.fillRect(368, 290, 280, 46);
+  g.strokeStyle = '#1d5e18'; g.lineWidth = 2; g.strokeRect(368, 290, 280, 46);
+  g.fillStyle = '#ffffff'; g.font = 'bold 19px Tahoma, sans-serif';
+  g.fillText('Click to Boot Desktop »', 508, 320);
+  // Mini Luna Blue taskbar strip along bottom
+  g.fillStyle = '#245edb'; g.fillRect(0, 540, 1024, 36);
+  g.fillStyle = '#3c9b35'; g.fillRect(0, 540, 96, 36);
+  g.fillStyle = '#ffffff'; g.font = 'italic bold 20px "Trebuchet MS", sans-serif'; g.textAlign = 'left';
+  g.fillText('start', 24, 565);
 }
 
 const crtMat = new THREE.ShaderMaterial({

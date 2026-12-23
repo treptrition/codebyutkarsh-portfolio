@@ -35,7 +35,7 @@ export default {
           <div class="rs-h">Projects</div>
           ${RESUME.projects.map((p) => `
             <div class="rs-item">
-              <strong>${p.name}</strong> <a style="font-size:11px;color:#6b21a8;margin-left:6px" href="${p.link}" target="_blank" rel="noopener">GitHub ↗</a>
+              <strong>${p.name}</strong> <a style="font-size:11px;color:#003399;margin-left:6px" href="${p.link}" target="_blank" rel="noopener">GitHub ↗</a>
               <div class="rs-meta">${p.stack}</div>
               <ul>${p.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>
             </div>
@@ -68,7 +68,7 @@ export default {
     root.querySelector('#rs-print').addEventListener('click', () => {
       const w = window.open('', '_blank', 'width=840,height=960');
       if (!w) return ctx.toast('Popup blocked — use Ctrl+P');
-      w.document.write(`<html><head><title>Utkarsh Tiwari Resume</title><style>body{font-family:Arial,sans-serif;padding:30px;max-width:740px;margin:auto;color:#111}h1{margin:0}h2,.rs-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6b21a8;border-bottom:1px solid #ddd;padding-bottom:3px;margin:16px 0 8px}.rs-meta{font-size:12px;color:#555}</style></head><body>${root.querySelector('#rs-paper').innerHTML}</body></html>`);
+      w.document.write(`<html><head><title>Utkarsh Tiwari Resume</title><style>body{font-family:Arial,sans-serif;padding:30px;max-width:740px;margin:auto;color:#111}h1{margin:0;color:#003399}h2,.rs-h{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#003399;border-bottom:1px solid #9dbbe8;padding-bottom:3px;margin:16px 0 8px}.rs-meta{font-size:12px;color:#555}</style></head><body>${root.querySelector('#rs-paper').innerHTML}</body></html>`);
       w.document.close(); w.print();
     });
     root.querySelector('#rs-mail').addEventListener('click', () => ctx.openMail('Request for Resume PDF — Utkarsh Tiwari'));

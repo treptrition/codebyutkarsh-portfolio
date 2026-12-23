@@ -14,15 +14,15 @@ export default {
   minSize: [340, 260],
   single: true,
   mount(root, ctx) {
-    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:18px;gap:14px;background:#090912;font-family:var(--font-mono)';
+    root.style.cssText = 'display:flex;flex-direction:column;height:100%;padding:16px;gap:12px;background:#ece9d8;color:#111827;font-family:var(--font-mono)';
     root.innerHTML = `
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)">
-        <span>WPM: <b id="ty-wpm" style="color:#22d3ee">0</b> · Acc: <b id="ty-acc" style="color:#4ade80">100%</b></span>
-        <button class="os-btn primary" id="ty-next" type="button" style="padding:4px 10px">New Snippet</button>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#374151">
+        <span>WPM: <b id="ty-wpm" style="color:#003399">0</b> · Acc: <b id="ty-acc" style="color:#15803d">100%</b></span>
+        <button class="os-btn primary" id="ty-next" type="button" style="padding:3px 10px">New Snippet</button>
       </div>
-      <div id="ty-target" style="padding:16px;border-radius:10px;background:rgba(20,19,32,.9);border:1px solid rgba(168,85,247,.32);font-size:15px;line-height:1.65;letter-spacing:.01em"></div>
+      <div id="ty-target" style="padding:14px;border-radius:3px;background:#ffffff;border:2px inset #aca899;font-size:14.5px;line-height:1.65;letter-spacing:.01em"></div>
       <input class="os-input" id="ty-in" autocomplete="off" spellcheck="false" placeholder="Start typing the line above…">
-      <div id="ty-msg" style="font-size:12px;color:#f59e0b"></div>
+      <div id="ty-msg" style="font-size:12px;color:#b45309;font-weight:700"></div>
     `;
     const targetEl = root.querySelector('#ty-target'), inp = root.querySelector('#ty-in');
     const wpmEl = root.querySelector('#ty-wpm'), accEl = root.querySelector('#ty-acc'), msgEl = root.querySelector('#ty-msg');
@@ -35,9 +35,9 @@ export default {
     }
     function render(val) {
       targetEl.innerHTML = text.split('').map((ch, i) => {
-        if (i >= val.length) return `<span style="color:#6d6b85">${ch === '<' ? '&lt;' : ch}</span>`;
+        if (i >= val.length) return `<span style="color:#6b7280">${ch === '<' ? '&lt;' : ch}</span>`;
         const ok = val[i] === ch;
-        return `<span style="color:${ok ? '#22d3ee' : '#ef4444'};${ok ? '' : 'text-decoration:underline'}">${ch === '<' ? '&lt;' : ch}</span>`;
+        return `<span style="color:${ok ? '#003399' : '#dc2626'};font-weight:700;${ok ? '' : 'text-decoration:underline'}">${ch === '<' ? '&lt;' : ch}</span>`;
       }).join('');
     }
     inp.addEventListener('input', () => {

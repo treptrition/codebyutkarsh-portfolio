@@ -140,15 +140,15 @@
     },
     {
       "id": "codebyutkarsh-os",
-      "title": "codebyutkarsh.in 3D Desk OS",
+      "title": "codebyutkarsh.in 3D Desk & Utkarsh XP",
       "badge": "3D Web",
       "year": "2026",
       "category": "Interactive Web",
-      "description": "This interactive dual-screen Cycles-rendered desk room hosting a zero-bundler Dark Topographic Dev OS.",
+      "description": "Photorealistic Cycles-rendered 3D desk room hosting a zero-bundler Windows XP (Luna Blue) themed portfolio desktop.",
       "points": [
-        "Blender Cycles dual-viewpoint camera projection over a Draco-compressed mesh with synchronized 48-frame push-in video transitions.",
-        "Zero-bundler plain ES modules + Three.js WebGL room with dynamic lighting toggle, clickable props, and fast-lane recruiter view.",
-        "Full interactive desktop with 10 apps, 5 playable games, live GitHub repo sync, and WebAudio lo-fi radio."
+        "Blender 5.3 Cycles (OptiX AgX) dual-viewpoint camera projection over a Draco-compressed 79k-tri mesh with synchronized 48-frame push-in video transitions.",
+        "Zero-bundler plain ES modules + Three.js WebGL room with sculpted hero props, curved pothos foliage, coiled aviator cable, Edison filament glass lamp, and crater-displaced moon lamp.",
+        "Full Windows XP Luna Blue desktop with 10 apps, 5 playable games, live GitHub repo sync, and WebAudio lo-fi radio."
       ],
       "tags": ["Three.js", "Blender Cycles", "GLSL", "Vanilla JS", "FFmpeg"],
       "url": "https://codebyutkarsh.in",

@@ -12,7 +12,7 @@ export default {
       { src: './room/art/poster-bhagat.jpg', title: 'Studio Wall — Portrait II', desc: 'Monochrome charcoal print from the desk wall' },
       { src: './room/art/poster-discipline.jpg', title: 'Discipline Creates Freedom', desc: 'Studio wall print' },
       { src: './room/art/poster-revolution.jpg', title: 'Revolution in Thought', desc: 'Studio wall quote print' },
-      { src: './room/desktop.jpg', title: 'Topographic Monolith', desc: 'Contour wallpaper powering this OS' },
+      { src: './room/desktop.jpg', title: 'Rolling Hills Meadow', desc: 'Original sunlit sky & meadow wallpaper powering Utkarsh XP' },
     ];
     root.innerHTML = `
       <div class="gl-head">

@@ -77,7 +77,7 @@ export default {
         }
         ctx.setStatus(`${repos.length} GitHub repos${cached ? ' (cached)' : ' (live)'}`);
       } catch (e) {
-        list.innerHTML = `<div class="pj-note">Could not reach GitHub API (${e.message}). Open <a style="color:#22d3ee" href="https://github.com/treptrition" target="_blank" rel="noopener">github.com/treptrition</a> directly.</div>`;
+        list.innerHTML = `<div class="pj-note">Could not reach GitHub API (${e.message}). Open <a style="color:#003399;font-weight:700" href="https://github.com/treptrition" target="_blank" rel="noopener">github.com/treptrition</a> directly.</div>`;
         ctx.setStatus('Offline fallback');
       }
     }
