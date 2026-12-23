@@ -1,62 +1,44 @@
 export default {
   id: 'music',
-  title: 'Lo-Fi Synth Radio & Spotify',
+  title: 'Media Player',
   icon: 'music',
-  size: [560, 500],
-  minSize: [340, 320],
+  size: [540, 440],
+  minSize: [340, 280],
   single: true,
-  mount(root, ctx) {
+  async mount(root, ctx) {
+    const data = await ctx.site;
+    const spotUrl = data?.settings?.spotifyEmbedUrl || 'https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0';
     const lofi = ctx.lofi;
     root.innerHTML = `
       <div class="mu-deck">
         <div class="mu-now">
-          <div>
-            <div class="mu-title" id="mu-t">${lofi.track.title}</div>
-            <div class="mu-sub">Built-in WebAudio Synth · zero buffering</div>
-          </div>
-          <div class="mu-bars" id="mu-bars"><i></i><i></i><i></i><i></i><i></i></div>
+          <div><div class="mu-t" id="mu-t">${lofi.track.title}</div><div class="mu-s">Built-in Lo-Fi Radio</div></div>
+          <div class="mu-eq ${lofi.playing ? 'on' : ''}" id="mu-eq"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="mu-ctrls">
-          <button class="os-btn" id="mu-prev" type="button">⏮</button>
-          <button class="os-btn primary" id="mu-play" type="button">${lofi.playing ? 'Pause' : 'Play Lo-Fi'}</button>
-          <button class="os-btn" id="mu-next" type="button">⏭</button>
-          <label style="margin-left:auto;display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">
-            Vol <input id="mu-vol" type="range" min="0" max="1" step="0.02" value="${lofi.volume}" style="width:90px">
-          </label>
+        <div class="mu-btns">
+          <button class="xp-btn" id="mu-prev" type="button">⏮</button>
+          <button class="xp-btn xp-btn-primary" id="mu-play" type="button">${lofi.playing ? '⏸ Pause' : '▶ Play'}</button>
+          <button class="xp-btn" id="mu-next" type="button">⏭</button>
+          <label style="margin-left:auto;font-size:11px;display:flex;align-items:center;gap:5px">Vol <input id="mu-vol" type="range" min="0" max="1" step="0.05" value="0.28" style="width:76px"></label>
         </div>
-        <div class="mu-tracks" id="mu-tracks"></div>
+        <div class="mu-list" id="mu-list">
+          ${lofi.tracks.map((tr, i) => `<button type="button" class="mu-tr${i === lofi.idx ? ' on' : ''}" data-i="${i}">${tr.title}</button>`).join('')}
+        </div>
       </div>
-      <div>
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:6px">Spotify Lo-Fi Beats (official embed):</div>
-        <iframe class="mu-spot" id="mu-spot" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0"></iframe>
-      </div>
+      <div style="font-size:11px;color:#374151;margin-top:4px">Spotify Lo-Fi Playlist (official embed):</div>
+      <iframe class="mu-spot xp-iframe" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="${spotUrl}"></iframe>
     `;
-    const titleEl = root.querySelector('#mu-t');
-    const playBtn = root.querySelector('#mu-play');
-    const bars = root.querySelector('#mu-bars');
-    const tracksEl = root.querySelector('#mu-tracks');
-
-    function sync() {
-      titleEl.textContent = lofi.track.title;
-      playBtn.textContent = lofi.playing ? 'Pause' : 'Play Lo-Fi';
-      bars.classList.toggle('play', lofi.playing);
-      tracksEl.textContent = '';
-      lofi.tracks.forEach((tr, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'mu-track' + (i === lofi.trackIdx ? ' on' : '');
-        b.innerHTML = `<span>${i + 1}. ${tr.title}</span><span>${tr.bpm} BPM</span>`;
-        b.addEventListener('click', () => { lofi.start(i); sync(); });
-        tracksEl.append(b);
-      });
-      ctx.setStatus(lofi.playing ? `Playing · ${lofi.track.title}` : 'Paused');
-    }
-
+    const sync = () => {
+      root.querySelector('#mu-t').textContent = lofi.track.title;
+      root.querySelector('#mu-play').textContent = lofi.playing ? '⏸ Pause' : '▶ Play';
+      root.querySelector('#mu-eq').classList.toggle('on', lofi.playing);
+      root.querySelectorAll('.mu-tr').forEach((b, i) => b.classList.toggle('on', i === lofi.idx));
+    };
     root.querySelector('#mu-play').addEventListener('click', () => { lofi.toggle(); sync(); });
     root.querySelector('#mu-prev').addEventListener('click', () => { lofi.prev(); sync(); });
     root.querySelector('#mu-next').addEventListener('click', () => { lofi.next(); sync(); });
-    root.querySelector('#mu-vol').addEventListener('input', (e) => lofi.setVolume(e.target.value));
-    sync();
+    root.querySelector('#mu-vol').addEventListener('input', (e) => lofi.setVolume(Number(e.target.value)));
+    root.querySelectorAll('.mu-tr').forEach((b) => b.addEventListener('click', () => { lofi.play(Number(b.dataset.i)); sync(); }));
+    ctx.setStatus('WebAudio Lo-Fi Synth + Spotify');
   },
 };

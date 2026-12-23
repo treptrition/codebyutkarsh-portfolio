@@ -4,84 +4,72 @@
 <meta charset="utf-8">
 <script>if (/^\/hi\//i.test(location.pathname)) document.write('<base href="/">');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Utkarsh Tiwari — Interactive 3D Desk &amp; Utkarsh XP · codebyutkarsh.in</title>
-<meta name="description" content="Step into Utkarsh Tiwari's photorealistic 3D desk setup: Cycles-rendered room running classic Windows XP-themed portfolio OS with projects, terminal, photography, radio, and games.">
+<title>Utkarsh Tiwari — Utkarsh XP · codebyutkarsh.in</title>
+<meta name="description" content="A portfolio you walk into: a cozy dusk 3D bedroom whose CRT monitor runs a Windows XP-style 3D desktop (Three.js + Blender Cycles).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Utkarsh Tiwari — codebyutkarsh.in">
-<meta property="og:description" content="Click the monitor to boot Utkarsh XP. Fast-lane résumé & top projects always one click away.">
+<meta property="og:title" content="Utkarsh Tiwari — Utkarsh XP">
+<meta property="og:description" content="Click the CRT monitor to enter Utkarsh XP. Fast-lane résumé & top work always one click away.">
 <meta property="og:image" content="./room/poster.jpg">
 <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Tahoma&display=swap" rel="stylesheet">
 <link rel="preload" href="./room/poster.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="./room/room.json" as="fetch" crossorigin>
 <link rel="preload" href="./room/room.glb" as="fetch" crossorigin>
 <link rel="preload" href="./room/projA.jpg" as="image" crossorigin>
 <style>
-  html, body { margin: 0; height: 100%; background: #0c0812; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; color: #f4f3f8; }
+  html, body { margin: 0; height: 100%; background: #141118; overflow: hidden; font-family: 'Tahoma', system-ui, sans-serif; color: #f6f2ea; }
   canvas { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; }
   #poster { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 2; transition: opacity .9s ease; }
   #poster.gone { opacity: 0; pointer-events: none; }
-  #loadbar { position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; width: 196px; height: 8px; border: 1px solid rgba(168,85,247,.5); border-radius: 99px; background: rgba(10,8,18,.72); overflow: hidden; transition: opacity .5s; }
-  #loadbar i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #a855f7, #22d3ee, #f59e0b); transition: width .25s; }
+  #loadbar { position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; width: 196px; height: 8px; border: 1px solid rgba(255,214,154,.6); border-radius: 99px; background: rgba(18,14,12,.7); overflow: hidden; transition: opacity .5s; }
+  #loadbar i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #f59e0b, #fbbf24, #60a5fa); transition: width .25s; }
   #loadbar.gone { opacity: 0; }
-  #hint { position: fixed; left: 50%; bottom: 6.5vh; transform: translateX(-50%); z-index: 4; color: #f8f5ff; font-size: 13.5px; font-family: 'JetBrains Mono', monospace; letter-spacing: .03em; text-shadow: 0 2px 10px rgba(0,0,0,.95); padding: 7px 14px; border-radius: 99px; background: rgba(12,9,20,.62); border: 1px solid rgba(168,85,247,.38); opacity: 0; transition: opacity .6s; pointer-events: none; white-space: nowrap; }
-  #hint.on { opacity: .96; animation: hintPulse 2.4s ease-in-out infinite; }
-  @keyframes hintPulse { 50% { opacity: .62; } }
-  .btn { position: fixed; z-index: 6; color: #f4f3f8; font-size: 12px; font-family: 'JetBrains Mono', monospace; cursor: pointer; border: 1px solid rgba(255,255,255,.26); padding: 7px 12px; border-radius: 8px; background: rgba(12,10,20,.68); backdrop-filter: blur(10px); text-decoration: none; transition: border-color .15s, background .15s; }
-  .btn:hover { border-color: #22d3ee; background: rgba(20,16,34,.88); }
+  #hint { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); z-index: 4; color: #fff8ea; font-size: 13px; padding: 7px 14px; border-radius: 99px; background: rgba(24,18,16,.66); border: 1px solid rgba(255,214,154,.4); opacity: 0; transition: opacity .6s; pointer-events: none; white-space: nowrap; }
+  #hint.on { opacity: .96; animation: hp 2.4s ease-in-out infinite; }
+  @keyframes hp { 50% { opacity: .62; } }
+  .btn { position: fixed; z-index: 6; color: #fff8ea; font-size: 12px; cursor: pointer; border: 1px solid rgba(255,244,224,.32); padding: 7px 12px; border-radius: 8px; background: rgba(24,18,16,.68); backdrop-filter: blur(10px); text-decoration: none; font-family: inherit; }
+  .btn:hover { border-color: #fbbf24; background: rgba(38,28,22,.88); }
   #skip { right: 18px; bottom: 16px; }
-  #fast { left: 18px; bottom: 16px; background: #f4f3f8; color: #0e0a16; border-color: #f4f3f8; font-weight: 600; }
-  #fast:hover { background: #22d3ee; border-color: #22d3ee; color: #07070c; }
+  #fast { left: 18px; bottom: 16px; background: #fff8ea; color: #1f1914; border-color: #fff8ea; font-weight: 700; }
+  #fast:hover { background: #fde68a; border-color: #fde68a; }
   #back { left: 18px; top: 16px; display: none; }
   body.zoomed #back { display: block; }
   body.zoomed #skip, body.zoomed #hint { display: none; }
   body.zoomed #fast { left: auto; right: 18px; bottom: auto; top: 16px; }
-  #eggs { position: fixed; left: 18px; bottom: 58px; z-index: 6; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fde68a; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  #eggs { position: fixed; left: 18px; bottom: 58px; z-index: 6; font-size: 11px; color: #fde68a; text-shadow: 0 2px 6px #000; opacity: 0; transition: opacity .4s; pointer-events: none; }
   #eggs.on { opacity: .92; }
   body.zoomed #eggs { display: none; }
-  #tip { position: fixed; z-index: 6; pointer-events: none; color: #f8f5ff; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 5px 10px; border-radius: 6px; background: rgba(12,10,20,.88); border: 1px solid rgba(34,211,238,.45); opacity: 0; transition: opacity .12s; white-space: nowrap; }
+  #tip { position: fixed; z-index: 6; pointer-events: none; color: #fff8ea; font-size: 11.5px; padding: 5px 10px; border-radius: 6px; background: rgba(24,18,16,.9); border: 1px solid rgba(251,191,36,.5); opacity: 0; transition: opacity .12s; white-space: nowrap; }
   #tip.on { opacity: 1; }
-  #toast { position: fixed; left: 50%; top: 16vh; transform: translateX(-50%); z-index: 8; color: #f8f5ff; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 9px 16px; border-radius: 8px; background: rgba(14,10,24,.92); border: 1px solid rgba(168,85,247,.55); opacity: 0; transition: opacity .25s; pointer-events: none; box-shadow: 0 12px 32px rgba(0,0,0,.6); }
+  #toast { position: fixed; left: 50%; top: 15vh; transform: translateX(-50%); z-index: 8; color: #fff8ea; font-size: 12.5px; padding: 9px 16px; border-radius: 8px; background: rgba(24,18,16,.92); border: 1px solid rgba(251,191,36,.55); opacity: 0; transition: opacity .22s; pointer-events: none; }
   #toast.on { opacity: 1; }
-
-  /* Live OS iframe projected exactly over the 16:9 monitor glass */
-  #crt { position: fixed; z-index: 5; overflow: hidden; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .14s ease; background: #06070a; box-shadow: 0 0 0 1px #0a0a10; }
+  #crt { position: fixed; z-index: 5; overflow: hidden; border-radius: 5px; opacity: 0; pointer-events: none; transition: opacity .14s ease; background: #1d5ccf; }
   #crt.on { opacity: 1; pointer-events: auto; transition: opacity .45s ease; }
-  #crt iframe { border: 0; width: 100%; height: 100%; display: block; background: #06070a; }
-  #crt .glass { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.04), transparent 65%, rgba(0,0,0,.22)); }
-
-  /* Modals: Fast Lane + Poster Lightbox */
-  .veil { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(6,5,12,.78); backdrop-filter: blur(8px); padding: 16px; box-sizing: border-box; }
+  #crt iframe { border: 0; width: 100%; height: 100%; display: block; }
+  .veil { position: fixed; inset: 0; z-index: 12; display: none; align-items: center; justify-content: center; background: rgba(12,10,14,.78); backdrop-filter: blur(8px); padding: 16px; box-sizing: border-box; }
   .veil.on { display: flex; }
-  .veil-x { all: unset; cursor: pointer; position: absolute; top: 10px; right: 12px; font-size: 18px; padding: 6px 10px; opacity: .75; color: inherit; }
-  .veil-x:hover { opacity: 1; }
-  #lane-card { position: relative; width: min(680px, 100%); max-height: 92vh; overflow: auto; padding: 26px 28px; border-radius: 14px; background: #0f0d18; border: 1px solid rgba(168,85,247,.4); color: #f4f3f8; box-shadow: 0 28px 80px rgba(0,0,0,.78); }
-  #lane-card .top { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-  #lane-card .pic { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; border: 2px solid rgba(34,211,238,.5); }
-  #lane-card h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; }
-  #lane-card .role { margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #22d3ee; }
-  #lane-card .about { font-size: 13.5px; line-height: 1.55; color: #c7c4d8; margin: 0 0 16px; }
-  #lane-card h2 { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #f59e0b; margin: 18px 0 8px; }
-  #lane-card .row { display: flex; flex-wrap: wrap; gap: 8px; }
-  #lane-card .go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #f4f3f8; font-size: 12.5px; font-weight: 500; text-decoration: none; cursor: pointer; font-family: inherit; }
-  #lane-card .go:hover { border-color: #22d3ee; }
-  #lane-card .go.primary { background: linear-gradient(135deg, #7e22ce, #a855f7); border-color: #c084fc; color: #fff; font-weight: 600; }
-  #lane-card .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .vx { all: unset; cursor: pointer; position: absolute; top: 10px; right: 12px; font-size: 18px; padding: 6px 10px; color: inherit; }
+  #lane-card { position: relative; width: min(680px, 100%); max-height: 92vh; overflow: auto; padding: 24px 26px; border-radius: 12px; background: #ece9d8; border: 3px solid #245edb; color: #111827; box-shadow: 0 24px 70px rgba(0,0,0,.72); }
+  #lane-card .top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  #lane-card .pic { width: 68px; height: 68px; border-radius: 8px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+  #lane-card h1 { margin: 0; font-size: 22px; color: #003399; }
+  #lane-card .role { margin: 2px 0 0; font-size: 12px; color: #b45309; font-weight: 700; }
+  #lane-card .about { font-size: 12.5px; line-height: 1.5; color: #1f2937; margin: 0 0 14px; }
+  #lane-card h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #003399; margin: 14px 0 6px; border-bottom: 1px solid #9dbbe8; padding-bottom: 2px; }
+  #lane-card .row { display: flex; flex-wrap: wrap; gap: 7px; }
+  #lane-card .go { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 4px; border: 1px solid #003c74; background: #fff; color: #111; font-size: 12px; text-decoration: none; cursor: pointer; font-family: inherit; }
+  #lane-card .go.primary { background: linear-gradient(180deg, #6cc65c, #2b7b24); border-color: #1f5c1a; color: #fff; font-weight: 700; }
+  #lane-card .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
   @media (max-width: 580px) { #lane-card .cards { grid-template-columns: 1fr; } }
-  #lane-card .card { all: unset; cursor: pointer; padding: 12px; border-radius: 10px; background: rgba(22,19,34,.85); border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 5px; }
-  #lane-card .card:hover { border-color: #22d3ee; }
-  #lane-card .card .cat { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #f59e0b; text-transform: uppercase; }
-  #lane-card .card strong { font-size: 14px; }
-  #lane-card .card .desc { font-size: 11.5px; color: #b5b2c9; line-height: 1.4; flex: 1; }
-  #lane-card .card .open { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #22d3ee; margin-top: 4px; }
-  #lb { flex-direction: column; gap: 12px; color: #f4f3f8; }
-  #lb-img { max-width: min(92vw, 680px); max-height: 70vh; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 20px 60px rgba(0,0,0,.8); }
-  #lb-t { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; text-align: center; }
-  #lb-d { font-size: 12.5px; color: #b5b2c9; text-align: center; }
-  #lb .nav { display: flex; gap: 8px; }
-  #lb .btn { position: static; }
+  #lane-card .card { all: unset; cursor: pointer; padding: 10px; border-radius: 4px; background: #fff; border: 1px solid #c2d5f0; display: flex; flex-direction: column; gap: 4px; }
+  #lane-card .card:hover { border-color: #316ac5; }
+  #lane-card .card strong { color: #003399; font-size: 13px; }
+  #lb { flex-direction: column; gap: 10px; }
+  #lb-img { max-width: min(90vw, 620px); max-height: 70vh; border: 6px solid #fff; box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+  #lb-t { font-size: 18px; font-weight: 700; text-align: center; }
+  #lb-d { font-size: 12.5px; color: #e5dccb; text-align: center; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 <script type="importmap">
@@ -92,36 +80,32 @@
 </script>
 </head>
 <body>
-  <img id="poster" src="./room/poster.jpg" alt="Utkarsh Tiwari's moody purple and amber dual-screen desk setup">
+  <img id="poster" src="./room/poster.jpg" alt="Cozy dusk bedroom with vintage CRT monitor running Utkarsh XP">
   <div id="loadbar"><i></i></div>
-  <div id="hint">Click the monitor to boot Utkarsh XP</div>
+  <div id="hint">Click the CRT monitor to enter Utkarsh XP</div>
   <button id="fast" class="btn" type="button">In a hurry? Résumé + top work</button>
-  <button id="skip" class="btn" type="button">Skip to XP ›</button>
-  <button id="back" class="btn" type="button">‹ Back to desk</button>
+  <button id="skip" class="btn" type="button">Skip to desktop ›</button>
+  <button id="back" class="btn" type="button">‹ Back to bedroom</button>
   <div id="eggs"></div>
   <div id="tip"></div>
   <div id="toast" role="status"></div>
+  <div id="crt"></div>
 
-  <div id="crt"><div class="glass"></div></div>
-
-  <!-- Recruiter Fast Lane -->
   <div id="lane" class="veil" role="dialog" aria-modal="true" aria-label="Résumé and top work">
-    <div id="lane-card"><button id="lane-x" class="veil-x" type="button" aria-label="Close">✕</button><div id="lane-body">Loading…</div></div>
+    <div id="lane-card"><button id="lane-x" class="vx" type="button" aria-label="Close">✕</button><div id="lane-body">Loading…</div></div>
   </div>
 
-  <!-- Wall Poster Lightbox -->
-  <div id="lb" class="veil" role="dialog" aria-modal="true" aria-label="Poster Artwork">
-    <button id="lb-x" class="veil-x" type="button" aria-label="Close">✕</button>
+  <div id="lb" class="veil" role="dialog" aria-modal="true" aria-label="Artwork">
+    <button id="lb-x" class="vx" type="button" aria-label="Close">✕</button>
     <img id="lb-img" alt="">
     <div><div id="lb-t"></div><div id="lb-d"></div></div>
-    <div class="nav"><button id="lb-prev" class="btn" type="button">‹ Prev</button><button id="lb-next" class="btn" type="button">Next ›</button></div>
+    <div style="display:flex;gap:8px"><button id="lb-prev" class="btn" style="position:static" type="button">‹ Prev</button><button id="lb-next" class="btn" style="position:static" type="button">Next ›</button></div>
   </div>
 
-  <!-- SEO / ATS summary -->
   <main class="sr-only">
-    <h1>Utkarsh Tiwari — codebyutkarsh.in</h1>
-    <p>B.Tech Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. Developer &amp; Photographer (@pixel_boon). Projects: FitForge (Kotlin Android strength tracker), ArogyaLens AI (SIH 2026 1st place internal mid-eval offline CV health screener), TaskNexus-JUIT.</p>
-    <a href="./desktop.html">Open Desktop OS</a>
+    <h1>Utkarsh Tiwari — Utkarsh XP Portfolio (codebyutkarsh.in)</h1>
+    <p>B.Tech CSE undergraduate at JUIT Solan. Developer &amp; Photographer (@pixel_boon). Projects: FitForge, ArogyaLens AI (SIH 2026), TaskNexus-JUIT.</p>
+    <a href="./desktop.html">Open Utkarsh XP Desktop</a>
   </main>
 
   <script type="module" src="./room.js"></script>

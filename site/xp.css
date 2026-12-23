@@ -1,0 +1,82 @@
+/* Shared Windows XP Controls — strictly reusable across all apps */
+.xp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 4px 12px; border-radius: 3px; border: 1px solid #003c74;
+  background: linear-gradient(180deg, #fff 0%, #ece9d8 88%, #dcd7c4 100%);
+  color: #111827; font: 400 11.5px var(--font-ui); cursor: pointer;
+  text-decoration: none; box-shadow: inset 0 -1px 0 rgba(0,0,0,0.08);
+}
+.xp-btn:hover { box-shadow: inset 0 0 0 2px #f5c26b; background: #f8f5ea; }
+.xp-btn:active { background: #e2ded0; transform: translateY(1px); }
+.xp-btn-primary {
+  background: linear-gradient(180deg, #6cc65c 0%, #3d9e34 75%, #2b7b24 100%);
+  border-color: #1f5c1a; color: #fff; font-weight: 700;
+}
+.xp-btn-blue {
+  background: linear-gradient(180deg, #5da0ff 0%, #2465e6 80%, #194cb8 100%);
+  border-color: #0e3485; color: #fff; font-weight: 700;
+}
+.xp-input, .xp-textarea, .xp-select {
+  width: 100%; padding: 5px 8px; border-radius: 2px;
+  border: 1px solid var(--luna-input); background: #fff; color: #111827;
+  font: 400 12px var(--font-ui); outline: none;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.08);
+}
+.xp-input:focus, .xp-textarea:focus { border-color: #0054e3; }
+.xp-toolbar {
+  display: flex; align-items: center; gap: 5px; padding: 5px 8px; flex-wrap: wrap;
+  background: var(--luna-face); border-bottom: 1px solid var(--luna-border);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.xp-tool {
+  all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 3px; border: 1px solid transparent;
+  font-size: 11.5px; color: #111827;
+}
+.xp-tool:hover { border-color: #9dbbe8; background: #fff; }
+.xp-tool.on { background: #dbeafe; border-color: #316ac5; font-weight: 700; }
+.xp-addressbar {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  background: var(--luna-face); border-bottom: 1px solid var(--luna-border);
+  font-size: 11px; color: #4b5563;
+}
+.xp-addressbar input { flex: 1; padding: 3px 6px; border: 1px solid var(--luna-input); background: #fff; font: 400 11.5px var(--font-ui); }
+.xp-menubar {
+  display: flex; gap: 2px; padding: 2px 6px; background: var(--luna-face);
+  border-bottom: 1px solid #d6d2c2; font-size: 11.5px;
+}
+.xp-menubar span { padding: 2px 7px; border-radius: 2px; cursor: default; }
+.xp-menubar span:hover { background: #316ac5; color: #fff; }
+.xp-sidepane {
+  width: 192px; flex-shrink: 0; padding: 10px 8px; overflow-y: auto;
+  background: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.xp-sidepane-box {
+  background: #d6dff7; border-radius: 4px 4px 2px 2px; overflow: hidden;
+  border: 1px solid #fff;
+}
+.xp-sidepane-box h4 {
+  margin: 0; padding: 5px 9px; font-size: 11px; font-weight: 700; color: #215dc6;
+  background: linear-gradient(90deg, #fff, #c6d3f7);
+}
+.xp-sidepane-box .sp-body { padding: 7px 9px; display: flex; flex-direction: column; gap: 5px; font-size: 11px; color: #1e3a8a; }
+.xp-sidepane-box a, .xp-sidepane-box button {
+  all: unset; cursor: pointer; font-size: 11px; color: #215dc6; text-align: left;
+}
+.xp-sidepane-box a:hover, .xp-sidepane-box button:hover { text-decoration: underline; color: #0b2e78; }
+.xp-groupbox { border: 1px solid #d0d0bf; border-radius: 4px; padding: 10px 12px; background: #fff; }
+.xp-listview { width: 100%; border-collapse: collapse; font-size: 11.5px; background: #fff; }
+.xp-listview th { text-align: left; padding: 5px 8px; background: var(--luna-face); border-bottom: 1px solid #aca899; font-weight: 700; }
+.xp-listview td { padding: 5px 8px; border-bottom: 1px solid #eef2f7; }
+.xp-listview tr:hover td { background: #e8f1fc; }
+.xp-chip { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 10.5px; background: #e6effc; border: 1px solid #9dbbe8; color: #15428b; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 15px; height: 15px; }
+::-webkit-scrollbar-track { background: #f2f0e4; border-left: 1px solid #ddd9c8; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #dce8fc, #b8cff5 60%, #a5c0f0);
+  border: 1px solid #fff; outline: 1px solid #7f9db9; border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(90deg, #c5dafb, #9bbef5); }

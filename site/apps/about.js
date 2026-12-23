@@ -1,70 +1,73 @@
 export default {
   id: 'about',
-  title: 'About & Achievements',
+  title: 'About Me — Utkarsh Tiwari',
   icon: 'about',
-  size: [760, 560],
+  size: [740, 500],
   minSize: [360, 280],
   single: true,
-  mount(root, ctx) {
-    ctx.site.then((data) => {
-      const st = data.settings || {};
-      const edu = data.education || [];
-      const wins = data.achievements || [];
-      const tech = data.skills?.technical || [];
-      const creative = data.skills?.creative || [];
-      root.innerHTML = `
-        <div class="ab-hero">
-          <img class="ab-photo" src="./assets/images/profile.jpg" alt="Utkarsh Tiwari" onerror="this.style.display='none'">
-          <div>
-            <h2>${st.displayName || 'Utkarsh Tiwari'}</h2>
-            <p class="ab-role">${st.role || ''}</p>
-            <p class="ab-quote">“${st.quote || ''}”</p>
-          </div>
-        </div>
-        <div class="ab-sec">
-          <h3>Profile</h3>
-          <p style="margin:0;line-height:1.58;color:#1f2937">${st.about || ''}</p>
-          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-            <button class="os-btn primary" id="ab-res" type="button">Open Resume</button>
-            <button class="os-btn" id="ab-proj" type="button">View Projects</button>
-            <button class="os-btn cyan" id="ab-cnt" type="button">Contact Me</button>
-          </div>
-        </div>
-        <div class="ab-sec">
-          <h3>Education</h3>
-          ${edu.map((e) => `
-            <div>
-              <strong style="color:#003399">${e.title}</strong>
-              <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-cyan);margin:2px 0 4px">${e.when} · ${e.subtitle}</div>
-              <p style="margin:0;font-size:12.5px;color:var(--text-muted)">${e.detail}</p>
+  async mount(root, ctx) {
+    const data = await ctx.site;
+    const st = data.settings || {};
+    const edu = data.education || [];
+    const wins = data.achievements || [];
+    const skills = data.skills || {};
+    root.innerHTML = `
+      <div class="ab-wrap">
+        <aside class="xp-sidepane">
+          <div class="xp-sidepane-box">
+            <h4>Quick Actions</h4>
+            <div class="sp-body">
+              <button type="button" id="ab-res">View Resume</button>
+              <button type="button" id="ab-prj">My Projects</button>
+              <button type="button" id="ab-pic">My Pictures</button>
+              <button type="button" id="ab-mail">Send Mail</button>
             </div>
-          `).join('')}
-        </div>
-        <div class="ab-sec">
-          <h3>Hackathons, Leadership &amp; Creative Wins</h3>
-          <div class="ab-grid">
-            ${wins.map((w) => `
-              <div class="ab-win">
-                <strong>${w.title}</strong>
-                <small>${w.meta}</small>
-                <p>${w.description}</p>
-              </div>
-            `).join('')}
+          </div>
+          <div class="xp-sidepane-box">
+            <h4>Details</h4>
+            <div class="sp-body">
+              <span><strong>${st.displayName || 'Utkarsh Tiwari'}</strong></span>
+              <span>JUIT Solan, HP</span>
+              <span>@treptrition</span>
+              <span>@pixel_boon</span>
+            </div>
+          </div>
+        </aside>
+        <div class="ab-main">
+          <div class="ab-hero">
+            <img src="./assets/images/profile.jpg" alt="Utkarsh Tiwari" onerror="this.style.display='none'">
+            <div>
+              <h2>${st.displayName || 'Utkarsh Tiwari'}</h2>
+              <p class="ab-role">${st.role || 'CSE Undergrad · Developer · Photographer'}</p>
+              <p class="ab-q">${st.quote || ''}</p>
+            </div>
+          </div>
+          <div class="xp-groupbox">
+            <h3>Bio</h3>
+            <p style="margin:0;line-height:1.5">${st.about || ''}</p>
+          </div>
+          <div class="xp-groupbox">
+            <h3>Education</h3>
+            ${edu.map((e) => `<div><strong>${e.title}</strong><div class="ab-meta">${e.subtitle} · ${e.when}</div><p style="margin:2px 0 0">${e.detail}</p></div>`).join('')}
+          </div>
+          <div class="xp-groupbox">
+            <h3>Hackathons &amp; Creative Recognition</h3>
+            <div class="ab-grid">
+              ${wins.map((w) => `<div class="ab-card"><strong>${w.title}</strong><small>${w.meta}</small><p>${w.description}</p></div>`).join('')}
+            </div>
+          </div>
+          <div class="xp-groupbox">
+            <h3>Skills</h3>
+            <div class="ab-tags">${(skills.technical || []).map((t) => `<span class="xp-chip">${t}</span>`).join('')}</div>
+            <div class="ab-tags" style="margin-top:6px">${(skills.creative || []).map((t) => `<span class="xp-chip ab-amber">${t}</span>`).join('')}</div>
           </div>
         </div>
-        <div class="ab-sec">
-          <h3>Technical Stack</h3>
-          <div class="ab-tags">${tech.map((t) => `<span class="os-chip">${t}</span>`).join('')}</div>
-        </div>
-        <div class="ab-sec">
-          <h3>Creative Craft</h3>
-          <div class="ab-tags">${creative.map((t) => `<span class="os-chip" style="border-color:#d99a3e;background:#fff4df;color:#92400e">${t}</span>`).join('')}</div>
-        </div>
-      `;
-      root.querySelector('#ab-res').addEventListener('click', () => ctx.openApp('resume'));
-      root.querySelector('#ab-proj').addEventListener('click', () => ctx.openApp('projects'));
-      root.querySelector('#ab-cnt').addEventListener('click', () => ctx.openApp('contact'));
-      ctx.setStatus(st.location || 'JUIT Solan');
-    });
+      </div>
+    `;
+    root.querySelector('#ab-res').addEventListener('click', () => ctx.openApp('resume'));
+    root.querySelector('#ab-prj').addEventListener('click', () => ctx.openApp('projects'));
+    root.querySelector('#ab-pic').addEventListener('click', () => ctx.openApp('media'));
+    root.querySelector('#ab-mail').addEventListener('click', () => ctx.openApp('contact'));
+    ctx.setStatus('JUIT Solan · Himachal Pradesh, India');
   },
 };

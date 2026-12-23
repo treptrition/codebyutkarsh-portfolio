@@ -1,0 +1,10 @@
+.app-browser { display: flex; flex-direction: column; height: 100%; background: #fff; }
+.app-browser .br-page { flex: 1; overflow: auto; padding: 16px; }
+.app-browser .br-hero { padding: 14px; border-radius: 4px; background: linear-gradient(135deg, #245edb, #60a5fa); color: #fff; margin-bottom: 12px; }
+.app-browser .br-hero h2 { margin: 0 0 3px; }
+.app-browser .br-hero p { margin: 0; font-size: 12px; color: #eff6ff; }
+.app-browser .br-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.app-browser .br-card { padding: 10px; border: 1px solid #c2d5f0; background: #f8fbff; border-radius: 3px; }
+.app-browser .br-card strong { color: #003399; display: block; margin-bottom: 4px; }
+.app-browser .br-card p { margin: 0 0 8px; font-size: 11.5px; color: #374151; }
+.app-browser .br-links { display: flex; gap: 6px; flex-wrap: wrap; }

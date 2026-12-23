@@ -1,13 +1,7 @@
-/* Windows XP — Outlook / Mail Express style */
-.app-contact { padding: 14px; overflow: auto; height: 100%; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; background: var(--xp-face); color: #111827; }
-@media (max-width: 680px) { .app-contact { grid-template-columns: 1fr; } }
-.app-contact .ct-card {
-  padding: 14px; border-radius: 4px;
-  background: #ffffff; border: 1px solid #9dbbe8;
-}
-.app-contact h3 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid #d4e2f4; font-family: var(--font-display); font-size: 13.5px; color: #003399; }
-.app-contact label { display: block; font-size: 11px; color: #374151; margin: 8px 0 3px; font-weight: 700; }
-.app-contact textarea { min-height: 108px; resize: vertical; }
-.app-contact .ct-map { width: 100%; height: 210px; border: 1px solid var(--xp-input-bdr); border-radius: 2px; margin-top: 8px; background: #f3f4f6; }
-.app-contact .ct-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.app-contact .ct-status { margin-top: 8px; font-size: 11px; color: #0054e3; font-weight: 700; }
+.app-contact { padding: 12px; height: 100%; overflow: auto; background: var(--luna-face); }
+.app-contact .ct-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; }
+@media (max-width: 660px) { .app-contact .ct-wrap { grid-template-columns: 1fr; } }
+.app-contact h3 { margin: 0 0 8px; color: #003399; border-bottom: 1px solid #d4e2f4; padding-bottom: 3px; font-size: 13px; }
+.app-contact label { display: block; font-size: 11px; font-weight: 700; margin: 7px 0 3px; color: #374151; }
+.app-contact .ct-map { width: 100%; height: 220px; border: 1px solid var(--luna-input); }
+.app-contact .ct-st { margin-top: 8px; font-size: 11px; font-weight: 700; color: #0054e3; }

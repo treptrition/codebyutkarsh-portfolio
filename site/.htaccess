@@ -1,26 +1,19 @@
-# Hostinger / Apache friendly static hosting config for codebyutkarsh.in 3D Desk OS
+# Hostinger / Apache / LiteSpeed static hosting config for codebyutkarsh.in
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Block direct public access to local dev server
 RewriteRule ^dev(/|$) - [F,L]
-
-# Personalized recruiter links: /hi/company -> index.html
 RewriteRule ^hi/([a-zA-Z0-9-]+)/?$ index.html [L,QSA]
-
-# Clean URL for /desktop
 RewriteRule ^desktop/?$ desktop.html [L,QSA]
 
-# Security headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
-# Proper MIME types for 3D GLB & video
 AddType model/gltf-binary .glb
 AddType video/mp4 .mp4
 AddType application/wasm .wasm

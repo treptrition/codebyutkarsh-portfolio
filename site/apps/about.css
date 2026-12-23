@@ -1,32 +1,17 @@
-/* Windows XP — About Me / System Properties style */
-.app-about { padding: 14px; overflow: auto; height: 100%; background: var(--xp-face); color: #111827; }
-.app-about .ab-hero {
-  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-  padding: 14px; background: linear-gradient(135deg, #245edb 0%, #4b8bf5 100%);
-  border: 1px solid #0e3a8c; border-radius: 5px; color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
-}
-.app-about .ab-photo { width: 82px; height: 82px; border-radius: 6px; object-fit: cover; border: 3px solid #ffffff; box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
-.app-about .ab-hero h2 { margin: 0 0 3px; font-family: var(--font-display); font-size: 19px; color: #fff; text-shadow: 1px 1px 0 rgba(0,0,0,0.35); }
-.app-about .ab-role { font-size: 11.5px; color: #e0ecff; margin: 0 0 4px; font-weight: 700; }
-.app-about .ab-quote { margin: 0; font-style: italic; color: #dbeafe; font-size: 11.5px; }
-.app-about .ab-sec {
-  margin-top: 12px; padding: 12px 14px; border-radius: 4px;
-  background: #ffffff; border: 1px solid #9dbbe8;
-  box-shadow: inset 0 1px 0 #f4f8ff;
-}
-.app-about .ab-sec h3 {
-  margin: 0 0 8px; padding-bottom: 4px;
-  border-bottom: 1px solid #c6d9f1;
-  font-family: var(--font-display); font-size: 12px; font-weight: 700;
-  color: #003399;
-}
-.app-about .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
-.app-about .ab-win {
-  padding: 10px; border-radius: 3px;
-  background: #f5f8fd; border: 1px solid #c2d5f0;
-}
-.app-about .ab-win strong { display: block; font-size: 12.5px; margin-bottom: 2px; color: #0b3c8a; }
-.app-about .ab-win small { display: block; font-size: 10.5px; color: #b45309; font-weight: 700; margin-bottom: 4px; }
-.app-about .ab-win p { margin: 0; font-size: 11.5px; color: #374151; line-height: 1.42; }
-.app-about .ab-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.app-about .ab-wrap { display: flex; height: 100%; background: #fff; }
+.app-about .ab-main { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.app-about .ab-hero { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 12px; border-radius: 5px; background: linear-gradient(135deg, #245edb, #4b8bf5); color: #fff; }
+.app-about .ab-hero img { width: 76px; height: 76px; border-radius: 6px; object-fit: cover; border: 3px solid #fff; }
+.app-about .ab-hero h2 { margin: 0 0 2px; font-size: 19px; }
+.app-about .ab-role { margin: 0 0 3px; font-size: 11.5px; color: #dbeafe; font-weight: 700; }
+.app-about .ab-q { margin: 0; font-style: italic; font-size: 11.5px; color: #eff6ff; }
+.app-about h3 { margin: 0 0 6px; font-size: 12px; color: #003399; border-bottom: 1px solid #c6d9f1; padding-bottom: 3px; }
+.app-about .ab-meta { font-size: 11px; color: #b45309; font-weight: 700; }
+.app-about .ab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; }
+.app-about .ab-card { padding: 8px 10px; background: #f5f8fd; border: 1px solid #c2d5f0; border-radius: 3px; }
+.app-about .ab-card strong { display: block; color: #0b3c8a; font-size: 12px; }
+.app-about .ab-card small { display: block; color: #b45309; font-size: 10px; font-weight: 700; margin: 2px 0; }
+.app-about .ab-card p { margin: 0; font-size: 11px; color: #374151; line-height: 1.4; }
+.app-about .ab-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.app-about .ab-amber { background: #fff4df; border-color: #d99a3e; color: #92400e; }
+@media (max-width: 640px) { .app-about .ab-wrap { flex-direction: column; } .app-about .xp-sidepane { width: 100%; } }

@@ -1,82 +1,32 @@
 export default {
-  id: 'snake',
-  title: 'Snake XP',
-  icon: 'snake',
-  size: [520, 520],
-  minSize: [320, 340],
-  single: true,
+  id: 'snake', title: 'Grass Snake', icon: 'snake', css: false, size: [480, 480], minSize: [320, 340], single: true,
   mount(root, ctx) {
-    root.style.cssText = 'display:flex;flex-direction:column;height:100%;background:#ece9d8;color:#111827;align-items:center;padding:12px;gap:8px';
-    root.innerHTML = `
-      <div style="display:flex;width:100%;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px">
-        <span>Score: <b id="sn-s" style="color:#003399">0</b> · Best: <b id="sn-b" style="color:#b45309">0</b></span>
-        <button class="os-btn primary" id="sn-go" type="button" style="padding:3px 10px">Start / Restart</button>
-      </div>
-      <canvas id="sn-cv" width="440" height="400" style="border:2px inset #aca899;background:#0a0a12;max-width:100%;height:auto"></canvas>
-      <div style="font-size:11px;color:#374151">Arrow keys or WASD · click Restart after game over</div>
-    `;
-    const cv = root.querySelector('#sn-cv'), g = cv.getContext('2d');
-    const scoreEl = root.querySelector('#sn-s'), bestEl = root.querySelector('#sn-b');
-    const N = 22, CS = 20;
-    let best = Number(localStorage.getItem('ut.snake.best') || 0); bestEl.textContent = String(best);
-    let snake, dir, nextDir, food, score, timer = 0, alive = false;
-
-    function spawnFood() {
-      do { food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * 20) }; }
-      while (snake.some((s) => s.x === food.x && s.y === food.y));
-    }
+    root.style.cssText = 'display:flex;flex-direction:column;height:100%;background:#ece9d8;align-items:center;padding:10px;gap:8px';
+    root.innerHTML = `<div style="display:flex;width:100%;justify-content:space-between;align-items:center;font:bold 12px monospace"><span>Score: <b id="sn-s" style="color:#003399">0</b></span><button class="xp-btn xp-btn-primary" id="sn-go" type="button">Start</button></div><canvas id="sn-cv" width="420" height="380" style="border:2px inset #aca899;background:#2f7d22;max-width:100%;height:auto"></canvas><div style="font-size:11px;color:#374151">Arrow keys or WASD</div>`;
+    const cv = root.querySelector('#sn-cv'), g = cv.getContext('2d'), sEl = root.querySelector('#sn-s');
+    const W = 21, H = 19, CS = 20;
+    let snake, dir, food, score, t = 0, alive = false;
+    const spawn = () => { do { food = { x: Math.random() * W | 0, y: Math.random() * H | 0 }; } while (snake.some((s) => s.x === food.x && s.y === food.y)); };
     function draw() {
-      g.fillStyle = '#090912'; g.fillRect(0, 0, cv.width, cv.height);
-      g.strokeStyle = 'rgba(168,85,247,.07)'; g.lineWidth = 1;
-      for (let i = 0; i <= N; i++) { g.beginPath(); g.moveTo(i * CS, 0); g.lineTo(i * CS, cv.height); g.stroke(); }
-      for (let j = 0; j <= 20; j++) { g.beginPath(); g.moveTo(0, j * CS); g.lineTo(cv.width, j * CS); g.stroke(); }
-      if (food) {
-        g.fillStyle = '#f59e0b'; g.shadowColor = '#f59e0b'; g.shadowBlur = 12;
-        g.beginPath(); g.arc(food.x * CS + CS / 2, food.y * CS + CS / 2, 7, 0, Math.PI * 2); g.fill();
-        g.shadowBlur = 0;
-      }
-      snake.forEach((s, i) => {
-        g.fillStyle = i === 0 ? '#22d3ee' : `hsl(${265 - i * 2}, 85%, ${62 - Math.min(25, i)}%)`;
-        g.fillRect(s.x * CS + 2, s.y * CS + 2, CS - 4, CS - 4);
-      });
-      if (!alive) {
-        g.fillStyle = 'rgba(6,6,12,.68)'; g.fillRect(0, 0, cv.width, cv.height);
-        g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center';
-        g.fillText(score > 0 ? `Game Over — ${score}` : 'Press Start', cv.width / 2, cv.height / 2);
-      }
-    }
-    function tick() {
-      if (!alive) return;
-      dir = nextDir;
-      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= 20 || snake.some((s) => s.x === head.x && s.y === head.y)) {
-        alive = false; clearInterval(timer); ctx.sound('error');
-        if (score > best) { best = score; bestEl.textContent = String(best); try { localStorage.setItem('ut.snake.best', String(best)); } catch (_) {} }
-        return draw();
-      }
-      snake.unshift(head);
-      if (head.x === food.x && head.y === food.y) { score += 10; scoreEl.textContent = String(score); ctx.sound('ding'); spawnFood(); }
-      else snake.pop();
-      draw();
+      g.fillStyle = '#2d7d20'; g.fillRect(0, 0, cv.width, cv.height);
+      g.fillStyle = '#369026'; for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if ((x + y) % 2 === 0) g.fillRect(x * CS, y * CS, CS, CS);
+      g.fillStyle = '#ef4444'; g.beginPath(); g.arc(food.x * CS + 10, food.y * CS + 10, 7, 0, Math.PI * 2); g.fill();
+      snake.forEach((s, i) => { g.fillStyle = i ? '#bef264' : '#facc15'; g.fillRect(s.x * CS + 2, s.y * CS + 2, CS - 4, CS - 4); });
     }
     function start() {
-      clearInterval(timer);
-      snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
-      dir = nextDir = { x: 1, y: 0 }; score = 0; scoreEl.textContent = '0'; alive = true;
-      spawnFood(); draw();
-      timer = setInterval(tick, 115);
+      clearInterval(t); snake = [{ x: 10, y: 9 }, { x: 9, y: 9 }]; dir = { x: 1, y: 0 }; score = 0; sEl.textContent = '0'; alive = true; spawn(); draw();
+      t = setInterval(() => {
+        if (!alive) return;
+        const h = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (h.x < 0 || h.y < 0 || h.x >= W || h.y >= H || snake.some((s) => s.x === h.x && s.y === h.y)) { alive = false; clearInterval(t); ctx.sound('error'); return ctx.toast(`Game over! Score: ${score}`); }
+        snake.unshift(h);
+        if (h.x === food.x && h.y === food.y) { score += 10; sEl.textContent = String(score); ctx.sound('ding'); spawn(); } else snake.pop();
+        draw();
+      }, 115);
     }
-    const onKey = (e) => {
-      const k = e.key.toLowerCase();
-      if ((k === 'arrowup' || k === 'w') && dir.y === 0) nextDir = { x: 0, y: -1 };
-      else if ((k === 'arrowdown' || k === 's') && dir.y === 0) nextDir = { x: 0, y: 1 };
-      else if ((k === 'arrowleft' || k === 'a') && dir.x === 0) nextDir = { x: -1, y: 0 };
-      else if ((k === 'arrowright' || k === 'd') && dir.x === 0) nextDir = { x: 1, y: 0 };
-    };
-    addEventListener('keydown', onKey);
-    root.querySelector('#sn-go').addEventListener('click', start);
-    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }]; score = 0; draw();
-    ctx.setStatus('Neon Topographic Snake');
-    return { unmount: () => { clearInterval(timer); removeEventListener('keydown', onKey); } };
+    const kd = (e) => { const k = e.key.toLowerCase(); if ((k === 'arrowup' || k === 'w') && dir.y !== 1) dir = { x: 0, y: -1 }; else if ((k === 'arrowdown' || k === 's') && dir.y !== -1) dir = { x: 0, y: 1 }; else if ((k === 'arrowleft' || k === 'a') && dir.x !== 1) dir = { x: -1, y: 0 }; else if ((k === 'arrowright' || k === 'd') && dir.x !== -1) dir = { x: 1, y: 0 }; };
+    addEventListener('keydown', kd); root.querySelector('#sn-go').addEventListener('click', start); start();
+    ctx.setStatus('Grass Snake · Classic');
+    return { unmount: () => { clearInterval(t); removeEventListener('keydown', kd); } };
   },
 };

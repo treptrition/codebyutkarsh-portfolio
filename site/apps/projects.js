@@ -2,99 +2,86 @@ import { fetchRepos } from '../lib/github.js';
 
 export default {
   id: 'projects',
-  title: 'Projects Explorer',
+  title: 'My Projects',
   icon: 'projects',
-  size: [860, 560],
-  minSize: [380, 300],
+  size: [820, 520],
+  minSize: [420, 300],
   single: true,
-  mount(root, ctx) {
+  async mount(root, ctx) {
+    const data = await ctx.site;
+    const projects = data.projects || [];
     root.innerHTML = `
-      <div class="pj-bar">
-        <button class="pj-tab on" data-tab="featured" type="button">Featured Projects</button>
-        <button class="pj-tab" data-tab="github" type="button">GitHub Repos (@treptrition)</button>
-        <a class="os-btn" style="margin-left:auto;padding:5px 11px;font-size:12px" href="https://github.com/treptrition" target="_blank" rel="noopener">github.com/treptrition ↗</a>
+      <div class="xp-toolbar">
+        <button class="xp-tool on" data-tab="feat" type="button">Featured</button>
+        <button class="xp-tool" data-tab="gh" type="button">GitHub (@treptrition)</button>
+        <a class="xp-btn" style="margin-left:auto" href="https://github.com/treptrition" target="_blank" rel="noopener">github.com/treptrition ↗</a>
       </div>
-      <div class="pj-scroll" id="pj-list"></div>
+      <div class="pj-wrap">
+        <aside class="xp-sidepane">
+          <div class="xp-sidepane-box">
+            <h4>Project Tasks</h4>
+            <div class="sp-body">
+              <button type="button" id="pj-t1">View Featured</button>
+              <button type="button" id="pj-t2">Sync Live GitHub</button>
+              <button type="button" id="pj-t3">Open Explorer</button>
+            </div>
+          </div>
+          <div class="xp-sidepane-box">
+            <h4>Stats</h4>
+            <div class="sp-body">
+              <span>${projects.length} featured projects</span>
+              <span>Offline-first &amp; 3D Web</span>
+            </div>
+          </div>
+        </aside>
+        <div class="pj-grid" id="pj-grid"></div>
+      </div>
     `;
-    const list = root.querySelector('#pj-list');
-    let siteData = null;
-    let activeTab = 'featured';
+    const grid = root.querySelector('#pj-grid');
 
-    function renderFeatured() {
-      list.textContent = '';
-      const projects = siteData?.projects || [];
-      for (const p of projects) {
-        const card = document.createElement('article');
-        card.className = 'pj-card';
-        const pts = (p.points || []).map((pt) => `<li>${pt}</li>`).join('');
-        const tags = (p.tags || []).map((t) => `<span class="os-chip">${t}</span>`).join('');
-        card.innerHTML = `
-          <div class="pj-head">
-            <h3>${p.title}</h3>
-            <span class="pj-badge">${p.badge || p.year || 'Project'}</span>
-          </div>
+    function showFeatured() {
+      grid.innerHTML = projects.map((p) => `
+        <div class="pj-card">
+          <div class="pj-top"><h3>${p.title}</h3><span class="pj-badge">${p.badge}</span></div>
           <p class="pj-desc">${p.description}</p>
-          ${pts ? `<ul class="pj-pts">${pts}</ul>` : ''}
-          <div class="pj-tags">${tags}</div>
-          <div class="pj-actions">
-            <a class="os-btn primary" href="${p.url}" target="_blank" rel="noopener">View Source ↗</a>
-            <button class="os-btn cyan" type="button" data-code="${p.id}">Architecture Notes</button>
+          <ul>${(p.points || []).map((pt) => `<li>${pt}</li>`).join('')}</ul>
+          <div class="pj-tags">${(p.tags || []).map((t) => `<span class="xp-chip">${t}</span>`).join('')}</div>
+          <div class="pj-act">
+            <a class="xp-btn xp-btn-primary" href="${p.url}" target="_blank" rel="noopener">Source ↗</a>
+            <button class="xp-btn" type="button" data-open="${p.id}">Preview in Explorer</button>
           </div>
-        `;
-        card.querySelector('[data-code]').addEventListener('click', () => ctx.openApp('code', { projectId: p.id }));
-        list.append(card);
-      }
+        </div>
+      `).join('');
+      grid.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => ctx.openApp('browser', { projectId: b.dataset.open })));
       ctx.setStatus(`${projects.length} featured projects`);
     }
 
-    async function renderGitHub() {
-      list.innerHTML = `<div class="pj-note">Syncing public repositories from GitHub (@treptrition)…</div>`;
-      ctx.setStatus('Fetching GitHub API…');
+    async function showGH() {
+      grid.innerHTML = '<div style="padding:14px">Syncing repositories from api.github.com…</div>';
       try {
-        const user = siteData?.settings?.githubUser || 'treptrition';
-        const { repos, cached } = await fetchRepos(user);
-        list.textContent = '';
-        if (!repos.length) {
-          list.innerHTML = `<div class="pj-note">No public repositories returned. Visit github.com/${user}.</div>`;
-          return;
-        }
-        for (const r of repos) {
-          const card = document.createElement('article');
-          card.className = 'pj-card';
-          const dt = r.updated ? new Date(r.updated).toLocaleDateString() : '';
-          card.innerHTML = `
-            <div class="pj-head">
-              <h3>${r.name}</h3>
-              <span class="pj-badge">${r.language}</span>
-            </div>
+        const { repos, cached } = await fetchRepos('treptrition');
+        grid.innerHTML = repos.map((r) => `
+          <div class="pj-card">
+            <div class="pj-top"><h3>${r.name}</h3><span class="pj-badge">${r.language}</span></div>
             <p class="pj-desc">${r.description}</p>
-            <div class="pj-meta">★ ${r.stars} · Updated ${dt}</div>
-            <div class="pj-actions">
-              <a class="os-btn" href="${r.url}" target="_blank" rel="noopener">Open Repo ↗</a>
-            </div>
-          `;
-          list.append(card);
-        }
-        ctx.setStatus(`${repos.length} GitHub repos${cached ? ' (cached)' : ' (live)'}`);
+            <div class="pj-act"><a class="xp-btn xp-btn-blue" href="${r.url}" target="_blank" rel="noopener">Open Repo ↗</a><span style="font-size:10.5px;color:#4b5563">★ ${r.stars}</span></div>
+          </div>
+        `).join('');
+        ctx.setStatus(`${repos.length} GitHub repos${cached ? ' (cached)' : ''}`);
       } catch (e) {
-        list.innerHTML = `<div class="pj-note">Could not reach GitHub API (${e.message}). Open <a style="color:#003399;font-weight:700" href="https://github.com/treptrition" target="_blank" rel="noopener">github.com/treptrition</a> directly.</div>`;
-        ctx.setStatus('Offline fallback');
+        grid.innerHTML = `<div style="padding:14px">Could not reach GitHub API (${e.message}). <a href="https://github.com/treptrition" target="_blank" rel="noopener">Open GitHub ↗</a></div>`;
       }
     }
 
-    root.querySelectorAll('.pj-tab').forEach((b) => {
-      b.addEventListener('click', () => {
-        root.querySelectorAll('.pj-tab').forEach((x) => x.classList.remove('on'));
-        b.classList.add('on');
-        activeTab = b.dataset.tab;
-        if (activeTab === 'featured') renderFeatured();
-        else renderGitHub();
-      });
-    });
-
-    ctx.site.then((data) => {
-      siteData = data;
-      renderFeatured();
-    });
+    const tabs = root.querySelectorAll('[data-tab]');
+    const setTab = (t) => {
+      tabs.forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+      if (t === 'feat') showFeatured(); else showGH();
+    };
+    tabs.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    root.querySelector('#pj-t1').addEventListener('click', () => setTab('feat'));
+    root.querySelector('#pj-t2').addEventListener('click', () => setTab('gh'));
+    root.querySelector('#pj-t3').addEventListener('click', () => ctx.openApp('browser'));
+    showFeatured();
   },
 };

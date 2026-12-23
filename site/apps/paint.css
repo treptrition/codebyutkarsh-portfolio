@@ -1,0 +1,6 @@
+.app-paint { display: flex; flex-direction: column; height: 100%; background: var(--luna-face); }
+.app-paint .pt-wrap { flex: 1; min-height: 0; overflow: hidden; padding: 8px; background: #808080; }
+.app-paint canvas { display: block; background: #fff; cursor: crosshair; touch-action: none; box-shadow: 2px 2px 6px rgba(0,0,0,0.35); }
+.app-paint .pt-pal { display: flex; align-items: center; gap: 4px; padding: 6px 10px; background: var(--luna-face); border-top: 1px solid #fff; flex-wrap: wrap; }
+.app-paint .pt-sw { all: unset; cursor: pointer; width: 20px; height: 20px; border: 2px inset #fff; }
+.app-paint .pt-sw.on { outline: 2px solid #0054e3; }

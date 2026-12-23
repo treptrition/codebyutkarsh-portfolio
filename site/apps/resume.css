@@ -1,23 +1,10 @@
-/* Windows XP — WordPad / Resume Document Viewer */
-.app-resume { display: flex; flex-direction: column; height: 100%; background: var(--xp-face); }
-.app-resume .rs-bar {
-  display: flex; gap: 6px; padding: 7px 10px;
-  background: var(--xp-face); border-bottom: 1px solid var(--xp-border);
-  box-shadow: inset 0 1px 0 #ffffff; align-items: center; flex-wrap: wrap;
-}
-.app-resume .rs-scroll { flex: 1; overflow: auto; padding: 18px; background: #7f8794; box-shadow: inset 0 2px 6px rgba(0,0,0,0.28); }
-.app-resume .rs-paper {
-  max-width: 720px; margin: 0 auto; padding: 28px 34px; border-radius: 2px;
-  background: #ffffff; color: #111827; font-family: 'Georgia', 'Tahoma', serif;
-  border: 1px solid #4b5563; box-shadow: 4px 5px 12px rgba(0,0,0,0.38);
-}
-.app-resume .rs-paper h1 { margin: 0; font-family: 'Trebuchet MS', sans-serif; font-size: 25px; color: #003399; }
-.app-resume .rs-sub { margin: 3px 0 8px; font-size: 12.5px; color: #2b6cb0; font-weight: 700; font-family: 'Tahoma', sans-serif; }
-.app-resume .rs-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #374151; padding-bottom: 12px; border-bottom: 2px solid #0054e3; font-family: 'Tahoma', sans-serif; }
-.app-resume .rs-links a { color: #003399; text-decoration: underline; }
-.app-resume .rs-h { margin: 16px 0 7px; font-family: 'Trebuchet MS', sans-serif; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #003399; border-bottom: 1px solid #9dbbe8; padding-bottom: 3px; font-weight: 700; }
-.app-resume .rs-item { margin-bottom: 11px; font-family: 'Tahoma', sans-serif; }
-.app-resume .rs-item strong { font-size: 13px; color: #111827; }
-.app-resume .rs-meta { font-size: 11px; color: #4b5563; margin: 2px 0 4px; }
-.app-resume .rs-item ul { margin: 4px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.48; color: #1f2937; }
-.app-resume .rs-skills { font-family: 'Tahoma', sans-serif; font-size: 12px; line-height: 1.55; color: #1f2937; }
+.app-resume { display: flex; flex-direction: column; height: 100%; }
+.app-resume .rs-scroll { flex: 1; overflow: auto; padding: 18px; background: #7f8794; }
+.app-resume .rs-paper { max-width: 720px; margin: 0 auto; padding: 26px 32px; background: #fff; color: #111; border: 1px solid #4b5563; box-shadow: 4px 5px 12px rgba(0,0,0,0.35); font-size: 12px; line-height: 1.5; }
+.app-resume h1 { margin: 0; color: #003399; font-size: 24px; }
+.app-resume .rs-sub { color: #2b6cb0; font-weight: 700; margin: 2px 0 6px; }
+.app-resume .rs-links { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; border-bottom: 2px solid #0054e3; padding-bottom: 8px; }
+.app-resume h2 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #003399; border-bottom: 1px solid #9dbbe8; padding-bottom: 2px; margin: 14px 0 6px; }
+.app-resume .rs-meta { font-size: 11px; color: #4b5563; }
+.app-resume .rs-item { margin-bottom: 9px; }
+.app-resume ul { margin: 3px 0 0; padding-left: 18px; }

@@ -1,0 +1,10 @@
+.app-media { display: flex; flex-direction: column; height: 100%; background: #fff; }
+.app-media .md-grid { flex: 1; overflow: auto; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; align-content: start; }
+.app-media figure { margin: 0; border: 1px solid #c2d5f0; background: #f8fbff; border-radius: 3px; cursor: pointer; overflow: hidden; }
+.app-media figure:hover { border-color: #316ac5; }
+.app-media img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.app-media figcaption { padding: 6px 8px; font-size: 11px; color: #4b5563; }
+.app-media figcaption strong { display: block; color: #003399; }
+.app-media .md-lb { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(10,22,48,0.88); color: #fff; padding: 20px; }
+.app-media .md-lb.on { display: flex; }
+.app-media .md-lb img { width: auto; height: auto; max-width: 88vw; max-height: 70vh; border: 4px solid #fff; }
