@@ -88,6 +88,13 @@ const BADGES = {
     <rect x="3" y="4" width="26" height="17" rx="1" fill="url(#kxab3)" stroke="#5b616c"/><rect x="2" y="3" width="28" height="2.4" rx="1" fill="#8a919e"/>
     <rect x="7" y="13" width="3.4" height="5" fill="#2f9be0"/><rect x="12.4" y="10" width="3.4" height="8" fill="#3caa3c"/><rect x="17.8" y="7.4" width="3.4" height="10.6" fill="#f7c21e"/>
     <path d="M16 21v6M11 29l5-2.4 5 2.4" stroke="#5b616c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
+  agent: `<svg viewBox="0 0 32 32" width="32" height="32"><defs><linearGradient id="kxab4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#059669"/></linearGradient></defs>
+    <line x1="16" y1="3" x2="16" y2="8" stroke="#047857" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.5" r="2" fill="#f7c21e" stroke="#b45309"/>
+    <rect x="5" y="8" width="22" height="17" rx="4" fill="url(#kxab4)" stroke="#065f46" stroke-width="1.2"/>
+    <circle cx="11.5" cy="15.5" r="2.6" fill="#fff"/><circle cx="20.5" cy="15.5" r="2.6" fill="#fff"/>
+    <circle cx="11.5" cy="15.5" r="1.2" fill="#064e3b"/><circle cx="20.5" cy="15.5" r="1.2" fill="#064e3b"/>
+    <path d="M11 20.5h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="2" y="13" width="3" height="7" rx="1" fill="#059669"/><rect x="27" y="13" width="3" height="7" rx="1" fill="#059669"/></svg>`,
 };
 
 export default {
@@ -107,7 +114,7 @@ export default {
     const locEl = h('p', { class: 'ab-loc' }, h('span', { class: 'ab-pin', 'aria-hidden': 'true' }), h('span', { text: resume.location }));
     const bioEl = h('p', { class: 'ab-bio', text: resume.summary });
 
-    const cards = resume.highlights.map((hl) => h('article', { class: 'ab-card' },
+    const cards = resume.highlights.map((hl) => h('article', { class: 'ab-card' + (hl.wide ? ' ab-card-wide' : '') },
       h('span', { class: 'ab-badge', html: BADGES[hl.key] || '' }),
       h('div', { class: 'ab-card-text' }, h('h3', { text: hl.title }), h('p', { text: hl.text }))));
 

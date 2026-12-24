@@ -11,10 +11,10 @@ export const resume = {
     'Combines engineering discipline with visual storytelling as a certified event photographer and editor (@pixel_boon).',
 
   stats: [
-    { n: '1st', l: 'SIH 2026 internal mid-eval' },
+    { n: 'SIH', l: 'good rank in internal rounds' },
+    { n: '#1,730', l: 'HackerRank Orchestrate (of 4,459)' },
     { n: 'IIT-D', l: "Tech Fest '25 qualifier" },
-    { n: '100%', l: 'offline-first Android apps' },
-    { n: '@pixel_boon', l: 'photography & editing' },
+    { n: '@pixel_boon', l: 'photography & filmmaking' },
   ],
 
   experience: [
@@ -26,7 +26,7 @@ export const resume = {
       note: 'Kotlin · Jetpack Compose · Material 3 · MobileNet · REST APIs',
       bullets: [
         'Built FitForge, an offline-first strength & coaching tracker using Epley 1RM estimation, least-squares regression, and Gemini Vision meal macro estimation.',
-        'Engineered ArogyaLens AI for Smart India Hackathon 2026: offline MobileNet inference for visible skin and eye screening in low-connectivity rural settings.',
+        'Engineered ArogyaLens AI for Smart India Hackathon 2026: offline MobileNet inference for visible skin and eye screening in low-connectivity rural settings (secured a good rank in the internal rounds).',
         'Maintained TaskNexus-JUIT, a collaborative milestone and task tracking hub for student engineering teams.',
       ],
     },
@@ -61,7 +61,7 @@ export const resume = {
       location: 'Smart India Hackathon 2026',
       dates: '2026',
       bullets: [
-        'Placed 1st in the JUIT internal round mid-evaluation and qualified for the SIH 2026 national round.',
+        'Secured a good rank in the internal rounds of Smart India Hackathon 2026.',
         'Zero-cloud on-device classification designed for low-infrastructure rural health workflows.',
       ],
     },
@@ -89,23 +89,27 @@ export const resume = {
   ],
 
   skills: [
-    { label: 'Languages', items: ['C', 'Python', 'Kotlin', 'SQL', 'HTML', 'CSS', 'JavaScript'] },
-    { label: 'Frameworks & Tools', items: ['Android', 'Jetpack Compose', 'Material 3', 'Coroutines & Flow', 'OkHttp', 'REST APIs', 'Git & GitHub'] },
-    { label: 'Core CS & ML', items: ['Data Structures & Algorithms', 'DBMS', 'On-device ML', 'MobileNet', 'Computer Vision', 'Gemini API'] },
-    { label: 'Creative', items: ['Event Photography', 'Cinematography', 'Photo & Video Editing', 'Colour Grading', 'Art & Sketching'] },
+    { label: 'Programming & Web', items: ['Kotlin', 'Python', 'C/C++', 'HTML', 'CSS', 'JavaScript', 'DBMS'] },
+    { label: 'Creative', items: ['Photography', 'Filmmaking'] },
   ],
   tools: ['Android Studio', 'Jetpack Compose', 'Git & GitHub', 'Three.js', 'Blender Cycles', 'Gemini API'],
   languages: ['English', 'Hindi'],
   interests: [],
 
   highlights: [
-    { key: 'su', title: 'Smart India Hackathon 2026', text: '1st Place (Internal Mid-Evaluation) & National Round Qualifier with ArogyaLens AI, an offline MobileNet health screener.' },
+    { key: 'su', title: 'Smart India Hackathon 2026', text: 'Secured a good rank in the internal rounds with ArogyaLens AI, an offline MobileNet health screener.' },
     { key: 'research', title: "IIT Delhi Tech Fest '25", text: 'Future Tech Showcase Qualifier — presented a technical project at IIT Delhi Tech Fest 2025.' },
-    { key: 'canopy', title: 'FitForge (Kotlin / Compose)', text: 'Offline-first strength & recovery telemetry engine with least-squares regression and Gemini Vision macros.' },
-    { key: 'sharpz', title: 'Photography & Art (@pixel_boon)', text: 'Certified event photographer, cinematographer & editor recognised for art and sketching craft.' },
+    { key: 'canopy', title: 'Fit-Forge-2026 (Kotlin / Compose)', text: 'Android app tracking workouts, food, and recovery with AI coaching using Kotlin, Jetpack Compose, and Gemini AI.' },
+    { key: 'sharpz', title: 'Photography & Filmmaking (@pixel_boon)', text: 'Certified event photographer, filmmaker & editor focused on visual storytelling and craft.' },
+    {
+      key: 'agent',
+      wide: true,
+      title: 'HackerRank Orchestrate — Rank #1,730 / 4,459',
+      text: 'Built Campaign Intelligence, an AI-powered marketing budget allocation agent answering: "Are the campaigns actually working, and where should the next dollar be spent?" Combines AI reasoning with deterministic code — rather than relying solely on an LLM — to analyze campaigns, evaluate budget requests, and make data-driven allocation decisions.',
+    },
   ],
 
-  chips: ['C', 'Python', 'Kotlin', 'SQL', 'JavaScript', 'HTML/CSS', 'Jetpack Compose', 'Material 3', 'Coroutines', 'REST APIs', 'MobileNet', 'Computer Vision', 'DSA', 'DBMS', 'Git & GitHub', 'Photography', 'Colour Grading'],
+  chips: ['Kotlin', 'Python', 'HTML', 'JavaScript', 'CSS', 'C/C++', 'DBMS', 'Photography', 'Filmmaking'],
 };
 
 export default resume;

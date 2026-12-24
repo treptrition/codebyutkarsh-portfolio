@@ -459,7 +459,7 @@ function getCv() {
 let bearPokes = 0;
 Object.assign(ACT, {
   bear: { tip: 'Hello', run: () => toast(++bearPokes >= 5 ? 'Okay, okay. He likes you.' : 'He has sat through every build.') },
-  trophy: { tip: 'Trophy', run: () => toast('SIH 2026 1st place (internal mid-eval) — and way too many browser tabs.') },
+  trophy: { tip: 'Trophy', run: () => toast('SIH 2026 internal rounds — good rank, and way too many browser tabs.') },
   globe: { tip: 'Globe', run: () => toast('Solan, Himachal Pradesh — hills, code, and cold coffee.') },
   robot: { tip: 'Robot', run: () => { beep(); toast('BEEP. Portfolio compiled. Zero errors.'); } },
   alarm: { tip: 'What time is it?', run: () => toast(`It is ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Good moment to build something.`) },

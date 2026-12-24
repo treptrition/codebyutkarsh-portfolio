@@ -8,8 +8,8 @@ Hi, I'm ${name}, a B.Tech CSE undergraduate at JUIT Solan, Himachal Pradesh — 
 
 If you're here to hire or collaborate, double-click any of these on the desktop:
 
-  My Resume     my full CV, ready to print or save
-  My Projects   FitForge, ArogyaLens AI, TaskNexus-JUIT & more
+  My Resume     coming soon (currently under development)
+  My Projects   Fit-Forge-2026, TaskNexus-JUIT, InternRadar, ReWorn & more
   Contact Me    send me a message, I'll reply by email
 
 Tip: the Start menu has games. Mines is good for a coffee break.
