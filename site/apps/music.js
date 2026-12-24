@@ -2,7 +2,7 @@
 // official Spotify embed through Spotify's iFrame API. The compact Spotify player stays
 // visible inside the window at all times; our transport bar just sends it commands.
 
-const DEFAULT_PLAYLIST = '37i9dQZF1DWWQRwui0ExPn';
+const DEFAULT_PLAYLIST = '3hz37mYhlh5yQW6xqJHpm8';
 const IFRAME_API = 'https://open.spotify.com/embed/iframe-api/v1';
 const EMBED_ALLOW = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
 const API_TIMEOUT = 12000;
@@ -117,7 +117,7 @@ const MENUS = {
     { id: 'sort:artists', label: 'Sort by Artist', radio: 'sort' },
     { id: 'sort:ms', label: 'Sort by Duration', radio: 'sort' },
   ],
-  Favorites: [{ id: 'spotify', label: 'My Shazam Tracks on Spotify' }],
+  Favorites: [{ id: 'spotify', label: 'Tiwarish on Spotify' }],
   Tools: [{ id: 'noop', label: 'Folder Options...', disabled: true }],
   Help: [{ id: 'about-previews', label: 'Why do songs stop after 30 seconds?' }],
 };
@@ -208,10 +208,10 @@ export default {
             <div class="mu-cover"></div>
             <div class="mu-head-txt">
               <div class="mu-kind">Playlist</div>
-              <h1 class="mu-name">My Shazam Tracks</h1>
-              <div class="mu-meta"><span class="mu-owner">Utkarsh</span><span class="mu-count"></span></div>
-              <div class="mu-desc">Songs I Shazamed out in the wild, then kept on repeat.</div>
-              <a class="xp-btn mu-listen mu-spotify-link" target="_blank" rel="noopener noreferrer" title="Open My Shazam Tracks on open.spotify.com"><span class="mu-listen-ico"></span>Listen on Spotify</a>
+              <h1 class="mu-name">Tiwarish</h1>
+              <div class="mu-meta"><span class="mu-owner">Utkarsh Tiwari</span><span class="mu-count"></span></div>
+              <div class="mu-desc">Utkarsh's Spotify playlist — favorites on repeat.</div>
+              <a class="xp-btn mu-listen mu-spotify-link" target="_blank" rel="noopener noreferrer" title="Open Tiwarish on open.spotify.com"><span class="mu-listen-ico"></span>Listen on Spotify</a>
             </div>
           </header>
           <div class="mu-tablewrap xp-scroll" tabindex="0" aria-label="Tracks">
@@ -290,8 +290,8 @@ export default {
     function renderHeader() {
       const d = st.data;
       root.querySelectorAll('.mu-spotify-link').forEach((a) => { a.href = playlistUrl(); });
-      els.name.textContent = (d && d.name) || 'My Shazam Tracks';
-      els.owner.textContent = (d && d.owner) || 'Utkarsh';
+      els.name.textContent = (d && d.name) || 'Tiwarish';
+      els.owner.textContent = (d && d.owner) || 'Utkarsh Tiwari';
       const total = st.tracks.reduce((a, t) => a + (t.ms || 0), 0);
       els.count.textContent = st.tracks.length ? `${st.tracks.length} songs, ${fmtTotal(total)}` : '';
       setCover(els.cover, d && d.cover, 96);
@@ -428,7 +428,7 @@ export default {
     function renderNow() {
       const t = st.tracks[st.cur];
       if (t) { els.nowTitle.textContent = t.title; els.nowArtist.textContent = t.artists; els.nowTitle.title = t.title; }
-      else if (!st.tracks.length && st.mode !== 'loading') { els.nowTitle.textContent = (st.data && st.data.name) || 'My Shazam Tracks'; els.nowArtist.textContent = 'Spotify playlist'; }
+      else if (!st.tracks.length && st.mode !== 'loading') { els.nowTitle.textContent = (st.data && st.data.name) || 'Tiwarish'; els.nowArtist.textContent = 'Spotify playlist'; }
       const dur = st.dur || (t && t.ms) || 0;
       els.tot.textContent = els.totS.textContent = dur ? fmtTime(dur) : '-:--';
       renderPos();

@@ -54,7 +54,10 @@ export function createRadio({ say }) {
 
   function load() {
     if (tracks) return Promise.resolve(tracks);
-    loading = loading || Promise.resolve([]);
+    loading = loading || fetch('/data/playlist-snapshot.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((d) => (Array.isArray(d?.tracks) ? d.tracks.filter((t) => t && t.preview).map((t) => ({ title: t.title || 'Untitled', artists: t.artists || '', preview: t.preview })) : []))
+      .catch(() => []);
     return loading.then((list) => {
       if (!list.length) { loading = null; return list; }      // nothing this time: ask again on the next click
       tracks = list;

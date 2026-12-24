@@ -1,607 +1,705 @@
 {
- "name": "My Shazam Tracks",
- "owner": "Utkarsh",
- "cover": "https://mosaic.scdn.co/640/ab67616d00001e0204622747e5c1d49a3a05aa73ab67616d00001e0225c5ef1f91a7c42310842be1ab67616d00001e0238974737cba5770d9dba1cd6ab67616d00001e02dace28f8bd8585a21fc58088",
- "tracks": [
-  {
-   "title": "Free Your Mind",
-   "artists": "Prospa, Cloonee, Sybil",
-   "ms": 201700,
-   "uri": "spotify:track:6TWbY1dq8eYtFiMiGdBlOa"
-  },
-  {
-   "title": "How Many Drinks?",
-   "artists": "Miguel",
-   "ms": 273111,
-   "uri": "spotify:track:4LiQ8uAynrXFWY0vimnAa1"
-  },
-  {
-   "title": "Tere Naal",
-   "artists": "Bayaan, Sanah Moidutty, Vaibhav Pani",
-   "ms": 238000,
-   "uri": "spotify:track:2EU1TUgOHG4NPiVdTlPSQ7"
-  },
-  {
-   "title": "Qaabu",
-   "artists": "Natiq, Shy Wry, Tarun.",
-   "ms": 164244,
-   "uri": "spotify:track:6pgtOc6xBB10WkqAAiaHO3"
-  },
-  {
-   "title": "Father And Son",
-   "artists": "Yusuf / Cat Stevens",
-   "ms": 221120,
-   "uri": "spotify:track:476V2d6iA2tWXgQboKmTtA"
-  },
-  {
-   "title": "K\u0101hore He Manu E",
-   "artists": "Marlon Williams, Lorde",
-   "ms": 141240,
-   "uri": "spotify:track:6lCABmZzvd0UsSAFeWytGQ"
-  },
-  {
-   "title": "M\u00e9lo D\u00e9cal\u00e9",
-   "artists": "Tiakola",
-   "ms": 156066,
-   "uri": "spotify:track:4Olg35ikUrPTvhqwFWveRL"
-  },
-  {
-   "title": "Nakupenda",
-   "artists": "TxC, Davido, Shoday, Scotts Maphuma, Zlatan, Al Xapo",
-   "ms": 333451,
-   "uri": "spotify:track:1p0zeYPLjmIGtw1DzmshZO"
-  },
-  {
-   "title": "ZENZELE (feat. Royal MusiQ, Uncool MC, Xduppy, & CowBoii)",
-   "artists": "Uncle Waffles, Royal MusiQ, Uncool MC, Xduppy, CowBoii",
-   "ms": 273098,
-   "uri": "spotify:track:5wYyy08pvNomxBKFa3Bfj6"
-  },
-  {
-   "title": "ZENZELE (feat. Royal MusiQ, Uncool MC, Xduppy, & CowBoii)",
-   "artists": "Uncle Waffles, Royal MusiQ, Uncool MC, Xduppy, CowBoii",
-   "ms": 273098,
-   "uri": "spotify:track:5wYyy08pvNomxBKFa3Bfj6"
-  },
-  {
-   "title": "Bounce",
-   "artists": "Rema",
-   "ms": 187782,
-   "uri": "spotify:track:0N83qk5axJe71xNDXeViFQ"
-  },
-  {
-   "title": "Over",
-   "artists": "R2Bees",
-   "ms": 233240,
-   "uri": "spotify:track:1537dWgnx4cqNxMYQbVa6C"
-  },
-  {
-   "title": "Kakalika",
-   "artists": "DopeNation",
-   "ms": 181581,
-   "uri": "spotify:track:1p5F0slR5AF49EDX5o125x"
-  },
-  {
-   "title": "Gele",
-   "artists": "Keys the Prince",
-   "ms": 160500,
-   "uri": "spotify:track:6miSi5vw9FofN7K0GRRz4h"
-  },
-  {
-   "title": "Rush",
-   "artists": "Ayra Starr",
-   "ms": 185093,
-   "uri": "spotify:track:1rrqJ9QkOBYJlsZgqqwxgB"
-  },
-  {
-   "title": "1er Gaou",
-   "artists": "MAGIC SYSTEM",
-   "ms": 295146,
-   "uri": "spotify:track:5ohqZJp2b7HRQ6SWmxnXzU"
-  },
-  {
-   "title": "Maladie",
-   "artists": "Mauvais djo",
-   "ms": 192000,
-   "uri": "spotify:track:0wuhzkktDMxALsD9kBri80"
-  },
-  {
-   "title": "Pil\u00e9",
-   "artists": "Mauvais djo",
-   "ms": 156076,
-   "uri": "spotify:track:6amDI9Dbi93HDAAYiIARjL"
-  },
-  {
-   "title": "Ramenez la coupe \u00e0 la maison",
-   "artists": "Vegedream",
-   "ms": 235555,
-   "uri": "spotify:track:45eY7Qi2PDUs8WJEhjGWdN"
-  },
-  {
-   "title": "Isaka II (6am) [with Tems, Omah Lay, Thukuthela, JAZZWRLD, Lekaa Beats]",
-   "artists": "CIZA, Tems, OMAH LAY, Thukuthela, JAZZWRLD, Lekaa Beats",
-   "ms": 285239,
-   "uri": "spotify:track:4lz4aKs60vUoyZP4pNy3aD"
-  },
-  {
-   "title": "AfroHype Mix II",
-   "artists": "AkTheDjay",
-   "ms": 1200088,
-   "uri": "spotify:track:3C8WgA6uKOae5LZswYO0Bl"
-  },
-  {
-   "title": "Chopin Nocturne Piano",
-   "artists": "Raqibul Hasan RaNa",
-   "ms": 462983,
-   "uri": "spotify:track:71kvDCEBgViEA9XJKK1Q8X"
-  },
-  {
-   "title": "Midnight Train to Georgia",
-   "artists": "Gladys Knight & The Pips",
-   "ms": 279144,
-   "uri": "spotify:track:7MF7QAodbGzNYav5ZfIhAY"
-  },
-  {
-   "title": "I Am...I Said",
-   "artists": "Neil Diamond",
-   "ms": 214946,
-   "uri": "spotify:track:67nKQBktGIafE3DBW3Cbe4"
-  },
-  {
-   "title": "My Way - Live At Madison Square Garden/1974",
-   "artists": "Frank Sinatra",
-   "ms": 296960,
-   "uri": "spotify:track:4iqHUGU2dGw7owqy0CK7II"
-  },
-  {
-   "title": "My Sweet Lord - Live",
-   "artists": "Billy Preston",
-   "ms": 302471,
-   "uri": "spotify:track:0Rf1g7E3Ar7JaZ5GjVO4dp"
-  },
-  {
-   "title": "Mardy Bum",
-   "artists": "Arctic Monkeys",
-   "ms": 175440,
-   "uri": "spotify:track:2fyIS6GXMgUcSv4oejx63f"
-  },
-  {
-   "title": "Last Last",
-   "artists": "Burna Boy",
-   "ms": 172342,
-   "uri": "spotify:track:5YbPxJwPfrj7uswNwoF1pJ"
-  },
-  {
-   "title": "Coup du marteau",
-   "artists": "Tam Sir, Team Paiya, Ste Milano, Renard Barakissa, Tazeboy, PSK",
-   "ms": 174589,
-   "uri": "spotify:track:3YRe2NXbJ5aalCE0YH6YBo"
-  },
-  {
-   "title": "Remember",
-   "artists": "Asake",
-   "ms": 182142,
-   "uri": "spotify:track:0Q1bMs3xLQiDEeaneehdxv"
-  },
-  {
-   "title": "OZEBA",
-   "artists": "Rema",
-   "ms": 137684,
-   "uri": "spotify:track:7ySC0IjVS1PMEdsZOvsUK2"
-  },
-  {
-   "title": "Plain Jane",
-   "artists": "A$AP Ferg",
-   "ms": 173601,
-   "uri": "spotify:track:4dVpf9jZjcORqGTLUaeYj9"
-  },
-  {
-   "title": "DJ Got Us Fallin' In Love (feat. Pitbull)",
-   "artists": "USHER, Pitbull",
-   "ms": 220800,
-   "uri": "spotify:track:4356Typ82hUiFAynbLYbPn"
-  },
-  {
-   "title": "Drogba (Joanna)",
-   "artists": "Afro B",
-   "ms": 199000,
-   "uri": "spotify:track:55Onv3xbnjms6xPzPOrJo1"
-  },
-  {
-   "title": "Won't Go Home Without You",
-   "artists": "Maroon 5",
-   "ms": 231173,
-   "uri": "spotify:track:6WEBwvsmpaoGxka0tSh5a7"
-  },
-  {
-   "title": "COCA BODY",
-   "artists": "Frenna, Odeal, Wizkid",
-   "ms": 153055,
-   "uri": "spotify:track:1Cns7nhgjkLJL5NmcKrUPG"
-  },
-  {
-   "title": "Something Going On - Kompa Gouyad Extended Mix",
-   "artists": "Kaysha, Dj Benjimix, Gellokeyzz, G-Mixx, JustGerdy",
-   "ms": 308365,
-   "uri": "spotify:track:0Fk2JzsQIhZvfm5AC0FRKG"
-  },
-  {
-   "title": "OPEN UP",
-   "artists": "Daniel Caesar",
-   "ms": 266226,
-   "uri": "spotify:track:40vHPre1xRPeCAuK2CNfs4"
-  },
-  {
-   "title": "Trouble - Ronan Remix",
-   "artists": "Anakelly, Ronan",
-   "ms": 168780,
-   "uri": "spotify:track:778pno4e1Qgd0TigLAEthp"
-  },
-  {
-   "title": "(Marie's The Name) His Latest Flame - Take 12",
-   "artists": "Elvis Presley",
-   "ms": 141333,
-   "uri": "spotify:track:0vFVp8buxQ7oalgjEMqz0i"
-  },
-  {
-   "title": "Rap Aside",
-   "artists": "Meekz",
-   "ms": 183599,
-   "uri": "spotify:track:1zWGvdRwfcvnrZ1E5y3Xnm"
-  },
-  {
-   "title": "Unreleased Intro (CC2)",
-   "artists": "Nines",
-   "ms": 128096,
-   "uri": "spotify:track:22yXeAxgwmrL5zhZU86ZkC"
-  },
-  {
-   "title": "Diamonds & Roses",
-   "artists": "Kingfishr",
-   "ms": 165000,
-   "uri": "spotify:track:5dQ1oSOiGzfPPbPpzWTT7Y"
-  },
-  {
-   "title": "QKThr",
-   "artists": "Aphex Twin",
-   "ms": 87466,
-   "uri": "spotify:track:4LIM4qmpHABufePRrLWbiM"
-  },
-  {
-   "title": "Low Rider",
-   "artists": "Saabi Bhinder, Real Boss, CHEETAH",
-   "ms": 185380,
-   "uri": "spotify:track:54eRJjpGrbomPpChIlVYgy"
-  },
-  {
-   "title": "Your Love Is King",
-   "artists": "Sade",
-   "ms": 219426,
-   "uri": "spotify:track:1j2LuIf7mv15ZVug1Xy5qz"
-  },
-  {
-   "title": "Drowning Love // Kou wo OiKakete - Chasing Kou - Piano Cover (Speed Up)",
-   "artists": "emptiness",
-   "ms": 88922,
-   "uri": "spotify:track:6dz18NJFHCaCUkV6rt3aWW"
-  },
-  {
-   "title": "Nobody",
-   "artists": "Gorgon City, DRAMA",
-   "ms": 199173,
-   "uri": "spotify:track:736MgYHdLtKTBKGJTutpGz"
-  },
-  {
-   "title": "What You Know",
-   "artists": "Two Door Cinema Club",
-   "ms": 189693,
-   "uri": "spotify:track:4JHg4nNYUJQ5HULcCmI18R"
-  },
-  {
-   "title": "oh yeah?",
-   "artists": "Steve Lacy",
-   "ms": 170584,
-   "uri": "spotify:track:22NHkFYbgxB2Zirj29Gbp8"
-  },
-  {
-   "title": "Baby Come Back",
-   "artists": "Player",
-   "ms": 255845,
-   "uri": "spotify:track:41sGGCCoHI2GLV9qadX80A"
-  },
-  {
-   "title": "Dance With Me",
-   "artists": "Grace Ives",
-   "ms": 228613,
-   "uri": "spotify:track:5CtlTs95X94cWRqbY1nLuM"
-  },
-  {
-   "title": "Growing up Beside You",
-   "artists": "Paolo Nutini",
-   "ms": 203666,
-   "uri": "spotify:track:7tHbgrKoNIzm4h0X7oHNBz"
-  },
-  {
-   "title": "People Everyday",
-   "artists": "Arrested Development",
-   "ms": 206893,
-   "uri": "spotify:track:6JvodgYcsthsORxPsEYUoe"
-  },
-  {
-   "title": "Nines SBTV Bars 2015",
-   "artists": "Nines",
-   "ms": 124107,
-   "uri": "spotify:track:3QwyqPWbuIQa7Gqf5U1hRs"
-  },
-  {
-   "title": "(When You Gonna) Give It Up to Me - Radio Version",
-   "artists": "Sean Paul, Keyshia Cole",
-   "ms": 243880,
-   "uri": "spotify:track:5nEdwtSv0qqeE0l4o1lR4q"
-  },
-  {
-   "title": "WOTOWOTO SEASONING (feat. Black Sherif)",
-   "artists": "ODUMODUBLVCK, Black Sherif",
-   "ms": 171089,
-   "uri": "spotify:track:2LP8KwtvzUx1onvXKQCoKR"
-  },
-  {
-   "title": "We Are The People",
-   "artists": "Empire Of The Sun",
-   "ms": 267354,
-   "uri": "spotify:track:57RHMnLMQx8Qz5V6c0E8dF"
-  },
-  {
-   "title": "Koleyewon",
-   "artists": "Naira Marley",
-   "ms": 219322,
-   "uri": "spotify:track:1lBQnp2hUBZuyvMaNTslRQ"
-  },
-  {
-   "title": "I Miss You",
-   "artists": "Joyce Chu",
-   "ms": 158160,
-   "uri": "spotify:track:65R3f95EXdgfd2Zh80BZds"
-  },
-  {
-   "title": "soso",
-   "artists": "OMAH LAY",
-   "ms": 183056,
-   "uri": "spotify:track:1wADwLSkYhrSmy4vdy6BRn"
-  },
-  {
-   "title": "Provincia Policy (feat. 22simba & Speranza)",
-   "artists": "Sick Budd, 22simba, Speranza",
-   "ms": 140357,
-   "uri": "spotify:track:120RN3TXUFB4q9kWSIc2Qb"
-  },
-  {
-   "title": "requiem for dream - demo",
-   "artists": "Justend, Zac B, Count Draco",
-   "ms": 144000,
-   "uri": "spotify:track:1XDXMCepvWIRaPDSJKucCm"
-  },
-  {
-   "title": "I Wish - Radio Edit",
-   "artists": "Skee-Lo",
-   "ms": 252306,
-   "uri": "spotify:track:0QMHVTnrFTQJoaqmkdsKhT"
-  },
-  {
-   "title": "SHE DON'T NEED TO KNOW",
-   "artists": "The Kid LAROI",
-   "ms": 150233,
-   "uri": "spotify:track:4R6McrWJ5fpVuzsNwoukI9"
-  },
-  {
-   "title": "Let Go",
-   "artists": "Ark Patrol, Veronika Redd",
-   "ms": 248056,
-   "uri": "spotify:track:47ZktHjhbCcs7VNPsJTib5"
-  },
-  {
-   "title": "Sunset Blvd",
-   "artists": "Tunde",
-   "ms": 139232,
-   "uri": "spotify:track:3yz82DYnAtRu1Y3avZa0iS"
-  },
-  {
-   "title": "Love Me",
-   "artists": "JMSN",
-   "ms": 273010,
-   "uri": "spotify:track:28sawWzfucjbahooUtyrZx"
-  },
-  {
-   "title": "Man's Not Hot - Christmas Edition",
-   "artists": "Big Shaq",
-   "ms": 203004,
-   "uri": "spotify:track:28lLyEK20U9nsJc6U9dNun"
-  },
-  {
-   "title": "Sexbomb",
-   "artists": "Tom Jones, Mousse T.",
-   "ms": 211893,
-   "uri": "spotify:track:7GHKA8GIMcND6c5nN1sFnD"
-  },
-  {
-   "title": "Mitti De Tibbe",
-   "artists": "Kaka",
-   "ms": 273251,
-   "uri": "spotify:track:0X7g825ekNNiCWWV7queDr"
-  },
-  {
-   "title": "Joanna (Drogba) - Remix",
-   "artists": "Afro B, French Montana",
-   "ms": 207763,
-   "uri": "spotify:track:62vX9qfZzTuz0EI47crTQ9"
-  },
-  {
-   "title": "KU LO SA - A COLORS SHOW",
-   "artists": "Oxlade",
-   "ms": 147580,
-   "uri": "spotify:track:2WigMwGJysIh9fRnSJvpjn"
-  },
-  {
-   "title": "How Often",
-   "artists": "Feloni19, Cash Code",
-   "ms": 170814,
-   "uri": "spotify:track:0B1v9O35MfZSUpmzzQ83D2"
-  },
-  {
-   "title": "Worth It",
-   "artists": "YK Osiris",
-   "ms": 189253,
-   "uri": "spotify:track:4XiGKQqbmnMVxDzUj6j3f2"
-  },
-  {
-   "title": "Sunset Blvd",
-   "artists": "Tunde",
-   "ms": 139232,
-   "uri": "spotify:track:3yz82DYnAtRu1Y3avZa0iS"
-  },
-  {
-   "title": "Reggaet\u00f3n Lento (Bailemos)",
-   "artists": "CNCO",
-   "ms": 222306,
-   "uri": "spotify:track:3AEZUABDXNtecAOSC1qTfo"
-  },
-  {
-   "title": "CRAZY",
-   "artists": "LE SSERAFIM",
-   "ms": 164554,
-   "uri": "spotify:track:3AoEQRuFf8zVXWqSLo2UOi"
-  },
-  {
-   "title": "What You Know",
-   "artists": "Two Door Cinema Club",
-   "ms": 189693,
-   "uri": "spotify:track:4JHg4nNYUJQ5HULcCmI18R"
-  },
-  {
-   "title": "Neil\u00ed 'n Fuacht",
-   "artists": "P\u00f3lca 4",
-   "ms": 208352,
-   "uri": "spotify:track:0TiEBRrxYvbYn5WC11VpXU"
-  },
-  {
-   "title": "...Baby One More Time",
-   "artists": "Britney Spears",
-   "ms": 211066,
-   "uri": "spotify:track:3MjUtNVVq3C8Fn0MP3zhXa"
-  },
-  {
-   "title": "DESPECH\u00c1",
-   "artists": "ROSAL\u00cdA",
-   "ms": 157017,
-   "uri": "spotify:track:5ildQOEKmJuWGl2vRkFdYc"
-  },
-  {
-   "title": "Si Antes Te Hubiera Conocido",
-   "artists": "KAROL G",
-   "ms": 195824,
-   "uri": "spotify:track:6WatFBLVB0x077xWeoVc2k"
-  },
-  {
-   "title": "we can't be friends (wait for your love)",
-   "artists": "Ariana Grande",
-   "ms": 228639,
-   "uri": "spotify:track:46kspZSY3aKmwQe7O77fCC"
-  },
-  {
-   "title": "Can't Get You out of My Head - Radio Slave Vocal Re-Edit",
-   "artists": "Kylie Minogue, Radio Slave",
-   "ms": 625765,
-   "uri": "spotify:track:3bG2J6lgUtOWl32UfkIuPw"
-  },
-  {
-   "title": "As It Was",
-   "artists": "Harry Styles",
-   "ms": 167303,
-   "uri": "spotify:track:4Dvkj6JhhA12EX05fT7y2e"
-  },
-  {
-   "title": "Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
-   "artists": "Daft Punk, Pharrell Williams, Nile Rodgers",
-   "ms": 369626,
-   "uri": "spotify:track:69kOkLUCkxIZYexIgSG8rq"
-  },
-  {
-   "title": "An Dreoil\u00edn",
-   "artists": "Sean Monaghan",
-   "ms": 202127,
-   "uri": "spotify:track:4FH4OO3wfXqKyg8q60DCkb"
-  },
-  {
-   "title": "N17",
-   "artists": "The Saw Doctors",
-   "ms": 276413,
-   "uri": "spotify:track:6AiLTwftiFAjGsnVDXBPnB"
-  },
-  {
-   "title": "RIIVERDANCE",
-   "artists": "Beyonc\u00e9",
-   "ms": 251986,
-   "uri": "spotify:track:0TsCBkrq3owPs06HP5Q9Z4"
-  },
-  {
-   "title": "Inama (feat. Fally Ipupa)",
-   "artists": "Diamond Platnumz, Fally Ipupa",
-   "ms": 210000,
-   "uri": "spotify:track:4gSVIEdq1I3rSLwPTKTXxR"
-  },
-  {
-   "title": "Rock With U",
-   "artists": "Janet Jackson",
-   "ms": 232186,
-   "uri": "spotify:track:5ZHwIIszkgLcVT3CicIylm"
-  },
-  {
-   "title": "Rolling Paper",
-   "artists": "Vandal",
-   "ms": 176792,
-   "uri": "spotify:track:45oR0wzGzuKDaeBYdnF0ro"
-  },
-  {
-   "title": "Late",
-   "artists": "Kanye West",
-   "ms": 230493,
-   "uri": "spotify:track:1mFHMzbaECWFaPfoePoEYl"
-  },
-  {
-   "title": "Iskaba",
-   "artists": "Wande Coal, DJ Tunez",
-   "ms": 224640,
-   "uri": "spotify:track:1GuLgNKd4lrI1vugkxMCAX"
-  },
-  {
-   "title": "Wyfl Innit",
-   "artists": "Big Shaq, DJ MAC, CrashDummy",
-   "ms": 96000,
-   "uri": "spotify:track:13GqbVEVEharSkTZHwbRUH"
-  },
-  {
-   "title": "Fel Hyn 'da ni Fod",
-   "artists": "Bwncath",
-   "ms": 217613,
-   "uri": "spotify:track:4ihJFWNbO1r3oW2oQodOVO"
-  },
-  {
-   "title": "Popular Loner",
-   "artists": "Kidwild",
-   "ms": 146991,
-   "uri": "spotify:track:5e3E0LdMpP3JgfHJn7NUAc"
-  },
-  {
-   "title": "Just Chill",
-   "artists": "Sonu Nigam, Jayesh Gandhi, Amrita Kak",
-   "ms": 325640,
-   "uri": "spotify:track:4DaKJIg4pTjRtGaUxzbLHR"
-  },
-  {
-   "title": "Good Flirts (feat. Kendrick Lamar & Momo Boyd)",
-   "artists": "Baby Keem, Kendrick Lamar, Momo Boyd",
-   "ms": 232424,
-   "uri": "spotify:track:5sHeIGDbdzw8DeO57XZKIy"
-  }
- ]
+  "name": "Tiwarish",
+  "owner": "Utkarsh Tiwari",
+  "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c279202e4298be14ff2eee1f",
+  "tracks": [
+    {
+      "title": "Andaz E Karam",
+      "artists": "Rohit Khandura",
+      "ms": 149802,
+      "uri": "spotify:track:1iZNFFXo8ey0haGRM2FvQ5",
+      "preview": "https://p.scdn.co/mp3-preview/c255c4d79f450418e98c80f1e27c571ebf421c4a"
+    },
+    {
+      "title": "Gehra Hua (From \"Dhurandhar\")",
+      "artists": "Shashwat Sachdev, Arijit Singh, Irshad Kamil, Armaan Khan",
+      "ms": 362400,
+      "uri": "spotify:track:0Y6YW1552df031DjV8qBHv",
+      "preview": "https://p.scdn.co/mp3-preview/071783f04d78b648d38a84bc0dc4e1cac8deabac"
+    },
+    {
+      "title": "Fakira",
+      "artists": "Sanam Puri",
+      "ms": 179156,
+      "uri": "spotify:track:6cZ7j1QO57EqLPJbVKVXrm",
+      "preview": "https://p.scdn.co/mp3-preview/7ffca30f5335dff4322e763f33338eadaeeb6828"
+    },
+    {
+      "title": "Chupke Se",
+      "artists": "A.R. Rahman, Sadhana Sargam, Murtuza, Qadir, Gulzar",
+      "ms": 364408,
+      "uri": "spotify:track:2F3MfkMgCaUypuEKyvbUzq",
+      "preview": "https://p.scdn.co/mp3-preview/93254730d299f823c3cb3208ae399c2b3e60ae47"
+    },
+    {
+      "title": "Deewaana Deewaana",
+      "artists": "A.R. Rahman, Irshad Kamil",
+      "ms": 337233,
+      "uri": "spotify:track:47RTQoh3pzjhWLUMllNRRJ",
+      "preview": "https://p.scdn.co/mp3-preview/f3b046680c4b6b0da8b8dde7ed27f2ad224b8a32"
+    },
+    {
+      "title": "Arz Kiya Hai | Coke Studio Bharat",
+      "artists": "Anuv Jain",
+      "ms": 294500,
+      "uri": "spotify:track:1bMkimTb47umgNP6xCi4A1",
+      "preview": "https://p.scdn.co/mp3-preview/f3354e7d3a3c3882330b7f49de8221bc7d14fa6f"
+    },
+    {
+      "title": "Faqeeran - Live",
+      "artists": "Rashmeet Kaur",
+      "ms": 282739,
+      "uri": "spotify:track:7DlNgLpxX3gPh3tzqrY7tL",
+      "preview": "https://p.scdn.co/mp3-preview/4bb14ea4c5c9c4cd9fb540c86a872bd5ef7dc6f2"
+    },
+    {
+      "title": "Tujhe Main Pyar Karu",
+      "artists": "Kailash Kher, Adnan Sami, Sameer Anjaan",
+      "ms": 307478,
+      "uri": "spotify:track:0xZNtGobZ3wnDeGoFPwN2N",
+      "preview": "https://p.scdn.co/mp3-preview/e0084bee71ed188c5dabe686f9f8869155fdcc0f"
+    },
+    {
+      "title": "Vaaroon Trending Version",
+      "artists": "Anand Bhaskar, Romy, Ginny Diwan",
+      "ms": 151432,
+      "uri": "spotify:track:5ihGCMSmxj93NQ09gUrn69",
+      "preview": "https://p.scdn.co/mp3-preview/40533a7fd32c076e40ed7ab9db5797be9ec3bd85"
+    },
+    {
+      "title": "Humsafar",
+      "artists": "Sachet-Parampara, Sachet Tandon, Parampara Tandon, Irshad Kamil, Prashant Pandey",
+      "ms": 322437,
+      "uri": "spotify:track:4aaZBZ78BJP3qANZxHW8lS",
+      "preview": "https://p.scdn.co/mp3-preview/e2157d4215d50614a2192a301c3827d60feee3d4"
+    },
+    {
+      "title": "Ishq",
+      "artists": "Faheem Abdullah, Rauhan Malik, Amir Ameer",
+      "ms": 224842,
+      "uri": "spotify:track:1hlbywc8Jhl1FFqJxAMabE",
+      "preview": "https://p.scdn.co/mp3-preview/c09d0eed5f995f7784edf47e3ac9556dabef212e"
+    },
+    {
+      "title": "Tu Hain Toh (From \"Mr. And Mrs. Mahi\")",
+      "artists": "Bunny, Hunny, Sagar",
+      "ms": 283539,
+      "uri": "spotify:track:6egfWbtFFhMToV2DvmEzmo",
+      "preview": "https://p.scdn.co/mp3-preview/c9a59a1bf773652594fb785c56dc739cd1f0e95a"
+    },
+    {
+      "title": "Finding Her",
+      "artists": "Kushagra, Bharath, Saaheal",
+      "ms": 207000,
+      "uri": "spotify:track:5ThyDv6aRVU8AH4vXQNldF",
+      "preview": "https://p.scdn.co/mp3-preview/7e70fa1e32a874ef6fa44501d13787ddc0fd11ce"
+    },
+    {
+      "title": "Nit Khair Manga",
+      "artists": "Satluj, Mukthiyar Ali",
+      "ms": 691149,
+      "uri": "spotify:track:3cr8VF3JkbV8xXTamPy43T",
+      "preview": "https://p.scdn.co/mp3-preview/fb88af605dbc000af7bb0be9decd9b6bf7977f1b"
+    },
+    {
+      "title": "La Haasil",
+      "artists": "Sunny Khan Durrani",
+      "ms": 214655,
+      "uri": "spotify:track:4yeE0f67kX7K05ro4C4U4R",
+      "preview": "https://p.scdn.co/mp3-preview/b880500419580502901777815d4dbee8ddf2fff3"
+    },
+    {
+      "title": "Piche Tere",
+      "artists": "Kunwarr, Dishant",
+      "ms": 120090,
+      "uri": "spotify:track:4ZWoJ4tRi74mHHnItB3k9h",
+      "preview": "https://p.scdn.co/mp3-preview/ec132dc6a161b38e1a2368d4533f37a2947efd1f"
+    },
+    {
+      "title": "Chan Kitthan",
+      "artists": "Ayushmann Khurrana, Rochak Kohli",
+      "ms": 269351,
+      "uri": "spotify:track:39es2uqzKE5p6dwL6OjAZh",
+      "preview": "https://p.scdn.co/mp3-preview/ae4af04b518ba5cae323a9eb2a43356ad00a9ede"
+    },
+    {
+      "title": "Mujhe Tum Nazar Se Gira To Rahe Ho",
+      "artists": "Mehdi Hassan",
+      "ms": 230880,
+      "uri": "spotify:track:6pVCQyaMuaJsgSqYc0WJAL",
+      "preview": "https://p.scdn.co/mp3-preview/f82ea69a640e5316bb411c05b94359112920c0ae"
+    },
+    {
+      "title": "Tumne Jab Zulf-e-Pareshan Ko Sanwara Hoga",
+      "artists": "Ustad Jafar Badayuni",
+      "ms": 354731,
+      "uri": "spotify:track:1maGNaWdI4GfoDOFc4BZxP",
+      "preview": "https://p.scdn.co/mp3-preview/8dcc1680db1d2694ede237c2a318e026adc0ad33"
+    },
+    {
+      "title": "Pyari Amaanat",
+      "artists": "Arpit Bala, A.O.D., Angad Virk",
+      "ms": 188571,
+      "uri": "spotify:track:3EgZF4wQA7mHkjfxm9dDl8",
+      "preview": "https://p.scdn.co/mp3-preview/a7c675b1e8e80c2fdd1ea0e6dda899dfa02f09ab"
+    },
+    {
+      "title": "Ishqa Ve",
+      "artists": "Zeeshan Ali, Yuvraj Tung, Sandeep Aulakh, Honey Dhillon",
+      "ms": 207102,
+      "uri": "spotify:track:0febwTwLDSZzrt46i1RBF5",
+      "preview": "https://p.scdn.co/mp3-preview/640321b48b765886eb3e40035df10f789006f89c"
+    },
+    {
+      "title": "Sanun Nahar Wale Pool",
+      "artists": "Noor Jehan",
+      "ms": 245000,
+      "uri": "spotify:track:2roEIoENigdcmj8AEiPhfv",
+      "preview": "https://p.scdn.co/mp3-preview/f1b2423c4ccf14d8aac63f55cf90975cbcee0771"
+    },
+    {
+      "title": "Your Eyes",
+      "artists": "Talwiinder, 30KEY!",
+      "ms": 196609,
+      "uri": "spotify:track:61BlGSnbsC7BNPGNRHOLa1",
+      "preview": "https://p.scdn.co/mp3-preview/7c735aef458dc3db3e33e6aced54f82c91c59240"
+    },
+    {
+      "title": "Gal Sun",
+      "artists": "Sabaat Batin, Rackstar",
+      "ms": 178826,
+      "uri": "spotify:track:0DCmf7066T5DAjiF8uahv1",
+      "preview": "https://p.scdn.co/mp3-preview/e11cdd3c4165be01a0ba12ea459962a0aac9a2a8"
+    },
+    {
+      "title": "BIBA SADA - From \"Abdullahpur Ka Devdas\"",
+      "artists": "Sami Khan, Zain Zohaib, Iqra Manzoor, Nusrat Fateh Ali Khan",
+      "ms": 297419,
+      "uri": "spotify:track:4Q76dctzgkxdc9oUXd1E7G",
+      "preview": "https://p.scdn.co/mp3-preview/2785e0bd890fc238cf94f7e5b241e277ce4f6aa5"
+    },
+    {
+      "title": "Zaroori Tha",
+      "artists": "Rahat Fateh Ali Khan",
+      "ms": 342023,
+      "uri": "spotify:track:0JChw6k59cZxegh0SGceE1",
+      "preview": "https://p.scdn.co/mp3-preview/bbd5c060767657bd3a60d6cb7c1847628580ceb7"
+    },
+    {
+      "title": "Mayi Ri (Original Motion Picture Soundtrack)",
+      "artists": "Asrar, Waqar Ali",
+      "ms": 358856,
+      "uri": "spotify:track:2d7BauT5CirU2m0AQGe0cQ",
+      "preview": "https://p.scdn.co/mp3-preview/bb59e09301ece08dcc3824ea37dc33802a63ba94"
+    },
+    {
+      "title": "Kanha - Thumri",
+      "artists": "Sajid-Wajid, Rekha Bhardwaj, Sharib Sabri, Toshi Sabri, Shabab Sabri",
+      "ms": 284000,
+      "uri": "spotify:track:749E95gKFNqPVXmfKn7Qrp",
+      "preview": "https://p.scdn.co/mp3-preview/52fab5ad72e3deb86a2aa99c70ad2869a2e5173a"
+    },
+    {
+      "title": "Tujhe Bhula Diya",
+      "artists": "Vishal-Shekhar, Mohit Chauhan, Shekhar Ravjiani, Shruti Pathak",
+      "ms": 279429,
+      "uri": "spotify:track:4r8JqkhpTb5tzSKKHnVJIJ",
+      "preview": "https://p.scdn.co/mp3-preview/b563b5a5ae55db67d57004ac63651ebf8334cbcc"
+    },
+    {
+      "title": "Tera Mera Hai Pyar (From \"Ishq Murshid\")",
+      "artists": "Ahmed Jahanzeb",
+      "ms": 208000,
+      "uri": "spotify:track:7n3BVENCi9odYvNeFwcmCv",
+      "preview": "https://p.scdn.co/mp3-preview/aeb4699caee14e3e7d0ebe9dda741166b94f248b"
+    },
+    {
+      "title": "Udaarian",
+      "artists": "Satinder Sartaaj",
+      "ms": 342585,
+      "uri": "spotify:track:3K3mo4LoxPKk18oqIC3hQC",
+      "preview": "https://p.scdn.co/mp3-preview/10013eae1c04655034ad68931f24098643dcfd56"
+    },
+    {
+      "title": "Saiyaara (From \"Saiyaara\")",
+      "artists": "Tanishk Bagchi, Faheem Abdullah, Arslan Nizami, Irshad Kamil",
+      "ms": 370875,
+      "uri": "spotify:track:1D35BJlymlh6OLD75WupSF",
+      "preview": "https://p.scdn.co/mp3-preview/e87f1996dcf119442114a8bf36e5b45eea0673ec"
+    },
+    {
+      "title": "Agar Tum Saath Ho",
+      "artists": "Alka Yagnik, Arijit Singh",
+      "ms": 341054,
+      "uri": "spotify:track:3hkC9EHFZNQPXrtl8WPHnX",
+      "preview": "https://p.scdn.co/mp3-preview/337567e59bd647a7294a8c0afefa9ccf3e8a6d27"
+    },
+    {
+      "title": "Meri Kahani",
+      "artists": "Atif Aslam",
+      "ms": 192920,
+      "uri": "spotify:track:0ShD5dxdAfDHx01sm20ybX",
+      "preview": "https://p.scdn.co/mp3-preview/220236a7b4c811cdf52049d72a3e01ca10fce53a"
+    },
+    {
+      "title": "Fall",
+      "artists": "Mani Grewal",
+      "ms": 170078,
+      "uri": "spotify:track:6j72hQqnNBanKYvkTlvIyO",
+      "preview": "https://p.scdn.co/mp3-preview/ff68ed824a358c234f128f9a61e71335f5df2d5c"
+    },
+    {
+      "title": "Tu Aisa Kaise Hai",
+      "artists": "Osho Jain, Sanchi",
+      "ms": 217301,
+      "uri": "spotify:track:0op7p4Q6gFh44KKeTaKocv",
+      "preview": "https://p.scdn.co/mp3-preview/b380bacae8351ff29fc460db8639e18e8f64df3b"
+    },
+    {
+      "title": "Dekha Hi Nahi",
+      "artists": "Osho Jain",
+      "ms": 221057,
+      "uri": "spotify:track:5zK7gzWMZlT4TUf2iN2Wjw",
+      "preview": "https://p.scdn.co/mp3-preview/1f3e0bac11ac968f08775fbfae37f52d916331af"
+    },
+    {
+      "title": "Dila",
+      "artists": "STON BHULLAR",
+      "ms": 132250,
+      "uri": "spotify:track:23gMFgPcaSjNrz39rZEtyq",
+      "preview": "https://p.scdn.co/mp3-preview/c56c271c05be9a1c0eea8fe5a2f8c346b705769d"
+    },
+    {
+      "title": "Chann Jahi Tu",
+      "artists": "STON BHULLAR",
+      "ms": 143500,
+      "uri": "spotify:track:04tGLOFJcAM8sLSs0Pkx4m",
+      "preview": "https://p.scdn.co/mp3-preview/47a8b3afbb6cb59f17215182c61f2ce22619cb2e"
+    },
+    {
+      "title": "Main Hi Kyon",
+      "artists": "Wazir Patar, Basant Kur",
+      "ms": 153144,
+      "uri": "spotify:track:2Cpjt0KPjtyfp8z96Iz3NS",
+      "preview": "https://p.scdn.co/mp3-preview/50d537777f36a6e2044a9304397be1fa8eee9bef"
+    },
+    {
+      "title": "Teri Fariyad",
+      "artists": "Rekha Bhardwaj, Jagjit Singh, Ankit Tiwari, Nikhil Vinay, Shakeel Azmi, Faaiz Anwar",
+      "ms": 187442,
+      "uri": "spotify:track:369oZK7hzwq2wHzRWzs9xh",
+      "preview": "https://p.scdn.co/mp3-preview/0006245cc68f0208d64c15f2dada8ebd8ece00f7"
+    },
+    {
+      "title": "Mere Mehboob Qayamat Hogi",
+      "artists": "Kishore Kumar, Laxmikant–Pyarelal",
+      "ms": 243160,
+      "uri": "spotify:track:6a9JaoHp5F9lVA7dCjfIHk",
+      "preview": "https://p.scdn.co/mp3-preview/d42cf18ecbc26ecdadd87715920b0cd41a04b70d"
+    },
+    {
+      "title": "KI PUCHDE O HAAL",
+      "artists": "Desi Soldiers",
+      "ms": 89278,
+      "uri": "spotify:track:4WbwqjpKgUURruyDn0wXLR",
+      "preview": "https://p.scdn.co/mp3-preview/da7f36e53d7b77b4e7e034b4e43cec3eed4533ec"
+    },
+    {
+      "title": "Awaara Hoon",
+      "artists": "Mukesh",
+      "ms": 188000,
+      "uri": "spotify:track:1qdyP1IC8RyD5kvIbbViwv",
+      "preview": "https://p.scdn.co/mp3-preview/b5b242c5904ee02e8b36ab1614d5eb780eec5e45"
+    },
+    {
+      "title": "Jawab De",
+      "artists": "Farhan Khan, DEETOCX",
+      "ms": 195929,
+      "uri": "spotify:track:5D0DPHvozDW5qDLK7SS83X",
+      "preview": "https://p.scdn.co/mp3-preview/e69c769a2c63ed06b86352c944b7557fe0e49dd6"
+    },
+    {
+      "title": "Aashiq Tera",
+      "artists": "Sohail Sen, Mudassar Aziz, Altamash Faridi",
+      "ms": 294751,
+      "uri": "spotify:track:0SAZ4IHYMtjW4Lxrjm7NnG",
+      "preview": "https://p.scdn.co/mp3-preview/0e7a07596c51e9a4cd2f049c771dc8a373218142"
+    },
+    {
+      "title": "Phir Le Aya Dil",
+      "artists": "Pritam, Rekha Bhardwaj, Sayeed Quadri",
+      "ms": 285000,
+      "uri": "spotify:track:2OvldWM8rVnp7QCn9eCrr1",
+      "preview": "https://p.scdn.co/mp3-preview/d6469f954ad3f3ca8e4954155549973baea8116b"
+    },
+    {
+      "title": "Ik Lamha",
+      "artists": "Azaan Sami Khan",
+      "ms": 258857,
+      "uri": "spotify:track:6KtSNVgCmQEvDgIuHoXAkT",
+      "preview": "https://p.scdn.co/mp3-preview/bccc8708331a6e654b6705271c649120a519eb05"
+    },
+    {
+      "title": "Mujhsa Agar Mile",
+      "artists": "Bharat Chauhan",
+      "ms": 254662,
+      "uri": "spotify:track:00cuNiTXGhs2ivGjn0Qatl",
+      "preview": "https://p.scdn.co/mp3-preview/2674efadecb3cac9a617ceaf1fce916ef28965a2"
+    },
+    {
+      "title": "Tinka",
+      "artists": "Bharat Chauhan",
+      "ms": 293647,
+      "uri": "spotify:track:6aKfdmjBUhNzNbHhiCx1X6",
+      "preview": "https://p.scdn.co/mp3-preview/f2d678d5120b6b18ca044be16af8fcb5dc3c7905"
+    },
+    {
+      "title": "Kareeb",
+      "artists": "Bharat Chauhan",
+      "ms": 260064,
+      "uri": "spotify:track:5dezdGYFJax1yAhKePIUEz",
+      "preview": "https://p.scdn.co/mp3-preview/78daa7e31ff3ab0e8a4eb456ef671b3e18942f98"
+    },
+    {
+      "title": "Tu Hoti Toh",
+      "artists": "Bharat Chauhan",
+      "ms": 334100,
+      "uri": "spotify:track:3JvPxVVx2tIMrddY5HCckh",
+      "preview": "https://p.scdn.co/mp3-preview/dcffe1f50202efbb00decd8343c02918a245d76b"
+    },
+    {
+      "title": "Ghar",
+      "artists": "Bharat Chauhan",
+      "ms": 305000,
+      "uri": "spotify:track:3zZ4VnqnGURgm5fYRLy4JV",
+      "preview": "https://p.scdn.co/mp3-preview/806969aa8b7a2f8c97c7d8970b4de063302b8444"
+    },
+    {
+      "title": "Ajj Din Chadheya",
+      "artists": "Pritam, Rahat Fateh Ali Khan, Irshad Kamil",
+      "ms": 315013,
+      "uri": "spotify:track:4NmWv6PEGEAmorN5UN9fRo",
+      "preview": "https://p.scdn.co/mp3-preview/9073596dcf9cf104ee54f77573a2d9581dc2b568"
+    },
+    {
+      "title": "Hai Mera Dil",
+      "artists": "Alfaaz",
+      "ms": 209853,
+      "uri": "spotify:track:7rnqq7955ubY95MRPiRpue",
+      "preview": "https://p.scdn.co/mp3-preview/aa018e3a3d973ad8625b5fa658da122e037fc854"
+    },
+    {
+      "title": "Ehsan Tera Hoga Mujh Par",
+      "artists": "Mohammed Rafi",
+      "ms": 206893,
+      "uri": "spotify:track:5ro0tzQmZlM6Sgdtq4bGwH",
+      "preview": "https://p.scdn.co/mp3-preview/38c7044270bec8472147f330c96cb10a127c0aee"
+    },
+    {
+      "title": "Abhi Mujh Mein Kahin",
+      "artists": "Ajay-Atul, Sonu Nigam",
+      "ms": 364786,
+      "uri": "spotify:track:73y649QhnXdcm6fRdvfraO",
+      "preview": "https://p.scdn.co/mp3-preview/1cc3100a6fa81cb947046ac3e6869b8c7b5f3a8b"
+    },
+    {
+      "title": "Naina",
+      "artists": "Vishal Bhardwaj, Rahat Fateh Ali Khan, Gulzar",
+      "ms": 409626,
+      "uri": "spotify:track:1lYH10ZZQyeeGbYugIvVkH",
+      "preview": "https://p.scdn.co/mp3-preview/5fb93984671aa22232413525d5b476abd56fc7fa"
+    },
+    {
+      "title": "Ishq Hai (Original Score)",
+      "artists": "Rahat Fateh Ali Khan",
+      "ms": 319753,
+      "uri": "spotify:track:5CkBVZoQVaI6P9CsoKmaGo",
+      "preview": "https://p.scdn.co/mp3-preview/be83950966a87fee93d3564fba9e00f47f909891"
+    },
+    {
+      "title": "Yeh Jo Mohabbat Hai",
+      "artists": "Kishore Kumar, R. D. Burman",
+      "ms": 247756,
+      "uri": "spotify:track:6UIW6bm2VJKMP4T0jqgD2D",
+      "preview": "https://p.scdn.co/mp3-preview/a01879cee403ce5e99c3fa4769d5a215b3572124"
+    },
+    {
+      "title": "Teri Yaadon Mein",
+      "artists": "KK, Shreya Ghoshal",
+      "ms": 287213,
+      "uri": "spotify:track:4ZVfIGaZP93t0stmBj4FqA",
+      "preview": "https://p.scdn.co/mp3-preview/ae31aaf07135d6d16cd756d58e4a041a42c29a74"
+    },
+    {
+      "title": "Tu Pyar Hai Kisi Aur Ka",
+      "artists": "Anuradha Paudwal, Kumar Sanu, Super Cassettes Industries Private Limited, Sameer Anjaan",
+      "ms": 412493,
+      "uri": "spotify:track:5jib3JBR209gQizgISFbrH",
+      "preview": "https://p.scdn.co/mp3-preview/ff9a1a6b6485d317eaa2a4445bf519305b6c8d37"
+    },
+    {
+      "title": "Two Hearts",
+      "artists": "Arham Chaudhry",
+      "ms": 171502,
+      "uri": "spotify:track:7xCZ7IKLOaU3HAYfFwJj6S",
+      "preview": "https://p.scdn.co/mp3-preview/2a9ef9c318e86f49fd60bc9cd1fcd31b73b9fcb0"
+    },
+    {
+      "title": "Soul",
+      "artists": "Arham Chaudhry",
+      "ms": 183902,
+      "uri": "spotify:track:3w84nacdrvOxRPP4XbGDjc",
+      "preview": "https://p.scdn.co/mp3-preview/5fe11ec09d68e9008527a232ef9fb476e0acd3a7"
+    },
+    {
+      "title": "love",
+      "artists": "Arham Chaudhry",
+      "ms": 193541,
+      "uri": "spotify:track:4QjXN92toTbBM3Igo32LGB",
+      "preview": "https://p.scdn.co/mp3-preview/591b9a5092491a603023ec8d2f8d16d808476d84"
+    },
+    {
+      "title": "Issue (Mudda Tere Ishq Da)",
+      "artists": "Real Boss",
+      "ms": 132000,
+      "uri": "spotify:track:2JIYrMr3rJkMFkfN6JkaRa",
+      "preview": "https://p.scdn.co/mp3-preview/60e4771be83f3afe7607f57914824ee8eab70b66"
+    },
+    {
+      "title": "Dil Se Dil Tak (From \"Bawaal\")",
+      "artists": "Akashdeep Sengupta, Laqshay Kapoor, Kausar Munir, Suvarna Tiwari",
+      "ms": 301035,
+      "uri": "spotify:track:1kTEGyqUJFgstwdgJFLqz1",
+      "preview": "https://p.scdn.co/mp3-preview/4cf21c7151d53de08abd4556b5d629ce00fd1340"
+    },
+    {
+      "title": "Bol Kaffara Kya Hoga",
+      "artists": "Sehar Gul Khan, Shahbaz Fayaz qawal",
+      "ms": 406080,
+      "uri": "spotify:track:5jnt5HGf3grIxnvn4jvE2B"
+    },
+    {
+      "title": "No Hook",
+      "artists": "Navvy",
+      "ms": 193968,
+      "uri": "spotify:track:1Z9mKIJMiylFpj2qX3nnTZ",
+      "preview": "https://p.scdn.co/mp3-preview/47a55418c1b9f72cf5a004472db032216d1ad7b9"
+    },
+    {
+      "title": "Issue (Mudda Tere Ishq Da)",
+      "artists": "Real Boss",
+      "ms": 132000,
+      "uri": "spotify:track:6y22oyy42VnarRyGEnb4LK",
+      "preview": "https://p.scdn.co/mp3-preview/60e4771be83f3afe7607f57914824ee8eab70b66"
+    },
+    {
+      "title": "SPAIN",
+      "artists": "Jassa Dhillon, thiarajxtt",
+      "ms": 104006,
+      "uri": "spotify:track:4ZVtid5khBfDx6Co0vTUE6",
+      "preview": "https://p.scdn.co/mp3-preview/0212659ec270f499c982baf89c7e7597a7fcaa61"
+    },
+    {
+      "title": "Dil (From \"Ek Villain Returns\")",
+      "artists": "Kaushik-Guddu, Raghav Chaitanya, Kunaal Vermaa",
+      "ms": 309149,
+      "uri": "spotify:track:043SPVu75TXbs94ZfM9dfn",
+      "preview": "https://p.scdn.co/mp3-preview/7b2a3c37fbf1a64df9860039144a982d00bdacf7"
+    },
+    {
+      "title": "Jale 2",
+      "artists": "Shiva Choudhary, Sapna Choudhary",
+      "ms": 159360,
+      "uri": "spotify:track:1knnSlcBlhlcNsQkGyVl9X",
+      "preview": "https://p.scdn.co/mp3-preview/a843800961aeae1720913663ea006da6d9c36a98"
+    },
+    {
+      "title": "Bandook 2",
+      "artists": "Narender Bhagana, Poonam Gosawmi",
+      "ms": 275046,
+      "uri": "spotify:track:0GWMpPg91uBc1rBISnXAPl",
+      "preview": "https://p.scdn.co/mp3-preview/177312d7ea4394fced962a1f3481c30fb0807da5"
+    },
+    {
+      "title": "Bairi",
+      "artists": "Virat, Pradeep Solanki, Heena, Miss Parul",
+      "ms": 195294,
+      "uri": "spotify:track:1GfcRba0wGXDTtT4r8C65Z",
+      "preview": "https://p.scdn.co/mp3-preview/6aa7c32fff52ecfac8045ca834c31c7bb73d0d25"
+    },
+    {
+      "title": "Bhaang Ragad Ke Piya Karu",
+      "artists": "Gaamdi Aala",
+      "ms": 262759,
+      "uri": "spotify:track:7Ja5CVR3XPa6dofPZYSbcD",
+      "preview": "https://p.scdn.co/mp3-preview/61471954a25eecd90b4af262e64b82b54762b583"
+    },
+    {
+      "title": "Kad Ka Dekhu Baat Hilave",
+      "artists": "Bali Sharma",
+      "ms": 468852,
+      "uri": "spotify:track:1AHCNqh8In8sLiwD8nboCR",
+      "preview": "https://p.scdn.co/mp3-preview/3bc4ef4b1f230ac8f7603ce7043ff43a6bc3dbed"
+    },
+    {
+      "title": "Jaat Gelya Yaari",
+      "artists": "Naveen Punia",
+      "ms": 276524,
+      "uri": "spotify:track:75vex6uU0AWHEHX0Yiv9Nr",
+      "preview": "https://p.scdn.co/mp3-preview/4f807cf4af5388acf263be4063089b3d581f8edf"
+    },
+    {
+      "title": "Gaadi Paache Gaadi",
+      "artists": "Amanraj Gill, Bulbul",
+      "ms": 191278,
+      "uri": "spotify:track:1QTMuhEex1q0od6wowb1EF",
+      "preview": "https://p.scdn.co/mp3-preview/fa7a05aeb7171ab42b30cc438bd8f83c0dae46f3"
+    },
+    {
+      "title": "Seet Lehar",
+      "artists": "Filmy, Riyaazi",
+      "ms": 207096,
+      "uri": "spotify:track:0U1TeVxM67Qig7YBdiAosz",
+      "preview": "https://p.scdn.co/mp3-preview/783a3ee670b251739855348eb5e4555e6aceaa16"
+    },
+    {
+      "title": "Somewhere Only We Know - Remastered 2024",
+      "artists": "Keane",
+      "ms": 235640,
+      "uri": "spotify:track:1mZim3jV9mFvTlf52pnM5H",
+      "preview": "https://p.scdn.co/mp3-preview/d4bb87b37820aa9dd5470493a131f65ef5b23b96"
+    },
+    {
+      "title": "Judge Taar Chobare Me",
+      "artists": "Krishan Chauhan",
+      "ms": 302968,
+      "uri": "spotify:track:4fJEkrvvl89GBKVu7izQ9g",
+      "preview": "https://p.scdn.co/mp3-preview/62a247ff79ac276a09bfa28068745cde516aa8b9"
+    },
+    {
+      "title": "Khote Chad Lalkarun",
+      "artists": "Masoom Sharma, Sheenam",
+      "ms": 290207,
+      "uri": "spotify:track:7pQC8LB69JjG1jGvgKtybt",
+      "preview": "https://p.scdn.co/mp3-preview/28316ed64859df4cd9a3c09208f2e43a75ee979f"
+    },
+    {
+      "title": "Bahu Kale Ki",
+      "artists": "Gajender Phogat, Anu Kadyan",
+      "ms": 228231,
+      "uri": "spotify:track:1qdcWAp3ewQ83UM40zBirI",
+      "preview": "https://p.scdn.co/mp3-preview/b77c98a6f1bd608a93b31d0a981888c50e2b6ace"
+    },
+    {
+      "title": "Lal Lal Kurti Mein Gora Sa Badan",
+      "artists": "Krishan Chauhan",
+      "ms": 286040,
+      "uri": "spotify:track:75kWVjyzAhmggDP0gbXbBc",
+      "preview": "https://p.scdn.co/mp3-preview/86d3ac8e63c16679827c08677976bec314402cc4"
+    },
+    {
+      "title": "Naam Tera",
+      "artists": "Ndee Kundu",
+      "ms": 197992,
+      "uri": "spotify:track:4rmiJ39A6d9OIRrL3xGmaD",
+      "preview": "https://p.scdn.co/mp3-preview/0752f8811e0788c98b4cee27c579699e61e037d5"
+    },
+    {
+      "title": "Teri Kothi Mein Banwadu",
+      "artists": "Krishan Chouhan, Esha Kahnna, Sheenam Katholic",
+      "ms": 258920,
+      "uri": "spotify:track:3WSILo8rFyZdBow89WIplF",
+      "preview": "https://p.scdn.co/mp3-preview/f178367ec5758e0e49ef33751f80dbde9de1fb01"
+    },
+    {
+      "title": "Tarraki",
+      "artists": "Sumit Parta, Rawme Hooda",
+      "ms": 162137,
+      "uri": "spotify:track:3mjOv3WnSI4A9lD1n3hs8q",
+      "preview": "https://p.scdn.co/mp3-preview/7c0cb5b1c69f472b80d6070d511b29eb665bceb5"
+    },
+    {
+      "title": "Jokhay Aur Mein 2",
+      "artists": "Jokhay, Talha Anjum",
+      "ms": 241875,
+      "uri": "spotify:track:00QMPbbwtq4Xm12ftq7id8",
+      "preview": "https://p.scdn.co/mp3-preview/a77ed7c187cca12d328a114388ecd6c6d3f8f2f5"
+    },
+    {
+      "title": "Departure Lane",
+      "artists": "Talha Anjum, Umair",
+      "ms": 166736,
+      "uri": "spotify:track:0phGG7spyLAEk69IMe8G29",
+      "preview": "https://p.scdn.co/mp3-preview/c5d409f983a07f410473d18ba1d6cbea2b669cda"
+    },
+    {
+      "title": "Downers at Dusk",
+      "artists": "Talha Anjum, Umair",
+      "ms": 256000,
+      "uri": "spotify:track:3pbTJnouuuSp5rwVAvdoxQ",
+      "preview": "https://p.scdn.co/mp3-preview/85c99206b885756ddd8d1efe94c2cfa4a2a74bf5"
+    },
+    {
+      "title": "Happy Hour",
+      "artists": "Talha Anjum, Jokhay",
+      "ms": 195000,
+      "uri": "spotify:track:5M0pviz4op3uvRnKTnPoce",
+      "preview": "https://p.scdn.co/mp3-preview/f18675ca3216bc9fbf2efdc8266d748da025cd2b"
+    },
+    {
+      "title": "Melancholy",
+      "artists": "Talha Anjum, Umair",
+      "ms": 105392,
+      "uri": "spotify:track:4il2VbozoYvhLO4ocODeOb",
+      "preview": "https://p.scdn.co/mp3-preview/cce1f6ad87c93c06509c2c3d85a97a2b03ac7a1e"
+    },
+    {
+      "title": "Admirin' You (feat. Preston Pablo)",
+      "artists": "Karan Aujla, Ikky, Preston Pablo",
+      "ms": 214750,
+      "uri": "spotify:track:6NJ8Z5GDoHe47R6gGX6sLq",
+      "preview": "https://p.scdn.co/mp3-preview/0a5fcdd82c61ce76268b6855b0020f70dda07b98"
+    },
+    {
+      "title": "Softly",
+      "artists": "Karan Aujla, Ikky",
+      "ms": 155161,
+      "uri": "spotify:track:0YQJoDL6f46J0n1rOVkpxJ",
+      "preview": "https://p.scdn.co/mp3-preview/f7a175e41777e691e6c08a8e1e915d7f09fb6587"
+    },
+    {
+      "title": "Bachke Bachke (feat. Yarah)",
+      "artists": "Karan Aujla, Ikky, Yarah",
+      "ms": 210117,
+      "uri": "spotify:track:2uWZ7EGddFlA1DJ3Rzzvs2",
+      "preview": "https://p.scdn.co/mp3-preview/d0229b2eb59ee8ae5907d975c71929253c4c7dbd"
+    },
+    {
+      "title": "Daytona",
+      "artists": "Karan Aujla, Ikky",
+      "ms": 193246,
+      "uri": "spotify:track:1dlCoq7vdDnuAzo3DYPTY4",
+      "preview": "https://p.scdn.co/mp3-preview/4dd3659c1f75f1e496233bba2aee3a63f3aaa1c6"
+    },
+    {
+      "title": "Don",
+      "artists": "Diljit Dosanjh",
+      "ms": 202466,
+      "uri": "spotify:track:1Pb0kCirr3q8Cw2CL77y7R",
+      "preview": "https://p.scdn.co/mp3-preview/6ec27a2dd297477c396161156e170856022ba25c"
+    },
+    {
+      "title": "Case",
+      "artists": "Diljit Dosanjh, Intense",
+      "ms": 135500,
+      "uri": "spotify:track:0TdWXMXyfTQ2qp5vvU9LID",
+      "preview": "https://p.scdn.co/mp3-preview/66923c09bafb3542f693f34a4068f52d07f9acd2"
+    },
+    {
+      "title": "afterthought - Extended Version",
+      "artists": "Arham Chaudhry",
+      "ms": 173557,
+      "uri": "spotify:track:1bgV5W2LTBOLHVxIChFTME"
+    }
+  ]
 }
