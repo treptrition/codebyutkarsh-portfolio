@@ -1,4 +1,4 @@
-// Mail ("Contact Me"): compose a message to Utkarsh Tiwari. Opens prefilled mailto (Hostinger static-safe).
+// Mail ("Contact Me"): sends messages to Utkarsh's Telegram via /api/contact (PHP backend on Hostinger) with mailto fallback.
 import { h, setupRoot, menubar, toolbar, statusbar, msgbox, balloon } from './projects.kit.js';
 
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[^\s@<>"',;]{2,}$/;
@@ -53,7 +53,7 @@ export default {
         { label: 'Send by &Email App Instead', action: () => openMailto(buildMailto()) },
       ] },
       { label: '&Help', items: [
-        { label: '&About Mail', action: () => msgbox(root, { title: 'About Mail', icon: 'info32', text: 'Mail, version 1.0\n\nMessages open pre-filled in your email app addressed to Utkarsh Tiwari.' }) },
+        { label: '&About Mail', action: () => msgbox(root, { title: 'About Mail', icon: 'info32', text: 'Mail, version 1.1\n\nMessages are delivered straight to Utkarsh Tiwari via Telegram.\nIf the server is unavailable, you can also send using your email app.' }) },
       ] },
     ]);
     const tools = toolbar([
@@ -135,16 +135,80 @@ export default {
 
     async function send() {
       if (sending) return;
-      const f = from.value.trim(); const m = message.value.trim();
+      const f = from.value.trim();
+      const s = subject.value.trim();
+      const m = message.value.trim();
       if (!EMAIL_RE.test(f)) return invalid(from, 'Check your email address', 'Type the address Utkarsh should reply to, like name@company.com.');
       if (m.length < 2) return invalid(message, 'Your message is empty', 'Write a line or two, then press Send Message.');
-      if (!subject.value.trim()) {
+      if (!s) {
         const r = await msgbox(root, { title: 'Mail', icon: 'question32', text: 'This message has no subject.\nSend it anyway?', buttons: ['Send', 'Cancel'], defaultIndex: 0 });
         if (r !== 0) { subject.focus(); return; }
       }
-      openMailto(buildMailto());
-      ctx.sound && ctx.sound('ding');
-      msgbox(root, { title: 'Mail', icon: 'info32', text: 'Your email app should now open with this message ready to send.\nJust press Send there.' });
+
+      sending = true;
+      tools.btns.send.disabled = true;
+      status.set(0, 'Sending message to Utkarsh...');
+
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 9000) : null;
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            from: f,
+            subject: s,
+            message: m,
+            website: honey.value,
+          }),
+          signal: controller ? controller.signal : undefined,
+        });
+        let payload = null;
+        try { payload = await res.json(); } catch (_) { /* non-JSON */ }
+        if (timer) clearTimeout(timer);
+
+        if (res.ok && payload && payload.ok) {
+          from.value = ''; subject.value = ''; message.value = ''; honey.value = '';
+          fields.forEach((el) => el.classList.remove('invalid'));
+          count();
+          status.set(0, 'Message sent!');
+          ctx.sound && ctx.sound('ding');
+          await msgbox(root, {
+            title: 'Mail',
+            icon: 'info32',
+            text: `Thanks! Your message has been sent straight to Utkarsh on Telegram.\nHe will reply to ${f}.`,
+          });
+          return;
+        }
+
+        const errMsg = (payload && payload.error) || 'Could not deliver your message right now.';
+        status.set(0, errMsg);
+        ctx.sound && ctx.sound('error');
+        const choice = await msgbox(root, {
+          title: 'Mail',
+          icon: 'warn32',
+          text: `${errMsg}\n\nWould you like to open this message in your email app instead?`,
+          buttons: ['Open Email App', 'Cancel'],
+          defaultIndex: 0,
+        });
+        if (choice === 0) openMailto(buildMailto());
+      } catch (_) {
+        if (timer) clearTimeout(timer);
+        status.set(0, 'Could not reach server');
+        ctx.sound && ctx.sound('error');
+        const choice = await msgbox(root, {
+          title: 'Mail',
+          icon: 'warn32',
+          text: 'Could not reach the message server right now.\n\nWould you like to open this message in your email app instead?',
+          buttons: ['Open Email App', 'Cancel'],
+          defaultIndex: 0,
+        });
+        if (choice === 0) openMailto(buildMailto());
+      } finally {
+        sending = false;
+        tools.btns.send.disabled = false;
+      }
     }
 
     let alive = true;

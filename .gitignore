@@ -10,3 +10,7 @@ node_modules/
 # Keep .htaccess files tracked for Hostinger routing
 !.htaccess
 !site/.htaccess
+
+# Private server secrets (never commit Telegram tokens)
+site/api/contact.config.php
+contact.config.php

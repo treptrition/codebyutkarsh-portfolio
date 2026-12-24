@@ -52,6 +52,11 @@ async function resolveStatic(urlPath) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || HOST}`);
   try {
+    if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
+      res.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, configured: false, error: 'Local static server cannot execute PHP (/api/contact runs on Hostinger).' }));
+      return;
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendText(res, 405, 'Method not allowed');
     const rewrite = REWRITES.find(([re]) => re.test(url.pathname));
     const isRootDesktop = url.pathname === '/' && (url.searchParams.has('desktop') || url.searchParams.has('open') || url.searchParams.has('shot'));
