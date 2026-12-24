@@ -552,7 +552,9 @@ export function createShell(stage, wm) {
   }
   addEventListener('message', (e) => {
     const d = e.data;
-    if (e.origin !== location.origin || !d || d.kz !== 'open' || typeof d.id !== 'string' || !desktopOn) return;
+    if (e.origin !== location.origin || !d || typeof d !== 'object') return;
+    if (d.kz === 'pause') { stage.setPaused && stage.setPaused(!!d.on); return; }
+    if (d.kz !== 'open' || typeof d.id !== 'string' || !desktopOn) return;
     if (d.id === 'browser' && d.args && typeof d.args.projectId === 'string') { openProjectById(d.args.projectId.slice(0, 80)); return; }
     if (!APPS.includes(d.id) && !['games', 'welcome'].includes(d.id)) return;
     openApp(d.id, d.args || undefined);

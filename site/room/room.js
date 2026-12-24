@@ -21,7 +21,7 @@ if (params.has('cam')) camViewer.open(0);
 setTimeout(() => camViewer.warm(), 2000);
 // The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
 // work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
-const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
+const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 1.5, Math.max(0.75, 1180 / innerHeight)));
 let DPR = pickDpr();
 const MAX_FOV = 67;                                   // the seat render covers 72°, so every screen shape stays inside it
 const B = (a) => new THREE.Vector3(a[0], a[2], -a[1]); // Blender (x, y, z-up) -> three (x, y-up, z)
@@ -306,7 +306,7 @@ const glowMat = new THREE.ShaderMaterial({
 // Moving between the two renders by re-projection always leaves thin seams where one thing passes in front of another.
 // So the move itself is 48 real Blender frames along the same camera path, played as a film behind the live extras
 // (screen, notes, fairy-light glow, dust), which stay in register because the page moves its camera along that path too.
-const PATH = { frames: 48, fps: 24, t0: Math.tan(36 * Math.PI / 180), t1: Math.tan(meta.camB.fov * Math.PI / 360) };
+const PATH = { frames: 116, fps: 60, dur: 1.9333, t0: Math.tan(36 * Math.PI / 180), t1: Math.tan(meta.camB.fov * Math.PI / 360) };
 const filmMat = new THREE.ShaderMaterial({
   uniforms: { tV: { value: null }, uScale: { value: new THREE.Vector2(1, 1) } },
   vertexShader: `uniform vec2 uScale; varying vec2 vUv; void main(){ vUv = 0.5 + position.xy * uScale * 0.5; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
@@ -340,9 +340,11 @@ function startFilm(dir, rate) {
   const p = f.v.play(); if (p && p.catch) p.catch(() => { f.failed = true; });
   return f;
 }
-function filmFrame(f) {   // which rendered frame is on screen right now
-  if (!f.v.requestVideoFrameCallback) { f.mt = f.v.currentTime; f.seen = f.v.currentTime > 0; }
-  return Math.max(0, Math.min(PATH.frames - 1, Math.round(f.mt * PATH.fps)));
+function filmFrame(f) {   // continuous media time in seconds (zero 24fps integer stairstepping)
+  const ct = f.v.currentTime || 0;
+  if (!f.v.requestVideoFrameCallback) { f.mt = ct; f.seen = ct > 0; }
+  else if (ct > f.mt) f.mt = ct;
+  return Math.max(0, Math.min(PATH.dur, f.mt));
 }
 function showFilm(f) {
   const on = !!f;
@@ -600,7 +602,7 @@ document.getElementById('lane-x').addEventListener('click', (e) => { e.stopPropa
 lane.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === lane) closeLane(); });
 
 // ---------------------------------------------------------------- the computer: push in, park on the glass, live site takes over
-let zoom = null, zoomed = false, iframe = null, siteReady = false, queued = null, revealAt = 0;
+let zoom = null, zoomed = false, iframe = null, siteReady = false, queued = null, pendingTarget = null, revealAt = 0;
 const SITE_URL = params.get('site') || '/desktop';
 const UP = new THREE.Vector3(0, 1, 0);
 const D2R = Math.PI / 180;
@@ -653,6 +655,7 @@ function ensureIframe(target) {
 function reveal() {     // the live site goes on the glass only once it has drawn its desktop, so there is no blank frame in between
   if (!zoomed || !siteReady || crt.classList.contains('on')) return;
   if (queued) { tellSite(queued); queued = null; }
+  if (iframe) { try { iframe.contentWindow.postMessage({ kz: 'pause', on: false }, location.origin); } catch (_) {} }
   crt.classList.add('on'); try { iframe.focus(); } catch (_) {}
   revealAt = performance.now(); kick();
 }
@@ -677,17 +680,20 @@ function enter(fast, target) {
   const sp = camera.position.clone(), sq = camera.quaternion.clone(), su = camera.up.clone(), sf = camera.fov;
   camera.up.copy(UP); setFov(p.fov); camera.position.copy(p.pos); camera.lookAt(p.look); camera.updateMatrixWorld(); placeCrt();
   camera.up.copy(su); setFov(sf); camera.position.copy(sp); camera.quaternion.copy(sq); camera.updateMatrixWorld();
-  ensureIframe(target);
-  const f = ZF ? null : startFilm('in', fast ? 2.4 : 1);
-  zoom = { t0: performance.now(), dur: fast ? 800 : 2000, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
+  // Defer heavy XP desktop iframe mount until the camera parks on the glass so shader compilation & 260k grass never stutter the push-in animation.
+  pendingTarget = target;
+  if (iframe) { if (target) { if (siteReady) tellSite(target); else queued = target; } }
+  const f = ZF ? null : startFilm('in', fast ? 2.0 : 1);
+  zoom = { t0: performance.now(), dur: fast ? 1000 : 2000, from: f ? camPos0.clone() : camera.position.clone(), fromLook: lookTarget.clone(), to: p.pos, toLook: p.look, upFrom: camUp.clone(), upTo: UP, fovFrom: roomFov(), fovTo: p.fov, dir: 'in', film: f };
   everZoomed = true; hit('update');
   kick();
 }
 function leave() {
   if (zoom || !zoomed) return;
   zoomed = false; document.body.classList.remove('zoomed'); crt.classList.remove('on'); crtMat.uniforms.uBlank.value = 0; radio.duck(1);
-  const f = ZF ? null : startFilm('out', 1.3);
-  zoom = { t0: performance.now(), dur: 1500, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
+  if (iframe) { try { iframe.contentWindow.postMessage({ kz: 'pause', on: true }, location.origin); } catch (_) {} }
+  const f = ZF ? null : startFilm('out', 1.25);
+  zoom = { t0: performance.now(), dur: 1600, from: camera.position.clone(), fromLook: screenCenter.clone(), to: camPos0.clone(), toLook: lookTarget.clone(), upFrom: UP, upTo: camUp.clone(), fovFrom: camera.fov, fovTo: roomFov(), dir: 'out', film: f };
   kick();
 }
 addEventListener('pointermove', (e) => {
@@ -735,7 +741,7 @@ addEventListener('resize', () => {
 // the close-up render streams in behind the scenes; the zoom uses it as soon as it is there
 loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.uniforms.uHasB.value = 1; kick(); }).catch(() => {});
 setTimeout(loadOff, 4000);
-setTimeout(loadFilm, 1200);
+setTimeout(loadFilm, 150);
 setTimeout(() => radio.warm(), 6000);      // fetch the station list ahead of the first click on the radio
 window.__kzRoom = { get radio() { return radio.state; }, get cam() { return camViewer; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
@@ -772,7 +778,7 @@ linkP.then((l) => {
 const ZF = Number(params.get('zf') || 0);   // debugging: hold the zoom part-way
 const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const t0 = performance.now();
-let last = t0, running = false, firstFrame = true, halfTick = false, lipCur = 0;
+let last = t0, running = false, firstFrame = true, halfTick = false, lipCur = 0, deskDrawn = false;
 const look = new THREE.Vector3(), par = new THREE.Vector3();
 setTimeout(() => { if (bootT < 0) { bootT = 0; power = 0.001; } }, SHOT ? 0 : 900);
 setTimeout(() => { if (!zoom && !zoomed) hint.classList.add('on'); }, 2400);
@@ -786,7 +792,12 @@ function frame(now) {
   if (bootT >= 0) { bootT += SHOT ? 6 : dt; power = Math.min(1, power + dt * 1.6); if (SHOT) power = 1; }
   const wasSaver = saver; saver = !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on') && !camViewer.isOpen;
   if (saver && !wasSaver) found('screensaver');
-  drawScreen(dt); scrTex.needsUpdate = true;
+  const scrNeedsUpdate = firstFrame || bootT < 4.2 || saver || wasSaver || (desk.complete && desk.naturalWidth > 0 && !deskDrawn);
+  if (scrNeedsUpdate) {
+    drawScreen(dt);
+    scrTex.needsUpdate = true;
+    if (bootT >= 4.2 && desk.complete && desk.naturalWidth > 0 && !saver) deskDrawn = true;
+  }
   crtMat.uniforms.uTime.value = t; crtMat.uniforms.uPower.value = power;
   beamMat.uniforms.uTime.value = t; dustMat.uniforms.uTime.value = t; glowMat.uniforms.uTime.value = t; finish.uniforms.uTime.value = t;
   if (pendingMove) { setHover(pick(pendingMove[0], pendingMove[1]), pendingMove[0], pendingMove[1]); pendingMove = null; }
@@ -795,12 +806,13 @@ function frame(now) {
   if (zoom) {
     let k = Math.min(ZF || 1, (now - zoom.t0) / zoom.dur), e = ease(k);
     if (zoom.film) {
-      const f = zoom.film, fi = filmFrame(f);
+      const f = zoom.film, ft = filmFrame(f);
       if (f.failed || (!f.seen && now - zoom.t0 > 900)) { zoom.film = null; zoom.t0 = now; k = 0; e = 0; try { f.v.pause(); } catch (_) {} }   // no film after all: move live instead
       else {
-        const p = ease((zoom.dir === 'in' ? fi : PATH.frames - 1 - fi) / (PATH.frames - 1));   // where along the chair-to-monitor path this frame was rendered
+        const u = Math.max(0, Math.min(1, ft / PATH.dur));
+        const p = ease(zoom.dir === 'in' ? u : 1 - u);   // continuous 60/120fps camera progress (no integer frame snap)
         e = zoom.dir === 'in' ? p : 1 - p;
-        k = f.seen && (f.v.ended || fi >= PATH.frames - 1) ? 1 : 0;
+        k = f.seen && (f.v.ended || ft >= PATH.dur - 0.012) ? 1 : 0;
         if (f.seen) {
           showFilm(f);
           const tf = PATH.t0 + (PATH.t1 - PATH.t0) * p;   // the lens that frame was rendered with (square)
@@ -822,6 +834,8 @@ function frame(now) {
         zoomed = true; document.body.classList.add('zoomed'); document.body.style.cursor = 'default';
         camera.up.copy(UP); setFov(zoom_fov); camera.position.copy(zoom_to); camera.lookAt(screenCenter); camera.updateMatrixWorld(); placeCrt();
         document.body.classList.toggle('small', Math.min(innerWidth, innerHeight) < 620);
+        if (!iframe) ensureIframe(pendingTarget);
+        pendingTarget = null;
         reveal();
       } else { camera.up.copy(camUp); setFov(roomFov()); }
     }
@@ -834,6 +848,8 @@ function frame(now) {
   lipCur += ((live ? 1 : 0) - lipCur) * Math.min(1, dt * 7);                // and so does the lit rim around the glass
   if (live && now - revealAt > 560) lipCur = 1; else if (!live && lipCur < 0.004) lipCur = 0;
   roomMat.uniforms.uLip.value = lipCur;
+  // Skip 11-pass UnrealBloomPass during push-in/out video transition so frames stay locked at 60fps
+  bloom.enabled = !zoom;
   composer.render();
   if (firstFrame) { firstFrame = false; poster.classList.add('gone'); document.getElementById('loadbar').classList.add('gone'); window.__ready = true; hit('open'); }
   if (live && now - revealAt > 700) { running = false; return; }

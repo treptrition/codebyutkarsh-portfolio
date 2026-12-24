@@ -831,6 +831,7 @@ stage.onFrame((now) => {
 });
 stage.getTimeOfDay = () => tod;
 stage.todListeners = stage.todListeners || [];
+stage.setPaused = (p) => setPaused(p);
 
 // ------------------------------------------------------------------ effects (grain / CRT)
 function setEffects({ grain, crt }) {
