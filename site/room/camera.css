@@ -30,11 +30,11 @@
 #cam-close:hover { background: rgba(120, 36, 28, 0.92); border-color: rgba(255, 190, 175, 0.7); }
 #cam-close:active { transform: scale(0.96); }
 
-/* Real Nikon body wrapper preserving exact 495:393 (1.2595) ratio */
+/* Real Nikon body wrapper preserving exact 1205:953 (1.2644) ratio */
 #cam-rig {
   position: relative;
-  width: min(94vw, 980px, calc(82vh * 1.2595));
-  aspect-ratio: 495 / 393;
+  width: min(94vw, 980px, calc(82vh * 1.2644));
+  aspect-ratio: 1205 / 953;
   flex: 0 0 auto;
   filter: drop-shadow(0 30px 65px rgba(0, 0, 0, 0.85));
   user-select: none;
@@ -56,10 +56,10 @@
 /* Real LCD glass seated right inside the cutout behind the PNG */
 #cam-screen {
   position: absolute;
-  left: 15.25%;
-  top: 42.9%;
-  width: 49.15%;
-  height: 47.6%;
+  left: 15.8%;
+  top: 43.3%;
+  width: 48.35%;
+  height: 47.0%;
   z-index: 1;
   display: flex;
   flex-direction: column;
