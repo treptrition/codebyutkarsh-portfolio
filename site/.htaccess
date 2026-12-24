@@ -7,6 +7,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^dev(/|$) - [F,L]
 RewriteRule ^hi/([a-zA-Z0-9-]+)/?$ room/index.html [L,QSA]
 RewriteRule ^room/?$ room/index.html [L,QSA]
+RewriteRule ^desktop/$ /desktop [L,R=301,QSA]
+RewriteRule ^desktop$ index.html [L,QSA]
+RewriteCond %{QUERY_STRING} (^|&)(desktop|open|shot)(=|&|$)
+RewriteRule ^$ index.html [L,QSA]
+RewriteRule ^$ room/index.html [L,QSA]
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

@@ -604,7 +604,7 @@ lane.addEventListener('click', (e) => { e.stopPropagation(); if (e.target === la
 
 // ---------------------------------------------------------------- the computer: push in, park on the glass, live site takes over
 let zoom = null, zoomed = false, iframe = null, siteReady = false, queued = null, revealAt = 0;
-const SITE_URL = params.get('site') || '/';
+const SITE_URL = params.get('site') || '/desktop';
 const UP = new THREE.Vector3(0, 1, 0);
 const D2R = Math.PI / 180;
 function parkPose() {   // stand exactly where the close-up was rendered (so the picture is that render, untouched) and zoom the lens until the glass fills ~84% of the height

@@ -17,8 +17,14 @@ RewriteRule ^hi/([a-zA-Z0-9-]+)/?$ site/room/index.html [L,QSA]
 # Room route: /room -> site/room/index.html
 RewriteRule ^room/?$ site/room/index.html [L,QSA]
 
-# Homepage: / -> site/index.html (Utkarsh XP 3D Desktop)
+# Direct desktop route & query-string desktop links (no trailing slash so relative assets resolve to /)
+RewriteRule ^desktop/$ /desktop [L,R=301,QSA]
+RewriteRule ^desktop$ site/index.html [L,QSA]
+RewriteCond %{QUERY_STRING} (^|&)(desktop|open|shot)(=|&|$)
 RewriteRule ^$ site/index.html [L,QSA]
+
+# Homepage: / -> 3D bedroom (click the CRT monitor to enter the Utkarsh XP desktop)
+RewriteRule ^$ site/room/index.html [L,QSA]
 
 # Route all other paths (/room/*, /data/*, /apps/*, /lib/*, /assets/*) into site/
 RewriteRule ^(.*)$ site/$1 [L]

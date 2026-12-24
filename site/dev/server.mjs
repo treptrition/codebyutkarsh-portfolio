@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT) || 7500;
 const REWRITES = [
   [/^\/room\/?$/, '/room/index.html'],
   [/^\/hi\/[^/]+\/?$/, '/room/index.html'],
+  [/^\/desktop\/?$/, '/index.html'],
 ];
 
 const MIME = {
@@ -53,7 +54,9 @@ const server = http.createServer(async (req, res) => {
   try {
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendText(res, 405, 'Method not allowed');
     const rewrite = REWRITES.find(([re]) => re.test(url.pathname));
-    const file = await resolveStatic(rewrite ? rewrite[1] : url.pathname);
+    const isRootDesktop = url.pathname === '/' && (url.searchParams.has('desktop') || url.searchParams.has('open') || url.searchParams.has('shot'));
+    const targetPath = rewrite ? rewrite[1] : (url.pathname === '/' ? (isRootDesktop ? '/index.html' : '/room/index.html') : url.pathname);
+    const file = await resolveStatic(targetPath);
     if (!file) return sendText(res, 404, 'Not found');
     const body = await readFile(file);
     res.writeHead(200, {
