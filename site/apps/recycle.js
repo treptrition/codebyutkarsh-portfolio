@@ -41,11 +41,11 @@ Taste has improved since. The lens flare is at peace now.
     text: `Excuses for a late assignment (draft)
 -------------------------------------
 
-1. The drone needed charging.
-2. The drone needed charging again.
-3. I was colour grading the footage and lost track of time.
-4. My laptop picked tonight to install updates.
-5. I was busy writing a press release about the assignment.
+1. My code was working yesterday. I don't know what happened today.
+2. I was debugging one error and accidentally created 17 more.
+3. My laptop decided to update Windows right before submission.
+4. I spent 4 hours fixing a semicolon that wasn't even missing.
+5. I was waiting for Stack Overflow to respond emotionally.
 
 Status: deleted, never used.
 Turns out it's quicker to just hand the thing in.
