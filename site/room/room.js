@@ -462,9 +462,9 @@ function getCv() {
   seen('cv-download');
   enter(false, { id: 'resume' });
 }
-let bearPokes = 0;
+let catPets = 0;
 Object.assign(ACT, {
-  bear: { tip: 'Hello', run: () => toast(++bearPokes >= 5 ? 'Okay, okay. He likes you.' : 'He has sat through every build.') },
+  bear: { tip: 'Pspsps', run: () => toast(++catPets >= 5 ? 'Purr… okay, he approves of your cursor.' : 'Meow. Chief supervisor of late-night builds.') },
   trophy: { tip: 'Trophy', run: () => toast('SIH 2026 1st place (internal mid-eval) — and way too many browser tabs.') },
   globe: { tip: 'Globe', run: () => toast('Solan, Himachal Pradesh — hills, code, and cold coffee.') },
   robot: { tip: 'Robot', run: () => { beep(); toast('BEEP. Portfolio compiled. Zero errors.'); } },
