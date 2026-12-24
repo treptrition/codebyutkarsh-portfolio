@@ -686,23 +686,11 @@ export function createShell(stage, wm) {
       off.onclick = () => { tile.removeEventListener('click', go); turnOff(true); };
     });
   }
-  let balloonShown = false, featuredShown = false;
+  let balloonShown = false;
   function enterDesktop({ deep } = {}) {
     desktopOn = true;
     bar.classList.add('on');
     document.documentElement.classList.add('kz-desktop');
-    if (!deep) {
-      const welcome = () => { if (desktopOn && store.get('kz.welcome', '1') !== '0' && !wm.list().some((w) => w.id === 'welcome')) wm.openInternal('welcome', { silent: true }); };
-      // A project chosen on the admin page ("When the computer starts") opens by itself the first time the desktop
-      // appears, so a visitor has something to watch straight away. With none chosen, the Welcome window shows as before.
-      Promise.resolve(stage.site()).then((site) => {
-        if (!desktopOn) return;
-        const id = site && site.settings && site.settings.featured;
-        const p = id && !featuredShown && ((site.projects || []).find((x) => x && x.id === id && x.visible !== false));
-        // placed right of My Projects and below My Resume, so both icons stay in view beside it
-        if (p) { featuredShown = true; openProjectById(id, mobile ? {} : { rect: { x: Math.round(stage.view.w * 0.265), y: Math.round(stage.view.h * 0.318) } }, { large: true }); } else welcome();
-      }).catch(welcome);
-    }
     if (!deep && !balloonShown) {
       balloonShown = true;
       setTimeout(() => {
