@@ -10,9 +10,15 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { createRadio } from './radio.js';
+import { createCameraViewer } from './camera.js';
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.has('shot');
+// Initialize @pixel_boon camera viewer immediately so ?cam=1 opens cleanly without waiting on 3D mesh load
+let _camOnOpen = () => {}, _camOnClose = () => {};
+const camViewer = createCameraViewer({ onOpen: () => _camOnOpen(), onClose: () => _camOnClose() });
+if (params.has('cam')) camViewer.open(0);
+setTimeout(() => camViewer.warm(), 2000);
 // The room is a 2800 px render: past roughly 1560 canvas pixels of height there is no more detail to show, only more
 // work for the graphics card (a 4K or Retina screen would otherwise draw three to four times the pixels for nothing).
 const pickDpr = () => (SHOT ? Math.min(devicePixelRatio, 2) : Math.min(devicePixelRatio, 2, Math.max(0.75, 1560 / innerHeight)));
@@ -437,13 +443,16 @@ const ART = [
 ];
 // the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
 const radio = createRadio({ say: (m) => toast(m) });
+// the camera opens @pixel_boon's interactive LCD photo gallery
+_camOnOpen = () => { setHover(null); seen('camera'); };
+_camOnClose = () => awake();
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on' : 'Power on the computer', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
   lanyard: { tip: 'See my résumé', run: () => enter(false, { id: 'resume' }) },
   note0: { tip: 'Get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: 'call mum', run: () => toast('Done. She says hi.') },
-  camera: { tip: 'See my projects', run: () => enter(false, { id: 'projects' }) },
+  camera: { tip: 'Camera · @pixel_boon photos', run: () => camViewer.open(0) },
   cube: { tip: 'Play a game', run: () => enter(false, { id: 'games' }) },
   lamp: { tip: 'Switch the lamp', run: () => toggleLamp() },
 };
@@ -721,6 +730,7 @@ addEventListener('keydown', (e) => {
   }
 });
 addEventListener('keydown', (e) => {
+  if (camViewer.handleKey(e)) return;
   if (e.key === 'Escape') { if (lb.classList.contains('on')) closeArt(); else if (lane.classList.contains('on')) closeLane(); else if (zoomed) leave(); }
   else if (lb.classList.contains('on')) { if (e.key === 'ArrowLeft') openArt(artIdx - 1); else if (e.key === 'ArrowRight') openArt(artIdx + 1); }
   else if (!zoomed && !lane.classList.contains('on') && (e.key === 'Enter' || e.key === ' ')) enter(false);
@@ -739,7 +749,7 @@ loadTex('/room/projB.jpg').then((t) => { roomMat.uniforms.tB.value = t; roomMat.
 setTimeout(loadOff, 4000);
 setTimeout(loadFilm, 1200);
 setTimeout(() => radio.warm(), 6000);      // fetch the station list ahead of the first click on the radio
-window.__kzRoom = { get radio() { return radio.state; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
+window.__kzRoom = { get radio() { return radio.state; }, get cam() { return camViewer; }, get dpr() { return DPR; }, get film() { return film.visible; }, get ready() { return Object.fromEntries(Object.entries(films).map(([k, f]) => [k, f.v.readyState])); } };   // for tests
 
 // ---------------------------------------------------------------- who came by (no cookies, no IP kept): shown on the admin page
 const sid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
@@ -786,7 +796,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = (now - t0) / 1000;
   if (bootT >= 0) { bootT += SHOT ? 6 : dt; power = Math.min(1, power + dt * 1.6); if (SHOT) power = 1; }
-  const wasSaver = saver; saver = !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on');
+  const wasSaver = saver; saver = !zoom && !zoomed && now - lastInput > 45000 && !lane.classList.contains('on') && !lb.classList.contains('on') && !camViewer.isOpen;
   if (saver && !wasSaver) found('screensaver');
   drawScreen(dt); scrTex.needsUpdate = true;
   crtMat.uniforms.uTime.value = t; crtMat.uniforms.uPower.value = power;

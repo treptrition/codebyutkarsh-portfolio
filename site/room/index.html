@@ -23,6 +23,7 @@
 <link rel="preload" href="/room/room.glb" as="fetch" crossorigin>
 <link rel="preload" href="/room/projA.jpg" as="image" crossorigin>
 <link rel="preload" href="/room/room.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/room/camera.css">
 <link rel="canonical" href="https://codebyutkarsh.in/room">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js">
 <style>
@@ -142,6 +143,62 @@
     <img id="lb-img" alt="">
     <div><div id="lb-t"></div><div id="lb-d"></div></div>
     <div class="nav"><button id="lb-prev" class="btn">‹ Previous</button><button id="lb-more" class="btn">More work on the computer ›</button><button id="lb-next" class="btn">Next ›</button></div>
+  </div>
+  <div id="cam" class="veil" role="dialog" aria-modal="true" aria-label="@pixel_boon camera gallery">
+    <div id="cam-body">
+      <div id="cam-screen">
+        <div id="cam-hud-top">
+          <div class="cam-top-l">
+            <span class="cam-play">▶ PLAY</span>
+            <a class="cam-handle" href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer">@pixel_boon</a>
+          </div>
+          <div class="cam-top-r">
+            <span id="cam-count">01 / 50</span>
+            <span class="cam-bat" aria-label="Battery"><i></i></span>
+          </div>
+        </div>
+        <div id="cam-stage">
+          <img id="cam-img" alt="@pixel_boon photograph">
+          <div id="cam-overlay" aria-hidden="true">
+            <span class="cam-brk tl"></span><span class="cam-brk tr"></span>
+            <span class="cam-brk bl"></span><span class="cam-brk br"></span>
+            <span class="cam-cross"></span>
+            <div class="cam-meta">
+              <span class="cam-pill"><span id="cam-file">DSC_0001</span> · <span id="cam-res">—</span></span>
+              <span class="cam-pill cam-zoom-badge" id="cam-zoom">1.0×</span>
+            </div>
+          </div>
+          <button id="cam-edge-prev" class="cam-edge" type="button" aria-label="Previous photo">‹</button>
+          <button id="cam-edge-next" class="cam-edge" type="button" aria-label="Next photo">›</button>
+          <div id="cam-grid" aria-label="Photo contact sheet"></div>
+        </div>
+        <div id="cam-tip">Scroll / pinch or double-click to zoom · Drag to pan · ← → to browse · G for grid</div>
+        <div id="cam-strip" aria-label="Photo filmstrip"></div>
+      </div>
+      <div id="cam-grip">
+        <button id="cam-close" class="cam-btn close" type="button" aria-label="Close camera">✕ EXIT</button>
+        <div class="cam-grp-block">
+          <span class="cam-label">Zoom</span>
+          <div class="cam-zoom-row">
+            <button id="cam-zout" class="cam-btn" type="button" aria-label="Zoom out">−</button>
+            <button id="cam-zin" class="cam-btn" type="button" aria-label="Zoom in">+</button>
+          </div>
+          <button id="cam-btn-reset" class="cam-btn" type="button" title="Reset zoom (0)">1.0×</button>
+        </div>
+        <div class="cam-grp-block">
+          <span class="cam-label">Frame</span>
+          <div class="cam-dpad">
+            <button id="cam-prev" class="cam-btn" type="button" aria-label="Previous photo">‹</button>
+            <button id="cam-next" class="cam-btn" type="button" aria-label="Next photo">›</button>
+          </div>
+        </div>
+        <div class="cam-grp-block">
+          <button id="cam-btn-grid" class="cam-btn" type="button" title="Toggle grid (G)">⊞ GRID</button>
+          <button id="cam-btn-hud" class="cam-btn on" type="button" title="Toggle display overlay (H)">DISP</button>
+        </div>
+        <a id="cam-ig-btn" class="cam-btn" href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer">IG ↗</a>
+      </div>
+    </div>
   </div>
   <div id="rot">Turn your phone sideways for a bigger screen.<br>Best experienced on a laptop or desktop.</div>
   <div id="note"><span>💻 Best experienced on a laptop or desktop. You're seeing the pocket version.</span><button id="note-x" aria-label="Dismiss">✕</button></div>
