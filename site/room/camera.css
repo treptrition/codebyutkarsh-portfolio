@@ -1,104 +1,116 @@
-/* @pixel_boon interactive digital camera rear-LCD viewer */
+/* @pixel_boon Nikon DSLR rear-LCD viewer */
 #cam {
-  padding: 18px;
-  background: rgba(8, 6, 5, 0.84);
+  padding: 16px;
+  background: rgba(6, 5, 4, 0.86);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
 }
 
-#cam-body {
+/* Floating top-right exit button (always obvious) */
+#cam-close {
+  all: unset;
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  z-index: 12;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font: bold 12px/1 Tahoma, Verdana, sans-serif;
+  letter-spacing: 0.04em;
+  color: #fff6e6;
+  background: rgba(24, 18, 16, 0.82);
+  border: 1px solid rgba(255, 246, 230, 0.34);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+#cam-close:hover { background: rgba(120, 36, 28, 0.92); border-color: rgba(255, 190, 175, 0.7); }
+#cam-close:active { transform: scale(0.96); }
+
+/* Real Nikon body wrapper preserving exact 495:393 (1.2595) ratio */
+#cam-rig {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 118px;
-  gap: 14px;
-  width: min(1160px, 96vw);
-  height: min(760px, 90vh);
-  padding: 16px;
-  box-sizing: border-box;
-  border-radius: 22px;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.08), transparent 46%),
-    linear-gradient(160deg, #27292f 0%, #191a1f 52%, #111216 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    0 28px 90px rgba(0, 0, 0, 0.82),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.65);
-  color: #f4f3ef;
-  font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  width: min(94vw, 980px, calc(82vh * 1.2595));
+  aspect-ratio: 495 / 393;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 30px 65px rgba(0, 0, 0, 0.85));
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Leatherette grip texture on the right side */
-#cam-grip {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 8px;
-  border-radius: 14px;
-  background:
-    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1.2px) 0 0 / 5px 5px,
-    linear-gradient(180deg, #16171b 0%, #101114 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+/* Transparent Nikon PNG sits ON TOP of the LCD cutout */
+#cam-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+  -webkit-user-drag: none;
 }
 
+/* Real LCD glass seated right inside the cutout behind the PNG */
 #cam-screen {
+  position: absolute;
+  left: 15.25%;
+  top: 42.9%;
+  width: 49.15%;
+  height: 47.6%;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  border-radius: 12px;
   overflow: hidden;
-  background: #07080a;
-  border: 4px solid #0b0c0f;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 28px rgba(0, 0, 0, 0.6);
+  background: #060709;
+  font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #f4f3ef;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
 }
 
-/* Top camera telemetry bar */
+/* Subtle LCD top status bar */
 #cam-hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 7px 12px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  background: linear-gradient(180deg, rgba(18, 20, 25, 0.96), rgba(10, 11, 14, 0.92));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  color: #e6e7eb;
-  flex: 0 0 auto;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: clamp(8px, 1.05vw, 11px);
+  letter-spacing: 0.05em;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
+  color: #f0f1f4;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
-.cam-top-l, .cam-top-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#cam-rig.hud-off #cam-hud-top,
+#cam-rig.hud-off #cam-overlay { opacity: 0; }
+.cam-top-l, .cam-top-r { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .cam-play {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(56, 189, 108, 0.16);
-  border: 1px solid rgba(56, 189, 108, 0.5);
-  color: #79f2a3;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(56, 189, 108, 0.24);
+  border: 1px solid rgba(94, 234, 154, 0.65);
+  color: #8af7b3;
   font-weight: bold;
-  font-size: 10px;
+  font-size: 0.85em;
 }
 .cam-handle {
   color: #ffb86c;
-  text-decoration: none;
   font-weight: bold;
-  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
-.cam-handle:hover { text-decoration: underline; }
 .cam-bat {
   display: inline-flex;
   align-items: center;
-  width: 22px;
-  height: 11px;
+  width: 18px;
+  height: 9px;
   padding: 1px;
   border: 1px solid #9be8b4;
   border-radius: 2px;
@@ -111,29 +123,23 @@
   right: -3px;
   top: 2px;
   width: 2px;
-  height: 5px;
+  height: 3px;
   background: #9be8b4;
   border-radius: 0 1px 1px 0;
 }
-.cam-bat i {
-  display: block;
-  width: 82%;
-  height: 100%;
-  background: #5eead4;
-  border-radius: 1px;
-}
+.cam-bat i { display: block; width: 85%; height: 100%; background: #5eead4; }
 
-/* Main interactive photo stage */
+/* Interactive photo stage inside LCD */
 #cam-stage {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
+  width: 100%;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(ellipse at center, #14161b 0%, #060709 100%);
+  background: #060709;
   touch-action: none;
   cursor: zoom-in;
 }
@@ -148,274 +154,235 @@
   will-change: transform;
   pointer-events: none;
   -webkit-user-drag: none;
-  filter: contrast(1.01);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
 }
 #cam-stage.dragging #cam-img,
-#cam-stage.wheeling #cam-img { transition: opacity 0.18s ease; }
+#cam-stage.wheeling #cam-img { transition: opacity 0.16s ease; }
 #cam-img.loading { opacity: 0.25; }
 
-/* Viewfinder corner brackets & info HUD */
+/* Viewfinder corner brackets & bottom metadata inside LCD */
 #cam-overlay {
   position: absolute;
-  inset: 12px;
+  inset: 7px;
   pointer-events: none;
+  z-index: 2;
   transition: opacity 0.2s ease;
 }
-#cam-body.hud-off #cam-overlay { opacity: 0; }
 .cam-brk {
   position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: rgba(255, 255, 255, 0.38);
-  border-style: solid;
-  border-width: 0;
+  width: 14px;
+  height: 14px;
+  border: 0 solid rgba(255, 255, 255, 0.44);
 }
-.cam-brk.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-.cam-brk.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-.cam-brk.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-.cam-brk.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.cam-brk.tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.cam-brk.tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.cam-brk.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.cam-brk.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .cam-cross {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
   transform: translate(-50%, -50%);
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity 0.18s;
 }
-#cam-stage.zoomed .cam-cross { opacity: 0.45; }
-.cam-cross::before, .cam-cross::after {
-  content: "";
-  position: absolute;
-  background: rgba(255, 255, 255, 0.75);
-}
+#cam-stage.zoomed .cam-cross { opacity: 0.55; }
+.cam-cross::before, .cam-cross::after { content: ""; position: absolute; background: rgba(255, 255, 255, 0.8); }
 .cam-cross::before { left: 50%; top: 0; bottom: 0; width: 1px; }
 .cam-cross::after { top: 50%; left: 0; right: 0; height: 1px; }
 
 .cam-meta {
   position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 4px;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px;
-  font-size: 11px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-  color: rgba(255, 255, 255, 0.9);
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(7.5px, 0.95vw, 10px);
+  color: rgba(255, 255, 255, 0.92);
 }
 .cam-pill {
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(8, 9, 12, 0.62);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
-.cam-zoom-badge {
-  color: #fde68a;
-  font-weight: bold;
-}
+.cam-zoom-badge { color: #fde68a; font-weight: bold; }
 
-/* On-screen edge arrows for effortless clicking */
-.cam-edge {
+/* In-LCD toast for Trash button easter egg etc. */
+#cam-lcd-toast {
   position: absolute;
+  left: 50%;
   top: 50%;
-  transform: translateY(-50%);
-  width: 42px;
-  height: 64px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 8px;
-  background: rgba(12, 13, 17, 0.56);
-  color: #fff;
-  font-size: 28px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 3;
-  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
-}
-.cam-edge:hover { background: rgba(24, 26, 33, 0.85); border-color: rgba(255, 255, 255, 0.48); }
-.cam-edge:active { transform: translateY(-50%) scale(0.95); }
-#cam-edge-prev { left: 10px; }
-#cam-edge-next { right: 10px; }
-
-/* Subtle hint line between stage and filmstrip (never covers photo) */
-#cam-tip {
-  flex: 0 0 auto;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  padding: 6px 11px;
+  border-radius: 5px;
+  background: rgba(14, 14, 18, 0.9);
+  border: 1px solid rgba(255, 184, 108, 0.65);
+  color: #fff6e6;
+  font-size: clamp(9px, 1.1vw, 12px);
   text-align: center;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.56);
-  background: #0a0b0e;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 4px 10px;
-  pointer-events: none;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
+#cam-lcd-toast.on { opacity: 1; }
 
-/* Contact sheet grid inside the LCD */
+/* Contact sheet grid inside LCD */
 #cam-grid {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
   display: none;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 7px;
-  padding: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 4px;
+  padding: 24px 6px 6px;
   overflow: auto;
-  background: #0a0b0e;
+  background: #090a0d;
   box-sizing: border-box;
   align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: #4b4e58 #090a0d;
 }
-#cam-body.grid-mode #cam-grid { display: grid; grid-auto-rows: max-content; }
-#cam-body.grid-mode #cam-edge-prev,
-#cam-body.grid-mode #cam-edge-next,
-#cam-body.grid-mode #cam-tip { display: none; }
+#cam-rig.grid-mode #cam-grid { display: grid; }
+#cam-rig.grid-mode #cam-hud-top { opacity: 1 !important; background: rgba(9, 10, 13, 0.94); }
 .cam-gtile {
   all: unset;
   box-sizing: border-box;
   display: block;
-  cursor: pointer;
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 5px;
+  border-radius: 3px;
   overflow: hidden;
-  border: 2px solid transparent;
+  cursor: pointer;
+  border: 1.5px solid transparent;
   background: #17191e;
 }
 .cam-gtile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .cam-gtile span {
   position: absolute;
-  right: 4px;
-  bottom: 3px;
-  font-size: 9px;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.68);
+  right: 2px;
+  bottom: 1px;
+  font-size: 7.5px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.72);
   color: #fff;
 }
 .cam-gtile.active { border-color: #ffb86c; }
 .cam-gtile:hover { border-color: #fff; }
 
-/* Bottom scrollable filmstrip */
+/* Compact filmstrip tucked along bottom of LCD */
 #cam-strip {
   display: flex;
-  gap: 5px;
-  padding: 7px 10px;
+  gap: 3px;
+  padding: 4px 5px;
   overflow-x: auto;
   overflow-y: hidden;
-  background: #0c0d11;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #090a0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   flex: 0 0 auto;
-  scrollbar-width: thin;
-  scrollbar-color: #444752 #0c0d11;
+  scrollbar-width: none;
 }
-#cam-strip::-webkit-scrollbar { height: 6px; }
-#cam-strip::-webkit-scrollbar-thumb { background: #444752; border-radius: 3px; }
+#cam-strip::-webkit-scrollbar { display: none; }
 .cam-th {
   all: unset;
   cursor: pointer;
-  flex: 0 0 44px;
-  height: 44px;
-  border-radius: 4px;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 2px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  opacity: 0.55;
-  transition: opacity 0.15s, border-color 0.15s, transform 0.15s;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  opacity: 0.52;
+  transition: opacity 0.14s, border-color 0.14s;
 }
 .cam-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cam-th:hover { opacity: 0.9; }
-.cam-th.active { opacity: 1; border-color: #ffb86c; transform: scale(1.06); }
+.cam-th:hover { opacity: 0.92; }
+.cam-th.active { opacity: 1; border-color: #ffb86c; }
 
-/* Right physical grip buttons */
-.cam-grp-block { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-.cam-label { font-size: 9px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.48); text-transform: uppercase; }
-.cam-btn {
+/* Invisible tactile hotspots sitting exactly over the real Nikon buttons */
+.cam-hot {
   all: unset;
-  box-sizing: border-box;
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   cursor: pointer;
-  width: 100%;
-  min-height: 34px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  display: inline-flex;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(255, 200, 120, 0);
+  transition: background 0.12s, border-color 0.12s, box-shadow 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.cam-hot:hover {
+  background: rgba(255, 200, 120, 0.14);
+  border-color: rgba(255, 200, 120, 0.72);
+  box-shadow: 0 0 12px rgba(255, 184, 108, 0.45);
+}
+.cam-hot:active {
+  background: rgba(255, 200, 120, 0.3);
+  transform: translate(-50%, -50%) scale(0.92);
+}
+.cam-hot.on {
+  border-color: rgba(255, 184, 108, 0.85);
+  box-shadow: 0 0 10px rgba(255, 184, 108, 0.45);
+}
+
+/* Subtle bottom legend + quick buttons outside the Nikon body */
+#cam-bar {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  max-width: min(94vw, 940px);
+  color: rgba(255, 246, 230, 0.88);
+  font: 12px/1.3 Tahoma, Verdana, sans-serif;
+}
+.cam-pill-btn {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  color: #f3f4f6;
-  background: linear-gradient(180deg, #32353e 0%, #22242b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  text-align: center;
-  transition: transform 0.08s, border-color 0.15s, background 0.15s;
-}
-.cam-btn:hover { border-color: rgba(255, 255, 255, 0.42); background: linear-gradient(180deg, #3c404b 0%, #292c35 100%); }
-.cam-btn:active { transform: translateY(1px) scale(0.97); }
-.cam-btn.on { border-color: #ffb86c; color: #ffb86c; }
-.cam-btn.close {
-  background: linear-gradient(180deg, #692c28 0%, #441b18 100%);
-  border-color: rgba(255, 130, 120, 0.4);
-  color: #ffe4e1;
-}
-.cam-btn.close:hover { background: linear-gradient(180deg, #863832 0%, #56221e 100%); }
-
-.cam-zoom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
-.cam-dpad {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  width: 100%;
-}
-.cam-dpad .cam-btn { min-height: 40px; font-size: 16px; }
-
-#cam-ig-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font: bold 11.5px/1 Tahoma, Verdana, sans-serif;
+  color: #fff6e6;
+  background: rgba(26, 22, 20, 0.78);
+  border: 1px solid rgba(255, 246, 230, 0.28);
   text-decoration: none;
-  font-size: 10px;
-  border-color: rgba(255, 184, 108, 0.42);
-  color: #ffd09b;
+  transition: background 0.14s, border-color 0.14s;
+}
+.cam-pill-btn:hover { background: rgba(52, 44, 38, 0.92); border-color: rgba(255, 184, 108, 0.7); }
+.cam-pill-btn.ig { color: #ffd09b; border-color: rgba(255, 184, 108, 0.45); }
+#cam-hint-line {
+  width: 100%;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(255, 246, 230, 0.62);
 }
 
-/* Mobile / narrow screens */
-@media (max-width: 720px) {
-  #cam { padding: 8px; }
-  #cam-body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    width: 100%;
-    max-width: 100%;
-    height: min(94dvh, 94vh);
-    padding: 8px;
-    gap: 8px;
-    border-radius: 16px;
-  }
-  #cam-screen { width: 100%; max-width: 100%; min-width: 0; border-width: 3px; }
-  #cam-hud-top { padding: 6px 8px; font-size: 10px; gap: 6px; }
-  .cam-top-l, .cam-top-r { gap: 6px; }
-  #cam-grip {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 7px 6px;
-    gap: 5px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .cam-grp-block { flex-direction: row; width: auto; gap: 4px; }
-  .cam-label { display: none; }
-  .cam-btn { width: auto; min-width: 34px; min-height: 34px; padding: 4px 8px; font-size: 10px; }
-  .cam-zoom-row, .cam-dpad { display: flex; width: auto; gap: 4px; }
-  .cam-dpad .cam-btn { min-height: 34px; min-width: 34px; font-size: 15px; padding: 2px 8px; }
-  .cam-edge { width: 32px; height: 46px; font-size: 20px; }
-  #cam-tip { display: none; }
-  #cam-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+/* Mobile tweaks */
+@media (max-width: 640px) {
+  #cam { padding: 8px; gap: 10px; }
+  #cam-close { top: 10px; right: 10px; padding: 7px 12px; font-size: 11px; }
+  #cam-rig { width: 96vw; }
+  #cam-hud-top { padding: 3px 5px; font-size: 7px; gap: 3px; white-space: nowrap; }
+  .cam-top-l, .cam-top-r { gap: 4px; white-space: nowrap; }
+  .cam-play { padding: 0 3px; font-size: 6.5px; }
+  .cam-bat { width: 13px; height: 7px; }
+  .cam-meta { font-size: 6.5px; }
+  .cam-pill { padding: 0 3px; }
+  .cam-th { flex: 0 0 22px; height: 22px; }
+  #cam-grid { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); padding-top: 18px; }
+  #cam-hint-line { font-size: 10.5px; }
 }

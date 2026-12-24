@@ -144,13 +144,14 @@
     <div><div id="lb-t"></div><div id="lb-d"></div></div>
     <div class="nav"><button id="lb-prev" class="btn">‹ Previous</button><button id="lb-more" class="btn">More work on the computer ›</button><button id="lb-next" class="btn">Next ›</button></div>
   </div>
-  <div id="cam" class="veil" role="dialog" aria-modal="true" aria-label="@pixel_boon camera gallery">
-    <div id="cam-body">
+  <div id="cam" class="veil" role="dialog" aria-modal="true" aria-label="@pixel_boon Nikon camera gallery">
+    <button id="cam-close" type="button" aria-label="Close camera">✕ Close</button>
+    <div id="cam-rig">
       <div id="cam-screen">
         <div id="cam-hud-top">
           <div class="cam-top-l">
             <span class="cam-play">▶ PLAY</span>
-            <a class="cam-handle" href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer">@pixel_boon</a>
+            <span class="cam-handle">@pixel_boon</span>
           </div>
           <div class="cam-top-r">
             <span id="cam-count">01 / 50</span>
@@ -168,36 +169,37 @@
               <span class="cam-pill cam-zoom-badge" id="cam-zoom">1.0×</span>
             </div>
           </div>
-          <button id="cam-edge-prev" class="cam-edge" type="button" aria-label="Previous photo">‹</button>
-          <button id="cam-edge-next" class="cam-edge" type="button" aria-label="Next photo">›</button>
+          <div id="cam-lcd-toast" role="status"></div>
           <div id="cam-grid" aria-label="Photo contact sheet"></div>
         </div>
-        <div id="cam-tip">Scroll / pinch or double-click to zoom · Drag to pan · ← → to browse · G for grid</div>
         <div id="cam-strip" aria-label="Photo filmstrip"></div>
       </div>
-      <div id="cam-grip">
-        <button id="cam-close" class="cam-btn close" type="button" aria-label="Close camera">✕ EXIT</button>
-        <div class="cam-grp-block">
-          <span class="cam-label">Zoom</span>
-          <div class="cam-zoom-row">
-            <button id="cam-zout" class="cam-btn" type="button" aria-label="Zoom out">−</button>
-            <button id="cam-zin" class="cam-btn" type="button" aria-label="Zoom in">+</button>
-          </div>
-          <button id="cam-btn-reset" class="cam-btn" type="button" title="Reset zoom (0)">1.0×</button>
-        </div>
-        <div class="cam-grp-block">
-          <span class="cam-label">Frame</span>
-          <div class="cam-dpad">
-            <button id="cam-prev" class="cam-btn" type="button" aria-label="Previous photo">‹</button>
-            <button id="cam-next" class="cam-btn" type="button" aria-label="Next photo">›</button>
-          </div>
-        </div>
-        <div class="cam-grp-block">
-          <button id="cam-btn-grid" class="cam-btn" type="button" title="Toggle grid (G)">⊞ GRID</button>
-          <button id="cam-btn-hud" class="cam-btn on" type="button" title="Toggle display overlay (H)">DISP</button>
-        </div>
-        <a id="cam-ig-btn" class="cam-btn" href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer">IG ↗</a>
-      </div>
+
+      <img id="cam-frame-img" src="/room/camera-frame.png" alt="Nikon DSLR camera back">
+
+      <!-- Interactive hotspots aligned over the actual Nikon buttons -->
+      <button id="cam-btn-play"  class="cam-hot on" type="button" style="left:9.29%;top:48.60%;width:6.8%;height:8.6%"  title="Playback view" aria-label="Playback"></button>
+      <button id="cam-btn-menu"  class="cam-hot"    type="button" style="left:9.29%;top:60.56%;width:6.8%;height:8.6%"  title="Grid contact sheet (G)" aria-label="Menu / Grid"></button>
+      <button id="cam-btn-zout"  class="cam-hot"    type="button" style="left:9.29%;top:72.26%;width:6.8%;height:8.6%"  title="Zoom out / Grid" aria-label="Zoom out"></button>
+      <button id="cam-btn-zin"   class="cam-hot"    type="button" style="left:9.29%;top:84.48%;width:6.8%;height:8.6%"  title="Zoom in (+)" aria-label="Zoom in"></button>
+      <a      id="cam-btn-ig"    class="cam-hot"    href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer" style="left:70.30%;top:30.79%;width:5.8%;height:7.3%" title="Open @pixel_boon on Instagram" aria-label="Instagram @pixel_boon"></a>
+      <button id="cam-dpad-left" class="cam-hot"    type="button" style="left:74.34%;top:68.19%;width:5.4%;height:8.2%" title="Previous photo (←)" aria-label="Previous photo"></button>
+      <button id="cam-dpad-right"class="cam-hot"    type="button" style="left:83.64%;top:68.19%;width:5.4%;height:8.2%" title="Next photo (→)" aria-label="Next photo"></button>
+      <button id="cam-dpad-up"   class="cam-hot"    type="button" style="left:78.99%;top:62.09%;width:6.2%;height:6.6%" title="Toggle HUD overlay (H)" aria-label="Toggle display"></button>
+      <button id="cam-dpad-down" class="cam-hot"    type="button" style="left:78.99%;top:74.30%;width:6.2%;height:6.6%" title="Reset zoom (0)" aria-label="Reset zoom"></button>
+      <button id="cam-btn-ok"    class="cam-hot"    type="button" style="left:78.99%;top:68.19%;width:5.6%;height:7.0%" title="Zoom 2.2× / Reset" aria-label="OK"></button>
+      <button id="cam-btn-trash" class="cam-hot"    type="button" style="left:73.94%;top:86.01%;width:6.4%;height:8.2%" title="Delete photo" aria-label="Delete"></button>
+    </div>
+
+    <div id="cam-bar">
+      <button id="cam-bar-prev"  class="cam-pill-btn" type="button">‹ Prev</button>
+      <button id="cam-bar-next"  class="cam-pill-btn" type="button">Next ›</button>
+      <button id="cam-bar-zout"  class="cam-pill-btn" type="button">− Zoom</button>
+      <button id="cam-bar-reset" class="cam-pill-btn" type="button">1.0×</button>
+      <button id="cam-bar-zin"   class="cam-pill-btn" type="button">+ Zoom</button>
+      <button id="cam-bar-grid"  class="cam-pill-btn" type="button">⊞ Grid</button>
+      <a class="cam-pill-btn ig" href="https://instagram.com/pixel_boon" target="_blank" rel="noopener noreferrer">@pixel_boon ↗</a>
+      <div id="cam-hint-line">Scroll, pinch or double-click the screen to zoom · Drag to pan · Use the Nikon buttons or ← → keys</div>
     </div>
   </div>
   <div id="rot">Turn your phone sideways for a bigger screen.<br>Best experienced on a laptop or desktop.</div>

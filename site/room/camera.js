@@ -1,12 +1,12 @@
-// Interactive digital camera rear-LCD gallery for Utkarsh's @pixel_boon photography.
-// Supports smooth zoom (wheel, pinch, double-click, +/- buttons), drag-to-pan, swipe/arrow/filmstrip navigation, and grid contact sheet.
+// Interactive Nikon DSLR rear-LCD gallery for Utkarsh's @pixel_boon photography.
+// Every physical button on the Nikon frame PNG is wired up: PLAY, MENU (Grid), Zoom -/+, D-pad (Prev/Next/DISP/Reset), OK (Zoom toggle), AE-L (Instagram), Trash (locked card).
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 
 export function createCameraViewer({ onOpen, onClose } = {}) {
   const root = document.getElementById('cam');
-  const body = document.getElementById('cam-body');
+  const rig = document.getElementById('cam-rig');
   const stage = document.getElementById('cam-stage');
   const img = document.getElementById('cam-img');
   const strip = document.getElementById('cam-strip');
@@ -15,9 +15,10 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
   const fileEl = document.getElementById('cam-file');
   const resEl = document.getElementById('cam-res');
   const zoomEl = document.getElementById('cam-zoom');
-  const btnGrid = document.getElementById('cam-btn-grid');
-  const btnHud = document.getElementById('cam-btn-hud');
-  const btnReset = document.getElementById('cam-btn-reset');
+  const lcdToast = document.getElementById('cam-lcd-toast');
+  const btnMenu = document.getElementById('cam-btn-menu');
+  const btnPlay = document.getElementById('cam-btn-play');
+  const btnResetBar = document.getElementById('cam-bar-reset');
 
   let photos = [];
   let loaded = false;
@@ -27,11 +28,11 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
   let gridMode = false;
   let hudOn = true;
 
-  // View transform state
   let scale = 1;
   let tx = 0;
   let ty = 0;
   let wheelTimer = 0;
+  let toastTimer = 0;
   let drag = null;
   let swipe = null;
   const pointers = new Map();
@@ -39,7 +40,7 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
   let lastTap = 0;
   let audioCtx = null;
 
-  function tick(freq = 1200, dur = 0.022, gain = 0.028) {
+  function tick(freq = 1200, dur = 0.02, gain = 0.028) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -54,6 +55,14 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
       o.start();
       o.stop(audioCtx.currentTime + dur + 0.01);
     } catch (_) {}
+  }
+
+  function sayLcd(msg) {
+    if (!lcdToast) return;
+    lcdToast.textContent = msg;
+    lcdToast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => lcdToast.classList.remove('on'), 1800);
   }
 
   function loadManifest() {
@@ -93,7 +102,7 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
       ti.loading = 'lazy';
       ti.decoding = 'async';
       tb.append(ti);
-      tb.addEventListener('click', (e) => { e.stopPropagation(); show(i, true); });
+      tb.addEventListener('click', (e) => { e.stopPropagation(); setGrid(false); show(i, true); });
       strip.append(tb);
       thumbBtns.push(tb);
 
@@ -124,8 +133,8 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
     const sr = stage.getBoundingClientRect();
     const bw = img.offsetWidth || sr.width;
     const bh = img.offsetHeight || sr.height;
-    const maxX = Math.max(0, (bw * scale - sr.width) / 2 + 24);
-    const maxY = Math.max(0, (bh * scale - sr.height) / 2 + 24);
+    const maxX = Math.max(0, (bw * scale - sr.width) / 2 + 16);
+    const maxY = Math.max(0, (bh * scale - sr.height) / 2 + 16);
     tx = Math.max(-maxX, Math.min(maxX, tx));
     ty = Math.max(-maxY, Math.min(maxY, ty));
   }
@@ -137,7 +146,7 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
     stage.classList.toggle('zoomed', isZoomed);
     const label = `${scale.toFixed(1)}×`;
     zoomEl.textContent = label;
-    btnReset.textContent = isZoomed ? label : '1.0×';
+    if (btnResetBar) btnResetBar.textContent = isZoomed ? `Reset ${label}` : '1.0×';
   }
 
   function setZoom(next, clientX, clientY, smooth = true) {
@@ -209,15 +218,16 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
 
   function setGrid(on) {
     gridMode = on;
-    body.classList.toggle('grid-mode', on);
-    btnGrid.classList.toggle('on', on);
+    rig.classList.toggle('grid-mode', on);
+    if (btnMenu) btnMenu.classList.toggle('on', on);
+    if (btnPlay) btnPlay.classList.toggle('on', !on);
     tick(on ? 880 : 1320, 0.02, 0.02);
   }
 
   function toggleHud() {
     hudOn = !hudOn;
-    body.classList.toggle('hud-off', !hudOn);
-    btnHud.classList.toggle('on', hudOn);
+    rig.classList.toggle('hud-off', !hudOn);
+    sayLcd(hudOn ? 'HUD: ON' : 'HUD: OFF');
     tick(1000, 0.018, 0.02);
   }
 
@@ -247,28 +257,47 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
     if (onClose) onClose();
   }
 
-  // ---- buttons
-  const stopAnd = (id, fn) => {
+  const bind = (id, fn) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', (e) => { e.stopPropagation(); fn(); });
   };
-  stopAnd('cam-close', closeViewer);
-  stopAnd('cam-prev', () => { setGrid(false); show(idx - 1, true); });
-  stopAnd('cam-next', () => { setGrid(false); show(idx + 1, true); });
-  stopAnd('cam-edge-prev', () => show(idx - 1, true));
-  stopAnd('cam-edge-next', () => show(idx + 1, true));
-  stopAnd('cam-zin', () => { if (gridMode) setGrid(false); setZoom(scale + 0.55); tick(1400, 0.016, 0.018); });
-  stopAnd('cam-zout', () => { setZoom(scale - 0.55); tick(900, 0.016, 0.018); });
-  stopAnd('cam-btn-reset', () => { resetZoom(); tick(1050, 0.016, 0.018); });
-  stopAnd('cam-btn-grid', () => setGrid(!gridMode));
-  stopAnd('cam-btn-hud', toggleHud);
+
+  // Real Nikon body buttons
+  bind('cam-close', closeViewer);
+  bind('cam-btn-play', () => { setGrid(false); sayLcd('PLAYBACK'); });
+  bind('cam-btn-menu', () => setGrid(!gridMode));
+  bind('cam-btn-zout', () => {
+    if (gridMode) return;
+    if (scale <= 1.02) { setGrid(true); return; }
+    setZoom(scale - 0.55); tick(900, 0.016, 0.018);
+  });
+  bind('cam-btn-zin', () => { if (gridMode) setGrid(false); setZoom(scale + 0.55); tick(1400, 0.016, 0.018); });
+  bind('cam-dpad-left', () => { setGrid(false); show(idx - 1, true); });
+  bind('cam-dpad-right', () => { setGrid(false); show(idx + 1, true); });
+  bind('cam-dpad-up', toggleHud);
+  bind('cam-dpad-down', () => { resetZoom(); sayLcd('ZOOM 1.0×'); tick(1050, 0.016, 0.018); });
+  bind('cam-btn-ok', () => {
+    if (gridMode) { setGrid(false); show(idx, true); return; }
+    if (scale > 1.05) { resetZoom(); sayLcd('ZOOM 1.0×'); }
+    else { setZoom(2.2); sayLcd('ZOOM 2.2×'); }
+    tick(1250, 0.018, 0.02);
+  });
+  bind('cam-btn-trash', () => { tick(340, 0.04, 0.03); sayLcd('Protected · SD locked'); });
+
+  // Convenience pill bar buttons underneath
+  bind('cam-bar-prev', () => { setGrid(false); show(idx - 1, true); });
+  bind('cam-bar-next', () => { setGrid(false); show(idx + 1, true); });
+  bind('cam-bar-zout', () => { if (gridMode) setGrid(false); setZoom(scale - 0.55); tick(900, 0.016, 0.018); });
+  bind('cam-bar-zin', () => { if (gridMode) setGrid(false); setZoom(scale + 0.55); tick(1400, 0.016, 0.018); });
+  bind('cam-bar-reset', () => { resetZoom(); tick(1050, 0.016, 0.018); });
+  bind('cam-bar-grid', () => setGrid(!gridMode));
 
   root.addEventListener('click', (e) => {
     e.stopPropagation();
     if (e.target === root) closeViewer();
   });
 
-  // ---- wheel zoom at pointer
+  // Wheel zoom inside LCD
   stage.addEventListener('wheel', (e) => {
     if (!open || gridMode) return;
     e.preventDefault();
@@ -276,20 +305,15 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
     setZoom(scale * factor, e.clientX, e.clientY, false);
   }, { passive: false });
 
-  // ---- pointer drag (pan when zoomed, swipe when 1×), double-tap zoom, pinch zoom
+  // Drag to pan, double-tap zoom, pinch zoom, swipe prev/next
   stage.addEventListener('pointerdown', (e) => {
-    if (!open || gridMode || e.target.closest('button')) return;
+    if (!open || gridMode) return;
     stage.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      pinch = {
-        dist: Math.hypot(b.x - a.x, b.y - a.y),
-        scale,
-        cx: (a.x + b.x) / 2,
-        cy: (a.y + b.y) / 2,
-      };
+      pinch = { dist: Math.hypot(b.x - a.x, b.y - a.y), scale };
       drag = null;
       swipe = null;
       return;
@@ -332,15 +356,12 @@ export function createCameraViewer({ onOpen, onClose } = {}) {
   function endPointer(e) {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch = null;
-    if (drag) {
-      drag = null;
-      stage.classList.remove('dragging');
-    }
+    if (drag) { drag = null; stage.classList.remove('dragging'); }
     if (swipe) {
       const dx = e.clientX - swipe.sx;
       const dy = e.clientY - swipe.sy;
       swipe = null;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) {
         if (dx < 0) show(idx + 1, true);
         else show(idx - 1, true);
       }
