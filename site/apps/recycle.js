@@ -5,25 +5,6 @@ const BMP_NOISE = 'BM6\u00a0\u00a0\u00a0\u00a06\u00a0\u00a0(\u00a0\u00a0\u00a0\u
 
 export const FILES = [
   {
-    name: 'cv_final_FINAL_v7.doc', icon: 'doc', type: 'Document', size: '48 KB', from: 'C:\\My Documents', deleted: '14/09/2026 23:58',
-    text: `cv_final_FINAL_v7.doc
-=====================
-
-Version history (abridged)
-
-v1  Wrote a CV.
-v2  Moved my name two pixels to the left.
-v3  Replaced "hard-working" with "results-driven".
-v4  Replaced "results-driven" with "hard-working".
-v5  Exported it as cv_final.pdf
-v6  Found a typo in "attention to detial".
-v7  Final. Actually final. Final final.
-
-This one never got sent.
-The properly final version lives in My Resume on the desktop.
-`,
-  },
-  {
     name: 'my first logo (2013).bmp', icon: 'bmp', type: 'Bitmap Image', size: '1.2 MB', from: 'C:\\My Pictures', deleted: '02/03/2025 10:12',
     text: `${BMP_NOISE}${BMP_NOISE}
 

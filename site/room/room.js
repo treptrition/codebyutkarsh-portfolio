@@ -444,7 +444,7 @@ _camOnClose = () => awake();
 const ACT = {
   computer: { tip: COARSE ? 'Tap to power on' : 'Power on the computer', run: () => enter(false) },
   boombox: { tip: () => (radio.on ? 'Turn the radio off' : 'Turn the radio on'), run: () => { if (!radio.toggle()) toast('Radio off.'); hover = null; } },
-  lanyard: { tip: 'See my résumé', run: () => enter(false, { id: 'resume' }) },
+  lanyard: { tip: 'Résumé coming soon', run: () => toast('Resume coming soon — currently under development.') },
   note0: { tip: 'Get in touch', run: () => enter(false, { id: 'contact' }) },
   note1: { tip: 'call mum', run: () => toast('Done. She says hi.') },
   camera: { tip: 'Camera · @pixel_boon photos', run: () => camViewer.open(0) },
@@ -454,8 +454,7 @@ const ACT = {
 ART.forEach((a, i) => { if (a.hot) ACT[a.hot] = { tip: a.t, run: () => openArt(i) }; });
 // easter eggs: small things around the room that answer back
 function getCv() {
-  seen('cv-download');
-  enter(false, { id: 'resume' });
+  toast('Resume coming soon — currently under development.');
 }
 let bearPokes = 0;
 Object.assign(ACT, {
@@ -574,15 +573,9 @@ async function openLane() {
   body.textContent = '';
   body.append(el('h1', null, st.displayName || 'Utkarsh Tiwari'), el('p', 'role', st.role || ''), el('p', 'about', st.about || ''));
   const row = el('div', 'row');
-  if (st.resumePdfUrl) {
-    const cv = el('a', 'go primary', 'Download CV (PDF)'); cv.href = st.resumePdfUrl; cv.download = 'Utkarsh_Tiwari_CV.pdf'; cv.target = '_blank'; cv.rel = 'noopener';
-    cv.addEventListener('click', () => seen('cv-download'));
-    row.append(cv);
-  } else {
-    const cv = el('button', 'go primary', 'Open Résumé ›'); cv.type = 'button';
-    cv.addEventListener('click', (e) => { e.stopPropagation(); closeLane(); enter(true, { id: 'resume' }); });
-    row.append(cv);
-  }
+  const cv = el('button', 'go primary', 'Résumé (Coming Soon)'); cv.type = 'button';
+  cv.addEventListener('click', (e) => { e.stopPropagation(); toast('Resume coming soon — currently under development.'); });
+  row.append(cv);
   const emailAddr = st.contactEmail || `${['utkarsha','babu'].join('')}@${['gmail','com'].join('.')}`;
   const m = el('a', 'go', 'Email me'); m.href = 'mailto:' + emailAddr; row.append(m);
   if (st.github) { const gh = el('a', 'go', 'GitHub'); gh.href = st.github; gh.target = '_blank'; gh.rel = 'noopener'; row.append(gh); }

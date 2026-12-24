@@ -76,6 +76,21 @@ export function createShell(stage, wm) {
     },
   });
 
+  wm.register({
+    id: 'resume-soon', title: 'My Resume', icon: 'resume', size: 'auto', width: 420, dialog: true, resizable: false,
+    noMaximize: true, noMinimize: true, single: true,
+    mount(root, ctx) {
+      root.innerHTML = `<div class="kz-dialog">
+        <div class="kz-dialog-msg"><span class="kz-dialog-ico"></span><div><p><b>Resume coming soon — currently under development.</b></p><p class="kz-dialog-detail">In the meantime, feel free to explore My Projects or reach out through Contact Me.</p></div></div>
+        <div class="kz-dialog-btns"><button class="xp-btn" type="button" data-a="projects">View Projects</button><button class="xp-btn default" type="button" data-a="ok">OK</button></div></div>`;
+      root.querySelector('.kz-dialog-ico').appendChild(iconCanvas('resume', 2, { shadow: true }));
+      const ok = root.querySelector('[data-a="ok"]');
+      ok.addEventListener('click', () => ctx.close());
+      root.querySelector('[data-a="projects"]').addEventListener('click', () => { ctx.close(); openApp('projects'); });
+      setTimeout(() => ok.focus({ preventScroll: true }), 60);
+    },
+  });
+
   // Run box: type a program name, or one of a few secrets
   function runCommand(raw) {
     const x = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -515,9 +530,16 @@ export function createShell(stage, wm) {
   function tellParent(m) { if (framed) { try { window.parent.postMessage(m, location.origin); } catch (_) { /* not our parent */ } } }
   function openApp(id, args, opts = {}) {
     closeBalloon();
+    if (id === 'resume') {
+      const ex = wm.list().find((w) => w.id === 'resume-soon' && !w.closing);
+      if (ex) { wm.focus(ex); return ex; }
+      ctx_sound_safe('click');
+      return wm.openInternal('resume-soon');
+    }
     tellParent({ kz: 'app', id: id === 'browser' && args && args.projectId ? 'project:' + args.projectId : id });
     return wm.open(id, args, opts);
   }
+  function ctx_sound_safe(name) { try { stage.sound && stage.sound(name); } catch (_) { /* ignore */ } }
   // open one project by its id in the right program: videos and pictures in Media Player, pages in the browser
   function openProjectById(pid, opts = {}, extra = {}) {
     return Promise.resolve(stage.site()).catch(() => null).then((site) => {
@@ -683,7 +705,7 @@ export function createShell(stage, wm) {
       balloonShown = true;
       setTimeout(() => {
         if (!desktopOn) return;
-        balloon('Welcome to Utkarsh XP', mobile ? 'Tap My Resume twice to see my CV.' : 'Double-click My Resume to see my CV.', () => openApp('resume'));
+        balloon('Welcome to Utkarsh XP', mobile ? 'Tap My Projects to explore my work.' : 'Double-click My Projects to explore my work.', () => openApp('projects'));
       }, 1600);
     }
   }
