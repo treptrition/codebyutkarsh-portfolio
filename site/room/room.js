@@ -429,17 +429,12 @@ try { if (sessionStorage.getItem('kz.note') === '0') document.body.classList.add
 document.getElementById('note-x').addEventListener('click', (e) => { e.stopPropagation(); document.body.classList.add('note-off'); try { sessionStorage.setItem('kz.note', '0'); } catch (_) {} });
 
 const ART = [
-  { hot: 'poster_destress', src: 'poster-destress', t: 'Studio Wall Poster', d: 'Framed visual print from the room setup' },
-  { hot: 'poster_ball', src: 'poster-ball', t: 'Evening Poster Print', d: 'Event visual study on the wall' },
-  { hot: 'poster_reset', src: 'poster-reset', t: 'Reset in 60 seconds', d: 'Graphic design & editorial study' },
-  { hot: 'drawing0', src: 'draw-2-breathe-in-a-box', t: 'Breathe in a box', d: 'Sketchbook study' },
-  { hot: 'drawing1', src: 'draw-6-go-look-at-the-sky', t: 'Go look at the sky', d: 'Sketchbook study' },
-  { hot: 'drawing2', src: 'draw-3-shake-it-out', t: 'Shake it out', d: 'Sketchbook study' },
-  { hot: 'drawing3', src: 'draw-5-look-around', t: 'Look around', d: 'Sketchbook study' },
-  { hot: 'drawing4', src: 'draw-8-do-it-together', t: 'Do it together', d: 'Sketchbook study' },
-  { hot: 'mags', src: 'mag-2-everything-due', t: 'Everything due', d: 'Zine & editorial layout' },
-  { src: 'mag-5-start-small', t: 'Start small', d: 'Zine & editorial layout' },
-  { src: 'mag-6-not-alone', t: 'Not alone', d: 'Zine & editorial layout' },
+  { hot: 'poster_destress', src: 'starboy',          t: 'STARBOY',                         d: 'The Weeknd · 2016 · Tracklist wall poster' },
+  { hot: 'poster_ball',     src: 'music-sound',      t: 'MUSIC is more than SOUND',        d: 'The language of the soul · Vintage vinyl print' },
+  { hot: 'drawing0',        src: 'works-out',        t: 'What if it all works out?',       d: 'Editorial brush print over newsprint' },
+  { hot: 'drawing1',        src: 'camera-good',      t: 'I Accidentally Got Good At This', d: 'Camera print · @pixel_boon energy' },
+  { hot: 'poster_reset',    src: 'art-of-capturing', t: 'art of capturing',                d: 'Photography zine poster · @pixel_boon' },
+  { hot: 'drawing4',        src: 'hell-na',          t: 'हेल NA (hell nah)',               d: 'Desi mandala typography poster' },
 ];
 // the radio plays in the room (it does not send you to the computer): clips of my playlist, out of the left speaker
 const radio = createRadio({ say: (m) => toast(m) });
