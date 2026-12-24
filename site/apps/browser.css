@@ -60,15 +60,15 @@
 .app-browser .br-sec { margin: 18px 24px 10px; font: bold 13px "Trebuchet MS", Tahoma, sans-serif; color: #1a4fb8; border-bottom: 1px solid #c5d5f3; padding-bottom: 3px; }
 .app-browser .br-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; padding: 0 24px; }
 .app-browser .br-card { display: flex; gap: 12px; padding: 10px; border: 1px solid #d5dcea; background: linear-gradient(180deg, #fff, #f5f8fe); border-radius: 3px; }
-.app-browser .br-card-thumb { flex: none; padding: 3px; border: 1px solid #c8c8c0; background: #fff; box-shadow: 2px 2px 3px rgba(0,0,0,.12); }
+.app-browser .br-card-thumb { flex: none; align-self: flex-start; padding: 3px; border: 1px solid #c8c8c0; background: #fff; box-shadow: 2px 2px 3px rgba(0,0,0,.12); cursor: pointer; }
 .app-browser .br-card-thumb:hover { border-color: #316ac5; }
 .app-browser .br-card-body { min-width: 0; }
 .app-browser .br-card h2 { margin: 0 0 3px; font: bold 13px/1.3 Verdana, Tahoma, sans-serif; }
 .app-browser .br-card-meta { margin: 0 0 4px; color: #6d6c62; font-size: 11px; }
 .app-browser .br-card-desc { margin: 0; font-size: 11.5px; color: #333; }
 .app-browser .br-quick { margin: 0 24px; }
-.app-browser .br-ext { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 18px; padding: 6px 24px 0; align-items: start; }
-.app-browser .br-ext-cover { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #c8c8c0; padding: 3px; background: #fff; box-shadow: 2px 2px 5px rgba(0,0,0,.14); box-sizing: border-box; }
+.app-browser .br-ext { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 6px 24px 0; max-width: 780px; }
+.app-browser .br-ext-cover { display: block; width: auto; max-width: 100%; height: auto; max-height: 360px; justify-self: start; border: 1px solid #c8c8c0; padding: 4px; background: #fff; box-shadow: 2px 2px 6px rgba(0,0,0,.14); box-sizing: border-box; }
 .app-browser .br-ext-desc { margin: 0 0 14px; font: 12.5px/1.6 Verdana, Tahoma, sans-serif; color: #222; }
 .app-browser .br-ext-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .app-browser .br-ext-actions a.xp-btn { text-decoration: none; display: inline-flex; align-items: center; color: inherit; }

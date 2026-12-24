@@ -16,13 +16,56 @@
   "projects": [
     {
       "id": "fitforge",
-      "title": "FitForge",
+      "title": "Fit-Forge-2026",
       "category": "Android",
       "year": "2026",
-      "description": "Offline-first athletic coaching & strength tracker in Kotlin (Jetpack Compose, Material 3, Coroutines & Flow). Predicts 1RM via Epley formula + linear regression, scores recovery, and estimates meal macros via Gemini Vision.",
+      "description": "An Android app that tracks your workouts, food and recovery, with AI coaching. It solves the problem of juggling several apps to manage your fitness. Built with Kotlin, Jetpack Compose, Gemini AI, Retrofit, OkHttp and Gradle.",
       "url": "https://github.com/treptrition/Fit-Forge-2026",
       "type": "page",
       "cover": "/data/covers/fitforge.jpg",
+      "visible": true
+    },
+    {
+      "id": "tasknexus-juit",
+      "title": "TaskNexus-JUIT",
+      "category": "Android",
+      "year": "2026",
+      "description": "An offline-first Android app that shows JUIT students their timetable and deadlines. It solves the problem of missing important academic updates in crowded notifications. Built with Kotlin, Jetpack Compose, Room, Gemini AI and Gradle.",
+      "url": "https://github.com/treptrition/TaskNexus-JUIT",
+      "type": "page",
+      "cover": "/data/covers/tasknexus.jpg",
+      "visible": true
+    },
+    {
+      "id": "internradar",
+      "title": "InternRadar",
+      "category": "Web & Android",
+      "year": "2026",
+      "description": "A web and Android app that helps students find internships, hackathons, research roles and government programs for their year. It solves the problem of opportunities being scattered across many sites. Built with React, TypeScript, Vite, Tailwind CSS, Capacitor and Web Crypto API.",
+      "url": "https://github.com/treptrition/InternRadar",
+      "type": "page",
+      "visible": true
+    },
+    {
+      "id": "reworn",
+      "title": "ReWorn",
+      "category": "Web",
+      "year": "2026",
+      "description": "An online thrift store demo for vintage clothes and streetwear, with 3D product views. It solves the problem of second-hand shopping feeling dull and hard to browse. Built with HTML, CSS, JavaScript, GSAP and Vite.",
+      "url": "https://github.com/treptrition/ReWorn",
+      "type": "page",
+      "cover": "/data/covers/reworn.jpg",
+      "visible": true
+    },
+    {
+      "id": "utkarsh-xp",
+      "title": "codebyutkarsh-portfolio",
+      "category": "3D Web",
+      "year": "2026",
+      "description": "My portfolio as a 3D bedroom with a Windows XP-style computer you can explore. It solves the problem of portfolios looking alike and being easy to forget. Built with JavaScript, Three.js, HTML, CSS and WebGL.",
+      "url": "https://github.com/treptrition/codebyutkarsh-portfolio",
+      "type": "page",
+      "cover": "/data/covers/utkarsh-xp.jpg",
       "visible": true
     },
     {
@@ -34,28 +77,6 @@
       "url": "https://github.com/treptrition",
       "type": "page",
       "cover": "/data/covers/arogyalens.jpg",
-      "visible": true
-    },
-    {
-      "id": "tasknexus-juit",
-      "title": "TaskNexus-JUIT",
-      "category": "Web",
-      "year": "2026",
-      "description": "Task and project collaboration hub tailored for academic and student engineering teams at Jaypee University of Information Technology.",
-      "url": "https://github.com/treptrition/TaskNexus-JUIT",
-      "type": "page",
-      "cover": "/data/covers/tasknexus.jpg",
-      "visible": true
-    },
-    {
-      "id": "utkarsh-xp",
-      "title": "Utkarsh XP (3D Bedroom)",
-      "category": "3D Web",
-      "year": "2026",
-      "description": "This interactive 3D bedroom & spatial Windows-XP-style desktop built with Three.js r187, CSS3DRenderer, voxel icons, 260,000 animated grass blades, and Blender Cycles camera projection.",
-      "url": "https://codebyutkarsh.in",
-      "type": "page",
-      "cover": "/data/covers/utkarsh-xp.jpg",
       "visible": true
     }
   ]

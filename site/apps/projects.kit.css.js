@@ -248,8 +248,8 @@ export const KIT_CSS = `
 .kx .kx-balloon-x:hover { background: #f9d38a; border-color: #d29b2a; }
 
 /* ---------------------------------------------------------------- thumbnails */
-.kx .kx-thumb { display: block; flex: none; overflow: hidden; background: #dfe7f5; }
-.kx .kx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kx .kx-thumb { display: block; flex: none; overflow: hidden; background: #0d1117; }
+.kx .kx-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .kx .kx-thumb canvas { display: block; }
 
 /* ---------------------------------------------------------------- explorer content area */

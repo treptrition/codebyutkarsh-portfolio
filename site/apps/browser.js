@@ -2,7 +2,7 @@
 // The address bar and status bar show utkarsh.xp URLs.
 import {
   h, setupRoot, menubar, toolbar, statusbar, addressbar, msgbox, popupMenu, iconSVG,
-  embedSrc, fakeUrl, visibleProjects, detectType, openProject, thumbEl,
+  embedSrc, fakeUrl, visibleProjects, detectType, openProject, thumbEl, projectThumb,
 } from './projects.kit.js';
 
 const HOME_URL = 'http://www.utkarsh.xp/';
@@ -250,8 +250,20 @@ export default {
       const box = h('div', { class: 'br-ext' });
       if (p.cover) {
         const img = h('img', { class: 'br-ext-cover', src: p.cover, alt: p.title, referrerpolicy: 'no-referrer' });
-        img.addEventListener('error', () => img.remove(), { once: true });
+        img.addEventListener('error', () => {
+          const fallback = projectThumb(p, 280, 210);
+          fallback.className = 'br-ext-cover';
+          fallback.style.width = '100%';
+          fallback.style.height = 'auto';
+          img.replaceWith(fallback);
+        }, { once: true });
         box.append(img);
+      } else {
+        const fallback = projectThumb(p, 280, 210);
+        fallback.className = 'br-ext-cover';
+        fallback.style.width = '100%';
+        fallback.style.height = 'auto';
+        box.append(fallback);
       }
       const info = h('div', { class: 'br-ext-body' },
         h('p', { class: 'br-ext-desc', text: p.description || 'Featured engineering project by Utkarsh Tiwari.' }));
