@@ -1,6 +1,3 @@
-# Regenerable Blender render frames & intermediate PNGs (~80 MB)
-room/build/
-
 # OS / editor noise
 .DS_Store
 Thumbs.db

@@ -1,13 +1,13 @@
 # Hostinger / Apache / LiteSpeed root routing for codebyutkarsh.in
-# Matches repo-root layout inside public_html/ (site/, room/, *.md)
-# Serves site/ cleanly at https://codebyutkarsh.in/
+# Matches repo-root layout inside public_html/ (site/, .htaccess, index.html)
+# Serves the 3D bedroom at / and the XP desktop at /desktop
 RewriteEngine On
 
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-RewriteRule ^(CONTRACT\.md|README\.md)$ - [F,L]
+RewriteRule ^README\.md$ - [F,L]
 RewriteRule ^(site/)?dev(/|$) - [F,L]
 RewriteRule ^site/ - [L]
 
