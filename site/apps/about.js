@@ -129,7 +129,17 @@ export default {
     btnContact.addEventListener('click', () => ctx.openApp('contact'));
 
     const avatar = h('div', { class: 'ab-avatar' });
-    avatar.append(drawPortrait(96));
+    const avatarImg = h('img', {
+      src: '/assets/images/profile.jpg',
+      alt: 'Utkarsh Tiwari',
+      loading: 'eager',
+      decoding: 'async',
+    });
+    avatarImg.addEventListener('error', () => {
+      avatar.textContent = '';
+      avatar.append(drawPortrait(96));
+    }, { once: true });
+    avatar.append(avatarImg);
 
     root.append(
       h('div', { class: 'ab-scroll' },
