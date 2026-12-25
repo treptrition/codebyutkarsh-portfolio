@@ -6,9 +6,10 @@ export const resume = {
   location: 'Waknaghat, Solan, Himachal Pradesh, India',
 
   summary:
-    'Computer Science Engineering undergraduate at Jaypee University of Information Technology (JUIT), Solan. ' +
-    'Focused on building offline-first Android applications in Kotlin, on-device computer vision systems, and crisp interactive web experiences. ' +
-    'Combines engineering discipline with visual storytelling as a certified event photographer and editor (@pixel_boon).',
+    "I'm a Computer Science undergraduate at Jaypee University of Information Technology (JUIT), Solan, passionate about building technology that solves real-world problems. " +
+    "I work across Android development, AI/ML, and modern web technologies, turning ideas into practical, user-focused applications. " +
+    "Beyond coding, I'm a photographer who enjoys capturing stories, experimenting with visual aesthetics, and exploring creative design. " +
+    "I believe in learning by building, breaking things, and constantly pushing beyond what I already know.",
 
   stats: [
     { n: 'SIH', l: 'good rank in internal rounds' },
